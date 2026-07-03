@@ -1,0 +1,101 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783036062,
+      "formulationDate": "2026-07-02T23:17:43Z",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          118,
+          "FAILED",
+          "REFUND",
+          "DE1601",
+          "2026-07-02 23:47:45.902183",
+          "2026-07-02 23:47:58.963089"
+        ]
+      },
+      "mensaje_sent": {
+        "processType": "REFUND",
+        "billingNumber": "271478",
+        "request": {
+          "idFactura": 137376734,
+          "idSeguimientoTipoCodigoDevolucion": "DE1601",
+          "fechaFormulacion": "2026-07-02T23:17:43Z",
+          "valorDevolucion": 10835,
+          "observacion": "DEVOLUCION duplicada htv"
+        },
+        "response": null,
+        "publishedAt": "2026-07-02T23:47:58.960292483",
+        "error": "{\"errors\":[{\"id\":\"400\",\"type\":\"400\",\"message\":\"\",\"detail\":\"Error\",\"fields\":{\"FechaFormulacion\":[\"No se pueden registrar devoluciones con fechas de formulación distintas para la misma factura.\"]}}]}",
+        "internalId": 1783036062
+      },
+      "error": "AssertionError: Se esperaba exito pero llego error: {\"errors\":[{\"id\":\"400\",\"type\":\"400\",\"message\":\"\",\"detail\":\"Error\",\"fields\":{\"FechaFormulacion\":[\"No se pueden registrar devoluciones con fechas de formulación distintas para la misma factura.\"]}}]}"
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion RE9601",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783036190,
+      "formulationDate": "2026-07-02T23:29:51Z",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          119,
+          "PENDING",
+          "RESPONSE",
+          "RE9601",
+          "2026-07-02 23:49:53.141361",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion DRE003 fecha posterior a respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783036350,
+      "formulationDate": "2026-07-02T23:42:31Z",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          120,
+          "PENDING",
+          "REITERATION",
+          "DRE003",
+          "2026-07-02 23:52:33.316360",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783036510,
+      "formulationDate": "2026-07-02T21:55:11Z",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          121,
+          "PENDING",
+          "REITERATION",
+          "DRE003",
+          "2026-07-02 23:55:13.040120",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

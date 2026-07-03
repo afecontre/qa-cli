@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "tc_id": 1086080,
+    "tc_title": "Disparo y ejecución exitosa del integrador de glosas",
+    "ht_id": 1083516,
+    "ejecutor": "Andres Contreras",
+    "ambiente": "lab",
+    "escenario": "happy_path",
+    "descripcion_caso": "Disparo y ejecucion exitosa del integrador de glosas",
+    "timestamp": "2026-06-29T10:21:02.474300",
+    "fecha_legible": "29/06/2026 10:21:02",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.labsura.com/siifaintegrador/v1/integradores-glosas/facturas/proceso?proceso=glosa",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***"
+    },
+    "body": null,
+    "escenario": "happy_path"
+  },
+  "response": {
+    "status_code": 200,
+    "duracion_ms": 795,
+    "body": "{\"statusCode\":200,\"status\":\"SUCCESS\",\"message\":\"Proceso GLOSA completado exitosamente.\",\"timestamp\":\"2026-06-29T15:21:02.010790406Z\"}",
+    "body_full_length": 133,
+    "headers": {
+      "x-request-id": "6d3a377b-65a4-4c3c-80f5-5089edefcf88",
+      "content-security-policy": "base-uri 'self'; default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+      "cache-control": "no-store",
+      "pragma": "no-cache",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "vary": "Origin,Access-Control-Request-Method,Access-Control-Request-Headers",
+      "content-type": "application/json",
+      "x-cloud-trace-context": "47c0c106b6bce50ace953641655ac58c;o=1",
+      "date": "Mon, 29 Jun 2026 15:21:02 GMT",
+      "Content-Length": "133",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "permissions-policy": "geolocation=(), microphone=(), camera=()",
+      "set-cookie": "; Secure; HttpOnly; SameSite=Strict; Secure; HttpOnly; SameSite=Strict",
+      "via": "1.1 google",
+      "Alt-Svc": "h3=\":443\"; ma=2592000"
+    },
+    "error": null
+  },
+  "validaciones": [
+    {
+      "nombre": "Conexion al endpoint",
+      "esperado": "Sin errores de red",
+      "obtenido": "Conexion exitosa",
+      "paso": true
+    },
+    {
+      "nombre": "HTTP Status segun TC",
+      "esperado": "En [200, 201, 202]",
+      "obtenido": "200",
+      "paso": true
+    },
+    {
+      "nombre": "Tiempo < 5000ms",
+      "esperado": "< 5000ms",
+      "obtenido": "795ms",
+      "paso": true
+    },
+    {
+      "nombre": "Response es JSON valido",
+      "esperado": "JSON parseable",
+      "obtenido": "JSON valido",
+      "paso": true
+    }
+  ],
+  "resultado_global": "PASS"
+}

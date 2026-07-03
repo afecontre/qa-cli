@@ -1,0 +1,90 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783093554,
+      "formulationDate": "2026-07-03T15:15:55Z",
+      "observation": "DEVOLUCION 03/07/2026 | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 10:45:55",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          147,
+          "PROCESSED",
+          "REFUND",
+          "DE4402",
+          "2026-07-03 15:45:56.572144",
+          "2026-07-03 15:46:08.834664"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion DRE003",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783093619,
+      "formulationDate": "2026-07-03T15:27:00Z",
+      "observation": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 10:47:00",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          148,
+          "PROCESSED",
+          "RESPONSE",
+          "DRE003",
+          "2026-07-03 15:47:01.493129",
+          "2026-07-03 15:47:13.767542"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783093683,
+      "formulationDate": "2026-07-03T15:38:04Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 10:48:04",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          149,
+          "PROCESSED",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 15:48:06.125966",
+          "2026-07-03 15:48:18.288948"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783093748,
+      "formulationDate": "2026-07-01T15:49:09Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 10:49:09",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          150,
+          "PROCESSED",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 15:49:11.489469",
+          "2026-07-03 15:49:23.956739"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

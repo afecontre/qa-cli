@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783037183,
+      "formulationDate": "2026-07-02T23:36:24Z",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          124,
+          "PROCESSED",
+          "REFUND",
+          "DE4402",
+          "2026-07-03 00:06:26.057469",
+          "2026-07-03 00:06:38.227642"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion RE9601",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783037248,
+      "formulationDate": "2026-07-02T23:47:29Z",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          125,
+          "PROCESSED",
+          "RESPONSE",
+          "DRE003",
+          "2026-07-03 00:07:30.331704",
+          "2026-07-03 00:07:42.543056"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion DRE003 fecha posterior a respuesta",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783037312,
+      "formulationDate": "2026-07-02T23:58:33Z",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          126,
+          "PROCESSED",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 00:08:34.515912",
+          "2026-07-03 00:08:46.794024"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783037376,
+      "formulationDate": "2026-07-02T22:09:37Z",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          127,
+          "PROCESSED",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 00:09:38.820568",
+          "2026-07-03 00:09:51.054798"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

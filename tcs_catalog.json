@@ -29,17 +29,25 @@
             "escenario": "happy_path",
             "method": "GET",
             "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/{idFactura}",
-            "path_params": {"idFactura": "factura_con_glosas"},
+            "path_params": {
+                "idFactura": "factura_con_glosas"
+            },
             "query_params": {},
-            "headers_extra": {"Business-Line": "860005114"},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
             "apikey_tipo": "valida",
             "body": null,
             "validaciones": {
-                "status_esperado": [200],
+                "status_esperado": [
+                    200
+                ],
                 "tiempo_max_ms": 3000,
                 "body_es_json": true,
                 "body_min_length": 50,
-                "body_contiene": ["resultado"]
+                "body_contiene": [
+                    "resultado"
+                ]
             }
         },
         "1177771": {
@@ -48,16 +56,34 @@
             "escenario": "auth_invalid",
             "method": "GET",
             "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/{idFactura}",
-            "path_params": {"idFactura": "factura_con_glosas"},
+            "path_params": {
+                "idFactura": "factura_con_glosas"
+            },
             "query_params": {},
-            "headers_extra": {"Business-Line": "860005114"},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
             "apikey_tipo": "invalida",
             "body": null,
             "validaciones": {
-                "status_esperado": [401, 403],
+                "status_esperado": [
+                    401,
+                    403
+                ],
                 "tiempo_max_ms": 3000,
                 "body_es_json": true,
-                "body_contiene_alguno": ["Credencial", "Authentication", "Autenticación", "Autorización", "unauthorized", "forbidden", "Invalid", "denied", "incorrecta", "faltante"]
+                "body_contiene_alguno": [
+                    "Credencial",
+                    "Authentication",
+                    "Autenticación",
+                    "Autorización",
+                    "unauthorized",
+                    "forbidden",
+                    "Invalid",
+                    "denied",
+                    "incorrecta",
+                    "faltante"
+                ]
             }
         },
         "1177772": {
@@ -66,13 +92,21 @@
             "escenario": "happy_path_empty",
             "method": "GET",
             "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/{idFactura}",
-            "path_params": {"idFactura": "factura_sin_glosas"},
+            "path_params": {
+                "idFactura": "factura_sin_glosas"
+            },
             "query_params": {},
-            "headers_extra": {"Business-Line": "860005114"},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
             "apikey_tipo": "valida",
             "body": null,
             "validaciones": {
-                "status_esperado": [200, 204, 404],
+                "status_esperado": [
+                    200,
+                    204,
+                    404
+                ],
                 "tiempo_max_ms": 3000,
                 "body_es_json": true,
                 "body_max_items": 0
@@ -86,7 +120,9 @@
             "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/reiteraciones/respuestas",
             "path_params": {},
             "query_params": {},
-            "headers_extra": {"Business-Line": "860005114"},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
             "apikey_tipo": "valida",
             "body": {
                 "idSeguimientoFacturaGlosa": 1,
@@ -95,7 +131,10 @@
                 "fechaFormulacionGlosaReiteracionRespuesta": "2026-04-16T14:00:00Z"
             },
             "validaciones": {
-                "status_esperado": [200, 201],
+                "status_esperado": [
+                    200,
+                    201
+                ],
                 "tiempo_max_ms": 3000,
                 "body_es_json": true
             }
@@ -108,7 +147,9 @@
             "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/reiteraciones/respuestas",
             "path_params": {},
             "query_params": {},
-            "headers_extra": {"Business-Line": "860005114"},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
             "apikey_tipo": "invalida",
             "body": {
                 "idSeguimientoFacturaGlosa": 1,
@@ -117,9 +158,294 @@
                 "fechaFormulacionGlosaReiteracionRespuesta": "2026-04-16T14:00:00Z"
             },
             "validaciones": {
-                "status_esperado": [401, 403],
+                "status_esperado": [
+                    401,
+                    403
+                ],
                 "tiempo_max_ms": 3000,
-                "body_contiene_alguno": ["unauthorized", "forbidden", "denied"]
+                "body_contiene_alguno": [
+                    "unauthorized",
+                    "forbidden",
+                    "denied"
+                ]
+            }
+        },
+        "1086080": {
+            "ht_id": 1083516,
+            "descripcion": "Disparo y ejecucion exitosa del integrador de glosas",
+            "escenario": "happy_path",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/integradores-glosas/facturas/proceso",
+            "path_params": {},
+            "query_params": {
+                "proceso": "glosa"
+            },
+            "headers_extra": {},
+            "apikey_tipo": "valida",
+            "body": null,
+            "validaciones": {
+                "status_esperado": [
+                    200,
+                    201,
+                    202
+                ],
+                "tiempo_max_ms": 5000,
+                "body_es_json": true
+            }
+        },
+        "1144303": {
+            "ht_id": 1083516,
+            "descripcion": "Validacion de errores en el disparo y ejecucion del integrador",
+            "escenario": "auth_invalid",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/integradores-glosas/facturas/proceso",
+            "path_params": {},
+            "query_params": {
+                "proceso": "glosa"
+            },
+            "headers_extra": {},
+            "apikey_tipo": "invalida",
+            "body": null,
+            "validaciones": {
+                "status_esperado": [
+                    401,
+                    403
+                ],
+                "tiempo_max_ms": 3000,
+                "body_contiene_alguno": [
+                    "Credencial",
+                    "Authentication",
+                    "Autenticacion",
+                    "Autorizacion",
+                    "unauthorized",
+                    "forbidden",
+                    "Invalid",
+                    "denied",
+                    "incorrecta",
+                    "faltante"
+                ]
+            }
+        },
+        "1086073": {
+            "ht_id": 1083517,
+            "descripcion": "Registro exitoso de glosa y obtencion del identificador de seguimiento",
+            "escenario": "happy_path",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "890903790"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idFactura": 118524656,
+                "idSeguimientoTipoCodigoGlosa": "AU0201",
+                "fechaFormulacion": "2026-02-10T10:30:00Z"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    200,
+                    201
+                ],
+                "tiempo_max_ms": 5000,
+                "body_es_json": true
+            }
+        },
+        "1155977": {
+            "ht_id": 1083517,
+            "descripcion": "Error al registrar glosa por datos incompletos",
+            "escenario": "bad_request",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "890903790"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idSeguimientoTipoCodigoGlosa": "AU0201"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    400,
+                    422
+                ],
+                "tiempo_max_ms": 3000,
+                "body_es_json": true,
+                "body_contiene_alguno": [
+                    "faltante",
+                    "invalido",
+                    "requerido",
+                    "obligatorio",
+                    "missing",
+                    "required",
+                    "invalid",
+                    "error"
+                ]
+            }
+        },
+        "1185563": {
+            "ht_id": 1083517,
+            "descripcion": "Creacion exitosa de seguimiento de glosa con datos validos",
+            "escenario": "happy_path_alt",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "890903790"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idFactura": 118524656,
+                "idSeguimientoTipoCodigoGlosa": "AU0201",
+                "fechaFormulacion": "2026-02-10T10:30:00Z"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    200,
+                    201
+                ],
+                "tiempo_max_ms": 5000,
+                "body_es_json": true
+            }
+        },
+        "1185564": {
+            "ht_id": 1083517,
+            "descripcion": "Rechazo por sumatoria de glosas que excede el valor de la factura",
+            "escenario": "business_rule_violation",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "890903790"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idFactura": 118524656,
+                "idSeguimientoTipoCodigoGlosa": "AU0201",
+                "fechaFormulacion": "2026-02-10T10:30:00Z"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    400,
+                    409,
+                    422
+                ],
+                "tiempo_max_ms": 3000,
+                "body_es_json": true,
+                "body_contiene_alguno": [
+                    "excede",
+                    "supera",
+                    "valor",
+                    "limite",
+                    "invalido",
+                    "error",
+                    "invalid"
+                ]
+            }
+        },
+        "1185565": {
+            "ht_id": 1083517,
+            "descripcion": "Denegacion de acceso cuando el token carece de roles autorizados",
+            "escenario": "auth_invalid",
+            "method": "POST",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "890903790"
+            },
+            "apikey_tipo": "invalida",
+            "body": {
+                "idFactura": 118524656,
+                "idSeguimientoTipoCodigoGlosa": "AU0201",
+                "fechaFormulacion": "2026-02-10T10:30:00Z"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    401,
+                    403
+                ],
+                "tiempo_max_ms": 3000,
+                "body_contiene_alguno": [
+                    "Credencial",
+                    "Authentication",
+                    "Autenticacion",
+                    "Autorizacion",
+                    "unauthorized",
+                    "forbidden",
+                    "Invalid",
+                    "denied",
+                    "incorrecta",
+                    "faltante"
+                ]
+            }
+        },
+        "1086066": {
+            "ht_id": 1083518,
+            "descripcion": "Respuesta exitosa a glosa via proxy tecnico SIIFA",
+            "escenario": "happy_path",
+            "method": "PUT",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/respuestas",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idSeguimientoFacturaGlosa": 5280,
+                "idSeguimientoTipoCodigoRespuesta": "RE9502",
+                "fechaRespuesta": "2026-04-15T14:00:00Z",
+                "observacionRespuesta": "La glosa ha sido aceptada y se procedera con el ajuste correspondiente"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    200,
+                    201
+                ],
+                "tiempo_max_ms": 5000,
+                "body_es_json": true
+            }
+        },
+        "1155990": {
+            "ht_id": 1083518,
+            "descripcion": "Error al responder una glosa inexistente o invalida",
+            "escenario": "not_found",
+            "method": "PUT",
+            "path_template": "/siifaintegrador/v1/facturas-glosas/seguimientos/respuestas",
+            "path_params": {},
+            "query_params": {},
+            "headers_extra": {
+                "Business-Line": "860005114"
+            },
+            "apikey_tipo": "valida",
+            "body": {
+                "idSeguimientoFacturaGlosa": 99999,
+                "idSeguimientoTipoCodigoRespuesta": "RE9502",
+                "fechaRespuesta": "2026-04-15T14:00:00Z",
+                "observacionRespuesta": "test"
+            },
+            "validaciones": {
+                "status_esperado": [
+                    404,
+                    400,
+                    422
+                ],
+                "tiempo_max_ms": 3000,
+                "body_es_json": true,
+                "body_contiene_alguno": [
+                    "no encontrada",
+                    "not found",
+                    "inexistente",
+                    "invalido",
+                    "invalid",
+                    "error"
+                ]
             }
         }
     }

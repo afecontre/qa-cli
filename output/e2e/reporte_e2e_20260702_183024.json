@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783034901,
+      "formulationDate": "2026-07-02T22:58:22Z",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: FATAL:  database \"db-siifa-integrator\" does not exist\n"
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion RE9601",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783034932,
+      "formulationDate": "2026-07-02T23:08:53Z",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: FATAL:  database \"db-siifa-integrator\" does not exist\n"
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion DRE003 fecha posterior a respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783034962,
+      "formulationDate": "2026-07-02T23:19:23Z",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: FATAL:  database \"db-siifa-integrator\" does not exist\n"
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783034993,
+      "formulationDate": "2026-07-02T21:29:54Z",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: FATAL:  database \"db-siifa-integrator\" does not exist\n"
+    }
+  }
+]

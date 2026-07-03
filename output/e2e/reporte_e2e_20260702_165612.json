@@ -1,0 +1,10 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "TimeoutError: No aparecio mensaje para billing=281323862, internalId=1 en 120s"
+    }
+  }
+]

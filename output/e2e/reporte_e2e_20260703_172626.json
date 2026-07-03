@@ -1,0 +1,46 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783117386,
+      "formulationDate": "2026-07-03T21:53:06Z",
+      "observation": "DEVOLUCION 03/07/2026 | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 17:23:06",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: Connection timed out (0x0000274C/10060)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion DRE003",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783117386,
+      "formulationDate": "2026-07-03T22:03:57Z",
+      "observation": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 17:23:57",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: Connection timed out (0x0000274C/10060)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783117386,
+      "formulationDate": "2026-07-03T22:14:46Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 17:24:46",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: Connection timed out (0x0000274C/10060)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783117386,
+      "formulationDate": "2026-07-01T22:25:36Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 17:25:36",
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: Connection timed out (0x0000274C/10060)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+    }
+  }
+]

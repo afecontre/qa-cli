@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "tc_id": 1155977,
+    "tc_title": "Error al registrar glosa por datos incompletos",
+    "ht_id": 1083517,
+    "ejecutor": "Andres Contreras",
+    "ambiente": "lab",
+    "escenario": "bad_request",
+    "descripcion_caso": "Error al registrar glosa por datos incompletos",
+    "timestamp": "2026-06-29T10:35:20.224328",
+    "fecha_legible": "29/06/2026 10:35:20",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***",
+      "Business-Line": "890903790"
+    },
+    "body": {
+      "idSeguimientoTipoCodigoGlosa": "AU0201"
+    },
+    "escenario": "bad_request"
+  },
+  "response": {
+    "status_code": null,
+    "duracion_ms": 0,
+    "body": "[DRY-RUN]",
+    "body_full_length": 9,
+    "headers": {},
+    "error": null
+  },
+  "validaciones": [],
+  "resultado_global": "FAIL"
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "OperationalError: connection to server at \"34.23.227.177\", port 5432 failed: FATAL:  database \"db-siifa-integrator\" does not exist\n"
+    }
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1,
+      "formulationDate": "2026-07-03T22:12:35Z",
+      "observation": "DEVOLUCION duplicada htv | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 17:42:35",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          13,
+          "PROCESSED",
+          "REFUND",
+          "DE4402",
+          "2026-07-03 22:42:37.018191",
+          "2026-07-03 22:42:49.840169",
+          "DEVOLUCION duplicada htv | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 17:42:35"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion DRE003",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1,
+      "formulationDate": "2026-07-03T22:23:38Z",
+      "observation": "RESPUESTA qa 281323862 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 17:43:38",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          13,
+          "PENDING",
+          "RESPONSE",
+          "DRE003",
+          "2026-07-03 22:43:38.865817",
+          null,
+          "RESPUESTA qa 281323862 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 17:43:38"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 3,
+      "formulationDate": "2026-07-03T22:36:15Z",
+      "observation": "REITERACION REITERADA 281323862 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 17:46:15",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          14,
+          "PENDING",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 22:46:16.559378",
+          null,
+          "REITERACION REITERADA 281323862 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 17:46:15"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 3,
+      "formulationDate": "2026-07-01T22:48:54Z",
+      "observation": "REITERACION fecha invalida qa-cli | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 17:48:54",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          14,
+          "PENDING",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 22:48:55.231912",
+          null,
+          "REITERACION fecha invalida qa-cli | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 17:48:54"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

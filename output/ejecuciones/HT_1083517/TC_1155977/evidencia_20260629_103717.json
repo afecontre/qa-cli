@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "tc_id": 1155977,
+    "tc_title": "Error al registrar glosa por datos incompletos",
+    "ht_id": 1083517,
+    "ejecutor": "Andres Felipe Contreras",
+    "ambiente": "lab",
+    "escenario": "bad_request",
+    "descripcion_caso": "Error al registrar glosa por datos incompletos",
+    "timestamp": "2026-06-29T10:37:17.514131",
+    "fecha_legible": "29/06/2026 10:37:17",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***",
+      "Business-Line": "890903790"
+    },
+    "body": {
+      "idSeguimientoTipoCodigoGlosa": "AU0201"
+    },
+    "escenario": "bad_request"
+  },
+  "response": {
+    "status_code": 400,
+    "duracion_ms": 491,
+    "body": "\n    {\"errors\":[{\"id\":\"TECH-001\",\"type\":\"Error Tecnico\",\"message\":\"Error en la solicitud\",\"detail\":\"Error de validación en la solicitud\",\"fields\":{\"codigoSeguimientoInterno\":[\"El campo es obligatorio\"],\"fechaFormulacion\":[\"El campo es obligatorio\"],\"idFactura\":[\"El campo es obligatorio\"]}}]}\n    ",
+    "body_full_length": 297,
+    "headers": {
+      "content-type": "application/json",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "content-security-policy": "base-uri 'self'; default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), microphone=(), camera=()",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "set-cookie": "; Secure; HttpOnly; SameSite=Strict",
+      "x-request-id": "c7cea870-3b79-46fe-98d7-74f2f2406c89",
+      "Content-Length": "298",
+      "date": "Mon, 29 Jun 2026 15:37:16 GMT",
+      "via": "1.1 google",
+      "Alt-Svc": "h3=\":443\"; ma=2592000"
+    },
+    "error": null
+  },
+  "validaciones": [
+    {
+      "nombre": "Conexion al endpoint",
+      "esperado": "Sin errores de red",
+      "obtenido": "Conexion exitosa",
+      "paso": true
+    },
+    {
+      "nombre": "HTTP Status segun TC",
+      "esperado": "En [400, 422]",
+      "obtenido": "400",
+      "paso": true
+    },
+    {
+      "nombre": "Tiempo < 3000ms",
+      "esperado": "< 3000ms",
+      "obtenido": "491ms",
+      "paso": true
+    },
+    {
+      "nombre": "Response es JSON valido",
+      "esperado": "JSON parseable",
+      "obtenido": "JSON valido",
+      "paso": true
+    },
+    {
+      "nombre": "Body contiene alguno de ['faltante', 'invalido', 'requerido', 'obligatorio', 'missing', 'required', 'invalid', 'error']",
+      "esperado": "Cualquiera de ['faltante', 'invalido', 'requerido', 'obligatorio', 'missing', 'required', 'invalid', 'error']",
+      "obtenido": "Encontrado 'obligatorio'",
+      "paso": true
+    }
+  ],
+  "resultado_global": "PASS"
+}

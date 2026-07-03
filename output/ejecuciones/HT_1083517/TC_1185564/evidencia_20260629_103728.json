@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "tc_id": 1185564,
+    "tc_title": "Rechazo por sumatoria de glosas que excede el valor de la factura",
+    "ht_id": 1083517,
+    "ejecutor": "Andres Felipe Contreras",
+    "ambiente": "lab",
+    "escenario": "business_rule_violation",
+    "descripcion_caso": "Rechazo por sumatoria de glosas que excede el valor de la factura",
+    "timestamp": "2026-06-29T10:37:28.540787",
+    "fecha_legible": "29/06/2026 10:37:28",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***",
+      "Business-Line": "890903790"
+    },
+    "body": {
+      "idFactura": 118524656,
+      "idSeguimientoTipoCodigoGlosa": "AU0201",
+      "fechaFormulacion": "2026-02-10T10:30:00Z"
+    },
+    "escenario": "business_rule_violation"
+  },
+  "response": {
+    "status_code": 400,
+    "duracion_ms": 444,
+    "body": "\n    {\"errors\":[{\"id\":\"TECH-001\",\"type\":\"Error Tecnico\",\"message\":\"Error en la solicitud\",\"detail\":\"Error de validación en la solicitud\",\"fields\":{\"codigoSeguimientoInterno\":[\"El campo es obligatorio\"]}}]}\n    ",
+    "body_full_length": 210,
+    "headers": {
+      "content-type": "application/json",
+      "x-frame-options": "DENY",
+      "x-xss-protection": "1; mode=block",
+      "content-security-policy": "base-uri 'self'; default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), microphone=(), camera=()",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "set-cookie": "; Secure; HttpOnly; SameSite=Strict",
+      "x-request-id": "59a50e97-1582-4b01-b3d4-6e8573187273",
+      "Content-Length": "211",
+      "date": "Mon, 29 Jun 2026 15:37:27 GMT",
+      "via": "1.1 google",
+      "Alt-Svc": "h3=\":443\"; ma=2592000"
+    },
+    "error": null
+  },
+  "validaciones": [
+    {
+      "nombre": "Conexion al endpoint",
+      "esperado": "Sin errores de red",
+      "obtenido": "Conexion exitosa",
+      "paso": true
+    },
+    {
+      "nombre": "HTTP Status segun TC",
+      "esperado": "En [400, 409, 422]",
+      "obtenido": "400",
+      "paso": true
+    },
+    {
+      "nombre": "Tiempo < 3000ms",
+      "esperado": "< 3000ms",
+      "obtenido": "444ms",
+      "paso": true
+    },
+    {
+      "nombre": "Response es JSON valido",
+      "esperado": "JSON parseable",
+      "obtenido": "JSON valido",
+      "paso": true
+    },
+    {
+      "nombre": "Body contiene alguno de ['excede', 'supera', 'valor', 'limite', 'invalido', 'error', 'invalid']",
+      "esperado": "Cualquiera de ['excede', 'supera', 'valor', 'limite', 'invalido', 'error', 'invalid']",
+      "obtenido": "Encontrado 'error'",
+      "paso": true
+    }
+  ],
+  "resultado_global": "PASS"
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783095972,
+      "formulationDate": "2026-07-03T15:56:13Z",
+      "observation": "DEVOLUCION 03/07/2026 | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 11:26:13",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          155,
+          "PROCESSED",
+          "REFUND",
+          "DE4402",
+          "2026-07-03 16:26:14.769064",
+          "2026-07-03 16:26:26.953003"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion DRE003",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783096036,
+      "formulationDate": "2026-07-03T16:07:17Z",
+      "observation": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 11:27:17",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          156,
+          "PROCESSED",
+          "RESPONSE",
+          "RE9601",
+          "2026-07-03 16:27:18.603005",
+          "2026-07-03 16:27:30.994153"
+        ]
+      },
+      "mensaje_sent": {
+        "processType": "RESPONSE",
+        "billingNumber": "271479",
+        "request": {
+          "idSeguimientoFacturaDevolucion": 1884117,
+          "idSeguimientoTipoCodigoRespuesta": "RE9601",
+          "fechaRespuesta": "2026-07-03T16:07:17Z",
+          "observacionRespuesta": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 11:27:17"
+        },
+        "response": {
+          "idSeguimientoFacturaGlosa": 1884117
+        },
+        "publishedAt": "2026-07-03T16:27:30.994842881",
+        "error": null,
+        "internalId": 1783096036
+      }
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783096067,
+      "formulationDate": "2026-07-03T16:17:48Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 11:27:48",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          157,
+          "PROCESSED",
+          "REITERATION",
+          "DRE003",
+          "2026-07-03 16:27:49.800356",
+          "2026-07-03 16:28:02.154717"
+        ]
+      },
+      "mensaje_sent": {
+        "processType": "REITERATION",
+        "billingNumber": "271479",
+        "request": {
+          "idSeguimientoFacturaDevolucion": 1884117,
+          "idSeguimientoTipoCodigoDevolucionReiteracion": "DRE003",
+          "fechaFormulacionDevolucionReiteracion": "2026-07-03T16:17:48Z",
+          "observacionReiteracion": "REITERACION 03/07/2026 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 11:27:48"
+        },
+        "response": {
+          "idSeguimientoFacturaGlosa": 1884117
+        },
+        "publishedAt": "2026-07-03T16:28:02.155247824",
+        "error": null,
+        "internalId": 1783096067
+      }
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783096098,
+      "formulationDate": "2026-07-01T16:28:19Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 11:28:19",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          158,
+          "PROCESSED",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 16:28:20.960440",
+          "2026-07-03 16:28:33.031501"
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

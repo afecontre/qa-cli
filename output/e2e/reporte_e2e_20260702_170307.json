@@ -1,0 +1,10 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "RuntimeError: 401 en RabbitMQ: revisa RABBIT_PASS"
+    }
+  }
+]

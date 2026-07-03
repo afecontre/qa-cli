@@ -1,0 +1,34 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "RuntimeError: 401 en RabbitMQ: revisa RABBIT_PASS"
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion RE9601",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "RuntimeError: 401 en RabbitMQ: revisa RABBIT_PASS"
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion DRE003 fecha posterior a respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "RuntimeError: 401 en RabbitMQ: revisa RABBIT_PASS"
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "FAIL",
+    "detalle": {
+      "error": "RuntimeError: 401 en RabbitMQ: revisa RABBIT_PASS"
+    }
+  }
+]

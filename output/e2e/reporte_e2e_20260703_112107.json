@@ -1,0 +1,120 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE4402",
+    "estado": "PASS",
+    "detalle": {
+      "internalId": 1783095189,
+      "formulationDate": "2026-07-03T15:43:10Z",
+      "observation": "DEVOLUCION 03/07/2026 | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 11:13:10",
+      "bd": {
+        "fase": "final",
+        "registro": [
+          151,
+          "PROCESSED",
+          "REFUND",
+          "DE4402",
+          "2026-07-03 16:13:12.203296",
+          "2026-07-03 16:13:24.710838"
+        ]
+      },
+      "mensaje_sent": {
+        "processType": "REFUND",
+        "billingNumber": "271479",
+        "request": {
+          "idFactura": 137376756,
+          "idSeguimientoTipoCodigoDevolucion": "DE4402",
+          "fechaFormulacion": "2026-07-03T15:43:10Z",
+          "valorDevolucion": 2034,
+          "observacion": "DEVOLUCION 03/07/2026 | qa-cli TC-DEV-001 proceso=REFUND esperado=EXITO ejec=2026-07-03 11:13:10"
+        },
+        "response": {
+          "idSeguimientoFacturaGlosa": 1884117
+        },
+        "publishedAt": "2026-07-03T16:13:24.712134401",
+        "error": null,
+        "internalId": 1783095189
+      }
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion DRE003",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783095221,
+      "formulationDate": "2026-07-03T15:53:42Z",
+      "observation": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 11:13:42",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          152,
+          "FAILED",
+          "RESPONSE",
+          "DRE003",
+          "2026-07-03 16:13:44.239912",
+          "2026-07-03 16:13:56.860047"
+        ]
+      },
+      "mensaje_sent": {
+        "processType": "RESPONSE",
+        "billingNumber": "271479",
+        "request": {
+          "idSeguimientoFacturaDevolucion": 1884117,
+          "idSeguimientoTipoCodigoRespuesta": "DRE003",
+          "fechaRespuesta": "2026-07-03T15:53:42Z",
+          "observacionRespuesta": "RESPUESTA 03/07/2026 | qa-cli TC-DEV-002 proceso=RESPONSE esperado=EXITO ejec=2026-07-03 11:13:42"
+        },
+        "response": null,
+        "publishedAt": "2026-07-03T16:13:56.849047907",
+        "error": "{\"errors\":[{\"id\":\"400\",\"type\":\"400\",\"message\":\"\",\"detail\":\"Error\",\"fields\":{\"IdSeguimientoTipoCodigoRespuesta\":[\"El código de tipo de respuesta especificado no existe, no está activo o no pertenece al grupo RESPUESTA_DEV_PTS_PSS.\"]}}]}",
+        "internalId": 1783095221
+      },
+      "error": "AssertionError: Se esperaba exito pero llego error: {\"errors\":[{\"id\":\"400\",\"type\":\"400\",\"message\":\"\",\"detail\":\"Error\",\"fields\":{\"IdSeguimientoTipoCodigoRespuesta\":[\"El código de tipo de respuesta especificado no existe, no está activo o no pertenece al grupo RESPUESTA_DEV_PTS_PSS.\"]}}]}"
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783095349,
+      "formulationDate": "2026-07-03T16:05:50Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-003 proceso=REITERATION esperado=EXITO ejec=2026-07-03 11:15:50",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          153,
+          "PENDING",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 16:15:52.011243",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783095508,
+      "formulationDate": "2026-07-01T16:18:29Z",
+      "observation": "REITERACION 03/07/2026 | qa-cli TC-DEV-004 proceso=REITERATION esperado=ERROR ejec=2026-07-03 11:18:29",
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          154,
+          "PENDING",
+          "REITERATION",
+          "RE9601",
+          "2026-07-03 16:18:30.823153",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "tc_id": 1086080,
+    "tc_title": "Disparo y ejecución exitosa del integrador de glosas",
+    "ht_id": 1083516,
+    "ejecutor": "Hamilton Tabares",
+    "ambiente": "lab",
+    "escenario": "happy_path",
+    "descripcion_caso": "Disparo y ejecucion exitosa del integrador de glosas",
+    "timestamp": "2026-06-29T10:19:29.238854",
+    "fecha_legible": "29/06/2026 10:19:29",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.labsura.com/siifaintegrador/v1/integradores-glosas/facturas/proceso?proceso=glosa",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***"
+    },
+    "body": null,
+    "escenario": "happy_path"
+  },
+  "response": {
+    "status_code": null,
+    "duracion_ms": 0,
+    "body": "[DRY-RUN]",
+    "body_full_length": 9,
+    "headers": {},
+    "error": null
+  },
+  "validaciones": [],
+  "resultado_global": "FAIL"
+}

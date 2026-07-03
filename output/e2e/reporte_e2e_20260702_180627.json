@@ -1,0 +1,71 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "FAIL",
+    "detalle": {
+      "internalId": 1783033003,
+      "error": "AssertionError: El registro nunca aparecio en BD: el drenado no lo inserto"
+    }
+  },
+  {
+    "id": "TC-DEV-002",
+    "nombre": "Respuesta a devolucion RE9601",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783033123,
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          99,
+          "PENDING",
+          "RESPONSE",
+          "RE9601",
+          "2026-07-02 22:58:46.455945",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-003",
+    "nombre": "Reiteracion DRE003 fecha posterior a respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783033278,
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          100,
+          "PENDING",
+          "REITERATION",
+          "DRE003",
+          "2026-07-02 23:01:21.561208",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  },
+  {
+    "id": "TC-DEV-004",
+    "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "internalId": 1783033432,
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          101,
+          "PENDING",
+          "REITERATION",
+          "DRE003",
+          "2026-07-02 23:03:55.508194",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]

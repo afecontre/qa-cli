@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "tc_id": 1155990,
+    "tc_title": "Error al responder una glosa inexistente o inválida",
+    "ht_id": 1083518,
+    "ejecutor": "Andres Felipe Contreras",
+    "ambiente": "lab",
+    "escenario": "not_found",
+    "descripcion_caso": "Error al responder una glosa inexistente o invalida",
+    "timestamp": "2026-06-29T10:48:12.926218",
+    "fecha_legible": "29/06/2026 10:48:12",
+    "version_ejecutor": "v3.0"
+  },
+  "request": {
+    "method": "PUT",
+    "url": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos/respuestas",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-apikey": "***",
+      "Business-Line": "860005114"
+    },
+    "body": {
+      "idSeguimientoFacturaGlosa": 99999,
+      "idSeguimientoTipoCodigoRespuesta": "RE9502",
+      "fechaRespuesta": "2026-04-15T14:00:00Z",
+      "observacionRespuesta": "test"
+    },
+    "escenario": "not_found"
+  },
+  "response": {
+    "status_code": 400,
+    "duracion_ms": 544,
+    "body": "{\"errors\":[{\"id\":\"400\",\"type\":\"400\",\"message\":\"\",\"detail\":\"Error\",\"fields\":{\"IdSeguimientoFacturaGlosa\":[\"El seguimiento de factura con glosa especificado no existe.\"]}}]}",
+    "body_full_length": 171,
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 29 Jun 2026 15:48:11 GMT",
+      "cache-control": "no-store",
+      "x-frame-options": "DENY",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+      "request-context": "appId=cid-v1:2156ef92-866c-4e6e-a5b7-16e25463a3e9",
+      "x-permitted-cross-domain-policies": "none",
+      "pragma": "no-cache",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "Content-Length": "171",
+      "content-security-policy": "base-uri 'self'; default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'",
+      "permissions-policy": "geolocation=(), microphone=(), camera=()",
+      "set-cookie": "; Secure; HttpOnly; SameSite=Strict; Secure; HttpOnly; SameSite=Strict",
+      "x-request-id": "329a7a4c-69a5-4b77-bba1-0287c7b81f16",
+      "via": "1.1 google",
+      "Alt-Svc": "h3=\":443\"; ma=2592000"
+    },
+    "error": null
+  },
+  "validaciones": [
+    {
+      "nombre": "Conexion al endpoint",
+      "esperado": "Sin errores de red",
+      "obtenido": "Conexion exitosa",
+      "paso": true
+    },
+    {
+      "nombre": "HTTP Status segun TC",
+      "esperado": "En [404, 400, 422]",
+      "obtenido": "400",
+      "paso": true
+    },
+    {
+      "nombre": "Tiempo < 3000ms",
+      "esperado": "< 3000ms",
+      "obtenido": "544ms",
+      "paso": true
+    },
+    {
+      "nombre": "Response es JSON valido",
+      "esperado": "JSON parseable",
+      "obtenido": "JSON valido",
+      "paso": true
+    },
+    {
+      "nombre": "Body contiene alguno de ['no encontrada', 'not found', 'inexistente', 'invalido', 'invalid', 'error']",
+      "esperado": "Cualquiera de ['no encontrada', 'not found', 'inexistente', 'invalido', 'invalid', 'error']",
+      "obtenido": "Encontrado 'error'",
+      "paso": true
+    }
+  ],
+  "resultado_global": "PASS"
+}

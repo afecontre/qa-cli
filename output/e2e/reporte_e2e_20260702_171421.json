@@ -1,0 +1,21 @@
+[
+  {
+    "id": "TC-DEV-001",
+    "nombre": "Devolucion exitosa DE1601",
+    "estado": "PASS_PARCIAL",
+    "detalle": {
+      "bd": {
+        "fase": "pendiente",
+        "registro": [
+          4,
+          "PENDING",
+          "REFUND",
+          "DE1601",
+          "2026-07-02 22:04:34.923922",
+          null
+        ]
+      },
+      "mensaje_sent": null
+    }
+  }
+]
