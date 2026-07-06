@@ -63,3 +63,10 @@ probar_clave.py
 # Salidas y evidencias
 output/
 registro_bugs.csv
+
+# ===== SENSIBLES (agregado tras incidente) =====
+set_env.ps1
+probar_clave.py
+output/
+registro_bugs.csv
+*.pat
