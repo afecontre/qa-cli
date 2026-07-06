@@ -1,0 +1,113 @@
+{
+  "config": {
+    "rabbit": {
+      "base": "https://exotic-cobalt-camel.rmq2.cloudamqp.com/api",
+      "vhost": "siifa",
+      "user": "qa_usr"
+    },
+    "integrador": {
+      "url": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas-devoluciones/facturas/proceso"
+    },
+    "bd": {
+      "engine": "postgres",
+      "host": "34.23.227.177",
+      "port": 5432,
+      "database": "db-siifa-integrador",
+      "user": "postgres",
+      "tabla": "sc_siifa_factura_integrador.tb_refund_billing"
+    },
+    "flujos": {
+      "refund": {
+        "in": "sura.siifa.devolution.refund.billing.queue",
+        "sent": "sura.siifa.devolution.refund.sent.queue"
+      },
+      "response": {
+        "in": "sura.siifa.devolution.response.billing.queue",
+        "sent": "sura.siifa.devolution.response.sent.queue"
+      },
+      "reiteration": {
+        "in": "sura.siifa.devolution.reiterate.billing.queue",
+        "sent": "sura.siifa.devolution.reiteration.sent.queue"
+      }
+    }
+  },
+  "tcs": [
+    {
+      "id": "TC-DEV-001",
+      "nombre": "Devolucion exitosa DE4402",
+      "process": "refund",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "1",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-30",
+        "refundValue": 915809686,
+        "observation": "DEVOLUCION 03/07/2026",
+        "refundCode": "DE4402"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      }
+    },
+    {
+      "id": "TC-DEV-002",
+      "nombre": "Respuesta a devolucion DRE003",
+      "process": "response",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "2",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-20",
+        "refundValue": 915809686,
+        "observation": "RESPUESTA 03/07/2026",
+        "refundCode": "RE9601"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      }
+    },
+    {
+      "id": "TC-DEV-003",
+      "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+      "process": "reiteration",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "3",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-10",
+        "refundValue": 915809686,
+        "observation": "REITERACION 03/07/2026",
+        "refundCode": "DRE003"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      }
+    },
+    {
+      "id": "TC-DEV-004",
+      "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+      "process": "reiteration",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "3",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-2880",
+        "refundValue": 915809686,
+        "observation": "REITERACION 03/07/2026",
+        "refundCode": "RE9601"
+      },
+      "esperado": {
+        "resultado": "error",
+        "error_contiene": "debe ser posterior a la fecha de respuesta",
+        "bd_status": "FAILED"
+      }
+    }
+  ]
+}
