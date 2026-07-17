@@ -687,17 +687,26 @@ def procesar_tc(tc, tc_config, ambiente_key, ambiente_config, ejecutor,
         if ok:
             print(f"        [OK] Estado -> {ESTADO_EN_PROGRESO}")
 
-    print(f"        [EXEC] {tc_config['method']} {tc_config['path_template'][:45]}...")
-    resultado = ejecutar_endpoint(tc_config, ambiente_config, dry_run=dry_run)
-
-    if not dry_run:
-        validaciones = aplicar_validaciones(resultado, tc_config)
-        pasaron = todas_pasaron(validaciones)
-        ok_v = sum(1 for v in validaciones if v["paso"])
-        print(f"        [VALID] {ok_v}/{len(validaciones)} validaciones pasaron")
+    if tc_config.get("tipo") == "e2e_devolucion":
+        print(f"        [EXEC] E2E colas -> process={tc_config['e2e']['process']}")
+        from e2e_adapter import ejecutar_e2e
+        resultado, validaciones = ejecutar_e2e(tc_config, dry_run=dry_run,
+                                               tc_id=tc_id, ejecutor=ejecutor)
+        pasaron = todas_pasaron(validaciones) if not dry_run else True
+        if not dry_run:
+            ok_v = sum(1 for v in validaciones if v["paso"])
+            print(f"        [VALID] {ok_v}/{len(validaciones)} validaciones pasaron")
     else:
-        validaciones = []
-        pasaron = True
+        print(f"        [EXEC] {tc_config['method']} {tc_config['path_template'][:45]}...")
+        resultado = ejecutar_endpoint(tc_config, ambiente_config, dry_run=dry_run)
+        if not dry_run:
+            validaciones = aplicar_validaciones(resultado, tc_config)
+            pasaron = todas_pasaron(validaciones)
+            ok_v = sum(1 for v in validaciones if v["paso"])
+            print(f"        [VALID] {ok_v}/{len(validaciones)} validaciones pasaron")
+        else:
+            validaciones = []
+            pasaron = True
 
     evidencia = generar_evidencia(tc, tc_config, resultado, validaciones, ejecutor, ambiente_key, padre_id)
     archivo_evidencia = guardar_evidencia_local(evidencia, padre_id)

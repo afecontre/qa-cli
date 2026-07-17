@@ -4,10 +4,12 @@ QA-CLI - Comando unico para automatizar la creacion de Test Cases en Azure DevOp
 Uso:
     py qa-cli.py <ID_HU_o_HT>
     py qa-cli.py <ID1> <ID2> <ID3>...     (lote)
+    py qa-cli.py --yes <ID1> <ID2>...     (lote sin confirmacion)
 
 Ejemplos:
     py qa-cli.py 1129579
     py qa-cli.py 1129577 1129578 1129579
+    py qa-cli.py -y 1129577 1129578 1129579
 
 Flujo automatico:
     1. Lee la HU/HT de Azure DevOps
@@ -193,8 +195,23 @@ def copiar_al_portapapeles(texto):
 def obtener_wi(wid, expand_relations=False):
     expand = "&$expand=relations" if expand_relations else ""
     url = f"{BASE}/{PROJ}/_apis/wit/workitems/{wid}?api-version=7.1{expand}"
-    r = requests.get(url, headers=h_json(), timeout=15)
-    return r.json() if r.status_code == 200 else None
+    try:
+        r = requests.get(url, headers=h_json(), timeout=15)
+    except requests.exceptions.ConnectionError as e:
+        print(f"        [HTTP] Error de conexion: {e}")
+        return None
+    if r.status_code == 200:
+        return r.json()
+    msg = f"HTTP {r.status_code}"
+    if r.status_code == 401:
+        msg += " - No autorizado (PAT invalido o expirado)"
+    elif r.status_code == 403:
+        msg += " - Sin permisos para este work item"
+    elif r.status_code == 404:
+        msg += " - Work item no encontrado"
+    # Guardar detalle para que procesar_hu lo muestre
+    obtener_wi._ultimo_error = msg
+    return None
 
 
 def wi_a_markdown(wi):
@@ -322,17 +339,24 @@ def crear_tc(tc, padre_id, area_path, iteration_path):
 # ============================================================
 # FLUJO PRINCIPAL POR HU
 # ============================================================
-def procesar_hu(hu_id, idx=None, total=None):
+def procesar_hu(hu_id, idx=None, total=None, auto_confirmar=False):
     prefix = f"[{idx}/{total}] " if idx else ""
     print(f"\n{'=' * 70}")
     print(f"{prefix}PROCESANDO HU #{hu_id}")
     print('=' * 70)
 
     # Paso 1: Leer HU
+    obtener_wi._ultimo_error = ""
     print(f"\n  [1/4] Descargando HU #{hu_id}...")
     wi = obtener_wi(hu_id)
     if not wi:
+        detalle = getattr(obtener_wi, "_ultimo_error", "")
         print(f"  [ERROR] No se pudo obtener la HU #{hu_id}")
+        if detalle:
+            print(f"          Razon: {detalle}")
+        if "401" in detalle or "expirado" in detalle.lower():
+            print("          Renueva tu PAT en: https://dev.azure.com/SuraColombia/_usersSettings/tokens")
+            print("          Luego actualiza la variable: $env:AZURE_DEVOPS_PAT = '<nuevo_pat>'")
         return False
 
     fields = wi.get("fields", {})
@@ -453,10 +477,13 @@ IMPORTANTE: Al terminar, GUARDA TODOS los TCs en un archivo nuevo llamado "{arch
 
     # Confirmacion antes de subir
     print()
-    resp = input(f"  Subir estos {len(tcs)} TCs como hijos directos de la {tipo} #{hu_id}? (s/n): ").strip().lower()
-    if resp != "s":
-        print("  [CANCELADO]")
-        return False
+    if auto_confirmar:
+        print(f"  [AUTO] Subiendo {len(tcs)} TCs automaticamente (--yes)...")
+    else:
+        resp = input(f"  Subir estos {len(tcs)} TCs como hijos directos de la {tipo} #{hu_id}? (s/n): ").strip().lower()
+        if resp != "s":
+            print("  [CANCELADO]")
+            return False
 
     # Crear los TCs
     print(f"\n  [4/4] Creando TCs en Azure DevOps...")
@@ -496,9 +523,12 @@ def main():
         print("  py qa-cli.py 1129577 1129578 1129579       (lote)")
         sys.exit(1)
 
+    auto_confirmar = False
     ids = []
     for arg in sys.argv[1:]:
-        if arg.isdigit():
+        if arg in ("--yes", "-y"):
+            auto_confirmar = True
+        elif arg.isdigit():
             ids.append(int(arg))
         else:
             print(f"[WARN] Ignorando argumento no numerico: {arg}")
@@ -519,7 +549,7 @@ def main():
 
     for i, hu_id in enumerate(ids, 1):
         try:
-            ok = procesar_hu(hu_id, i, len(ids))
+            ok = procesar_hu(hu_id, i, len(ids), auto_confirmar=auto_confirmar)
             if not ok:
                 fallidos.append(hu_id)
         except KeyboardInterrupt:
