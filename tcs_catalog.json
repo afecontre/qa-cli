@@ -497,6 +497,28 @@
           "request.observacion"
         ]
       }
+    },
+    "1163442": {
+      "tipo": "endpoint_http",
+      "escenario": "descarga_exitosa_nit_arl_poliza",
+      "descripcion": "Descarga exitosa de facturas para NIT ARL/Poliza (890903790). COBERTURA PARCIAL: falta el NIT de EPS para validar la conmutacion completa de credenciales.",
+      "method": "GET",
+      "path_template": "/siifaintegrador/v1/facturas",
+      "headers_extra": {
+        "Business-Line": "890903790"
+      },
+      "apikey_tipo": "valida",
+      "validaciones": {
+        "status_esperado": [
+          200
+        ],
+        "body_es_json": true,
+        "body_min_items": 1,
+        "body_contiene": [
+          "nitAdquiriente",
+          "890903790"
+        ]
+      }
     }
   }
 }

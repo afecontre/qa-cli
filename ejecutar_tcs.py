@@ -287,7 +287,9 @@ def ejecutar_endpoint(tc_config, ambiente_config, dry_run=False):
         qs = "&".join(f"{k}={v}" for k, v in query.items())
         url = f"{url}?{qs}"
 
-    headers = {"Content-Type": "application/json"}
+    headers = {}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
     if apikey:
         headers["x-apikey"] = apikey
     headers.update(headers_extra)
