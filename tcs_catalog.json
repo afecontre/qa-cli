@@ -519,6 +519,85 @@
           "890903790"
         ]
       }
+    },
+    "1171857": {
+      "tipo": "e2e_devolucion",
+      "escenario": "e2e_refund_happy_path",
+      "descripcion": "Publicacion exitosa del resultado de registro de devolucion (E2E: cola -> integrador -> BD)",
+      "e2e": {
+        "process": "refund",
+        "payload": {
+          "billingNumber": "281322571",
+          "nitContractor": "800088702",
+          "internalId": "1",
+          "nitContracting": "800225057",
+          "formulationDate": "auto-30",
+          "refundValue": 915809686,
+          "observation": "DEVOLUCION 03/07/2026",
+          "refundCode": "DE4402"
+        },
+        "esperado": {
+          "resultado": "exito",
+          "bd_status": "PROCESSED"
+        }
+      }
+    },
+    "1171867": {
+      "tipo": "e2e_devolucion",
+      "escenario": "e2e_reiteration_happy_path",
+      "descripcion": "Publicacion exitosa de la confirmacion de reiteracion (E2E: cola -> integrador -> BD)",
+      "e2e": {
+        "process": "reiteration",
+        "payload": {
+          "billingNumber": "281322571",
+          "nitContractor": "800088702",
+          "internalId": "3",
+          "nitContracting": "800225057",
+          "formulationDate": "auto-10",
+          "refundValue": 915809686,
+          "observation": "REITERACION 03/07/2026",
+          "refundCode": "RE9601"
+        },
+        "esperado": {
+          "resultado": "exito",
+          "bd_status": "PROCESSED"
+        }
+      }
+    },
+    "1218229": {
+      "tipo": "endpoint_http",
+      "escenario": "ariba_sin_pausa_http_200",
+      "descripcion": "Integrador procesa contrato ARIBA sin demora artificial cuando responde 200. COBERTURA PARCIAL: valida que UNA peticion responda rapido y sin backoff; no mide el intervalo entre peticiones consecutivas (arquitectura actual ejecuta 1 request por TC, no una secuencia).",
+      "method": "GET",
+      "path_template": "/api/siifa/v1/ariba/contratos/CW2239461",
+      "apikey_tipo": "valida",
+      "validaciones": {
+        "status_esperado": [
+          200
+        ],
+        "body_es_json": true,
+        "tiempo_max_ms": 5000
+      }
+    },
+    "1218228": {
+      "tipo": "ariba_backoff",
+      "escenario": "backoff_429_recuperacion",
+      "descripcion": "Prueba de caja negra: invoca el endpoint rotando entre 6 contratos reales (CW2239461, CW2239459, CW2239441, CW2238383, CW2239454, CW2238438) hasta obtener HTTP 429, luego hace polling cada 10s (hasta 120s max) para MEDIR el tiempo real de recuperacion. LIMITACION CONOCIDA: no se puede confirmar si el 429 se origina en Apigee o en ARIBA internamente, ni correlacionar el tiempo medido con la variable ARIBA_RATE_LIMIT_DELAY_SECONDS.",
+      "path_template": "/api/siifa/v1/ariba/contratos/{contrato_id}",
+      "apikey_tipo": "valida",
+      "backoff": {
+        "max_intentos": 10,
+        "intervalo_polling_segundos": 10,
+        "espera_maxima_segundos": 120
+      },
+      "contratos": [
+        "CW2239461",
+        "CW2239459",
+        "CW2239441",
+        "CW2238383",
+        "CW2239454",
+        "CW2238438"
+      ]
     }
   }
 }

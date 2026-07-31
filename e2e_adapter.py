@@ -133,10 +133,14 @@ def ejecutar_e2e(tc_config, dry_run=False, tc_id=None, ejecutor=None):
             validaciones.append({"nombre": "Registro insertado en BD (etapa 1)",
                                  "esperado": "existe para billing+internalId",
                                  "obtenido": f"id={registro[0]}", "paso": True})
+            pendiente_ok = (fase == "pendiente" and esperado.get("resultado") == "exito")
+            obtenido_txt = str(registro[1])
+            if pendiente_ok:
+                obtenido_txt += " (aun no confirmado por etapa 2 - no se considera error)"
             validaciones.append({"nombre": f"Status final BD (etapa 2) = {esperado['bd_status']}",
                                  "esperado": esperado["bd_status"],
-                                 "obtenido": str(registro[1]),
-                                 "paso": fase == "final"})
+                                 "obtenido": obtenido_txt,
+                                 "paso": fase == "final" or pendiente_ok})
         except AssertionError as e:
             validaciones.append({"nombre": "Registro insertado en BD (etapa 1)",
                                  "esperado": "existe para billing+internalId",

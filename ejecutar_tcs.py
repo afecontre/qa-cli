@@ -2,19 +2,14 @@
 """
 ejecutar_tcs_v3.py - Ejecutor de Test Cases con catalogo GRANULAR por TC.
 
-v3.0 - CAMBIO ARQUITECTONICO IMPORTANTE:
-  - El catalogo ahora es por TC (no por HT)
-  - Cada TC tiene sus datos especificos: happy/sad path, datos, validaciones
-  - Si un TC no esta catalogado: lo OMITE (no ejecuta endpoint default)
-  - Garantiza que la ejecucion CORRESPONDE al objetivo del TC
+v3.0 - El catalogo es por TC (no por HT). TCs no catalogados se OMITEN.
+v3.2 - Integracion robot E2E de colas (tipo: "e2e_devolucion").
+v3.3 - Prueba de backoff/rate-limit por caja negra (tipo: "ariba_backoff"):
+       llama repetido hasta 429, espera, confirma recuperacion con 200.
+       NOTA: no distingue si el 429 se origina en Apigee o en ARIBA.
 
 Uso:
     py ejecutar_tcs_v3.py <ID_HU_o_HT> [--ambiente lab|dev] [--dry-run]
-
-Requiere:
-    - tcs_catalog.json (catalogo granular por TC)
-    - config.json
-    - Variables de entorno: AZURE_DEVOPS_PAT, SURA_APIKEY_LAB o SURA_APIKEY_DEV
 """
 
 import argparse
@@ -36,7 +31,7 @@ from generador_karate import generar_feature_karate
 # CONFIGURACION
 # ============================================================
 CONFIG_PATH = "config.json"
-CATALOGO_PATH = "tcs_catalog.json"  # NUEVO catalogo granular
+CATALOGO_PATH = "tcs_catalog.json"
 OUTPUT_DIR = Path("output") / "ejecuciones"
 
 ESTADO_EN_PROGRESO = "En progreso"
@@ -192,7 +187,6 @@ def validar_padre_y_tcs(padre_id):
 
     print(f"  [OK] {len(tcs)} Test Cases encontrados")
 
-    # Filtrar legados
     tcs_validos = []
     tcs_legados = []
     for tc in tcs:
@@ -226,17 +220,14 @@ def validar_padre_y_tcs(padre_id):
 
 
 def filtrar_tcs_catalogados(tcs_validos):
-    """Separa TCs catalogados de los no catalogados (granularidad por TC)."""
     catalogados = []
     no_catalogados = []
-
     for tc in tcs_validos:
         tc_id_str = str(tc["id"])
         if tc_id_str in CATALOGO.get("tcs", {}):
             catalogados.append((tc, CATALOGO["tcs"][tc_id_str]))
         else:
             no_catalogados.append(tc)
-
     return catalogados, no_catalogados
 
 
@@ -244,7 +235,6 @@ def filtrar_tcs_catalogados(tcs_validos):
 # RESOLUCION DE DATOS DE PRUEBA
 # ============================================================
 def resolver_path_params(template, path_params):
-    """Reemplaza {variables} en el path con los datos del catalogo."""
     datos_prueba = CATALOGO.get("datos_prueba", {})
     resultado = template
     for var, key in path_params.items():
@@ -254,11 +244,9 @@ def resolver_path_params(template, path_params):
 
 
 def obtener_apikey(tipo, ambiente_config):
-    """Devuelve la apikey segun el tipo: 'valida' o 'invalida'."""
     if tipo == "valida":
         return os.environ.get(ambiente_config["apikey_env"])
     elif tipo == "invalida":
-        # Usa un apikey claramente invalida para probar denegacion
         return "INVALID_KEY_FOR_TESTING_ONLY"
     elif tipo == "vacia":
         return ""
@@ -287,6 +275,8 @@ def ejecutar_endpoint(tc_config, ambiente_config, dry_run=False):
         qs = "&".join(f"{k}={v}" for k, v in query.items())
         url = f"{url}?{qs}"
 
+    # v3.3: Content-Type solo si hay body real (Postman no lo envia en GET sin body;
+    # el WAF de SIIFA rechazaba con Formato-002 cuando se enviaba sin body real)
     headers = {}
     if body is not None:
         headers["Content-Type"] = "application/json"
@@ -360,14 +350,142 @@ def ejecutar_endpoint(tc_config, ambiente_config, dry_run=False):
 
 
 # ============================================================
+# BACKOFF/RATE-LIMIT ARIBA (v3.3)
+# ============================================================
+def ejecutar_backoff_ariba(tc_config, ambiente_config, dry_run=False):
+    """Llama repetidamente (rotando entre varios contratos) hasta obtener 429,
+    luego hace polling para medir el tiempo real de recuperacion.
+    NOTA: no distingue si el 429 se origina en Apigee o en ARIBA; valida el
+    comportamiento observable desde afuera (recuperacion tras espera)."""
+    host = ambiente_config["host"]
+    template = tc_config["path_template"]
+    contratos = tc_config.get("contratos") or [None]
+    apikey = obtener_apikey(tc_config.get("apikey_tipo", "valida"), ambiente_config)
+    headers = {}
+    if apikey:
+        headers["x-apikey"] = apikey
+    headers.update(tc_config.get("headers_extra", {}))
+
+    def url_para(indice):
+        contrato_id = contratos[indice % len(contratos)]
+        if contrato_id and "{contrato_id}" in template:
+            path = template.replace("{contrato_id}", str(contrato_id))
+        elif contrato_id:
+            path = template.rsplit("/", 1)[0] + "/" + str(contrato_id)
+        else:
+            path = resolver_path_params(template, tc_config.get("path_params", {}))
+        return f"https://{host}{path}", contrato_id
+
+    url_muestra, _ = url_para(0)
+    request_info = {"method": "GET", "url": f"{url_muestra} (rotando {len(contratos)} contrato(s))",
+                    "headers": headers, "body": None,
+                    "escenario": tc_config.get("escenario", "default")}
+
+    if dry_run:
+        return ({"status_code": None, "duracion_ms": 0, "body_response": "[DRY-RUN]",
+                 "headers_response": {}, "error": None, "request": request_info}, [])
+
+    backoff_cfg = tc_config.get("backoff", {})
+    max_intentos = backoff_cfg.get("max_intentos", 10)
+
+    validaciones = []
+    intentos_log = []
+    status_429_en_intento = None
+    body_429 = ""
+    inicio = time.time()
+
+    for intento in range(1, max_intentos + 1):
+        url, contrato_id = url_para(intento - 1)
+        try:
+            r = requests.get(url, headers=headers, timeout=30)
+        except Exception as e:
+            validaciones.append({"nombre": "Conexion al endpoint", "esperado": "sin errores",
+                                 "obtenido": str(e), "paso": False})
+            return ({"status_code": None, "duracion_ms": 0, "body_response": "",
+                    "headers_response": {}, "error": str(e), "request": request_info}, validaciones)
+        intentos_log.append({"contrato": contrato_id, "status": r.status_code})
+        if r.status_code == 429:
+            status_429_en_intento = intento
+            body_429 = r.text
+            break
+        time.sleep(0.3)
+
+    resumen_intentos = [f"{it['contrato']}={it['status']}" for it in intentos_log]
+    validaciones.append({
+        "nombre": f"Se obtuvo HTTP 429 dentro de {max_intentos} intentos (rotando contratos)",
+        "esperado": "429 presente",
+        "obtenido": f"secuencia: {resumen_intentos}",
+        "paso": status_429_en_intento is not None,
+    })
+
+    mensaje_esperado = backoff_cfg.get("mensaje_429_esperado", "API rate limit exceeded")
+    if status_429_en_intento is not None:
+        contiene_mensaje = mensaje_esperado.lower() in body_429.lower()
+        validaciones.append({
+            "nombre": f"El 429 contiene el mensaje '{mensaje_esperado}'",
+            "esperado": mensaje_esperado,
+            "obtenido": body_429[:200] if body_429 else "(body vacio)",
+            "paso": contiene_mensaje,
+        })
+
+    # Polling adaptativo: en vez de asumir un tiempo fijo, se mide cuanto tarda
+    # de verdad en recuperarse (reintenta cada N segundos hasta un maximo).
+    status_recuperacion = None
+    recuperado = False
+    segundos_reales_recuperacion = None
+    if status_429_en_intento is not None:
+        intervalo = backoff_cfg.get("intervalo_polling_segundos", 10)
+        espera_maxima = backoff_cfg.get("espera_maxima_segundos", 120)
+        transcurrido = 0
+        idx_contrato = status_429_en_intento
+        while transcurrido < espera_maxima:
+            time.sleep(intervalo)
+            transcurrido += intervalo
+            url2, _ = url_para(idx_contrato)
+            r2 = requests.get(url2, headers=headers, timeout=30)
+            status_recuperacion = r2.status_code
+            idx_contrato += 1
+            if r2.status_code == 200:
+                recuperado = True
+                segundos_reales_recuperacion = transcurrido
+                break
+
+    validaciones.append({
+        "nombre": f"Recupera HTTP 200 dentro de {backoff_cfg.get('espera_maxima_segundos', 120)}s (polling cada {backoff_cfg.get('intervalo_polling_segundos', 10)}s)",
+        "esperado": "200",
+        "obtenido": (f"recupero en ~{segundos_reales_recuperacion}s" if recuperado
+                    else f"status={status_recuperacion} tras {backoff_cfg.get('espera_maxima_segundos', 120)}s (no recupero)"),
+        "paso": recuperado,
+    })
+
+    duracion_ms = int((time.time() - inicio) * 1000)
+    body_resumen = json.dumps({
+        "intentos": intentos_log,
+        "intento_donde_broto_429": status_429_en_intento,
+        "body_429": body_429[:500] if body_429 else None,
+        "segundos_reales_hasta_recuperacion": segundos_reales_recuperacion,
+        "status_final": status_recuperacion,
+        "nota": "No se confirma si el 429 se origino en Apigee o en ARIBA (limite de acceso externo)",
+    }, ensure_ascii=False)
+
+    resultado = {
+        "status_code": status_recuperacion or (intentos_log[-1] if intentos_log else None),
+        "duracion_ms": duracion_ms,
+        "body_response": body_resumen,
+        "headers_response": {},
+        "error": None,
+        "request": request_info,
+    }
+    return resultado, validaciones
+
+
+# ============================================================
 # VALIDACIONES SEGUN EL TC ESPECIFICO
 # ============================================================
 def aplicar_validaciones(resultado, tc_config):
-    """Aplica validaciones especificas del TC, no genericas."""
     validaciones = []
     val_config = tc_config.get("validaciones", {})
 
-    # 1. Sin error de conexion
     if resultado["error"]:
         validaciones.append({
             "nombre": "Conexion al endpoint",
@@ -384,7 +502,6 @@ def aplicar_validaciones(resultado, tc_config):
         "paso": True,
     })
 
-    # 2. Status HTTP segun lo esperado por el TC
     status = resultado["status_code"]
     expected = val_config.get("status_esperado", [200])
     validaciones.append({
@@ -394,7 +511,6 @@ def aplicar_validaciones(resultado, tc_config):
         "paso": status in expected,
     })
 
-    # 3. Tiempo
     duracion = resultado["duracion_ms"]
     tmax = val_config.get("tiempo_max_ms", 3000)
     validaciones.append({
@@ -406,7 +522,6 @@ def aplicar_validaciones(resultado, tc_config):
 
     body = resultado["body_response"] or ""
 
-    # 4. JSON valido (si el TC lo pide)
     if val_config.get("body_es_json"):
         try:
             json.loads(body) if body else None
@@ -424,7 +539,6 @@ def aplicar_validaciones(resultado, tc_config):
                 "paso": False,
             })
 
-    # 5. Body longitud minima
     if "body_min_length" in val_config:
         min_len = val_config["body_min_length"]
         validaciones.append({
@@ -434,7 +548,6 @@ def aplicar_validaciones(resultado, tc_config):
             "paso": len(body) >= min_len,
         })
 
-    # 6. Body contiene textos especificos
     if "body_contiene" in val_config:
         for texto in val_config["body_contiene"]:
             validaciones.append({
@@ -444,7 +557,6 @@ def aplicar_validaciones(resultado, tc_config):
                 "paso": texto.lower() in body.lower(),
             })
 
-    # 7. Body contiene alguno (para auth_invalid: 'unauthorized', 'forbidden', etc.)
     if "body_contiene_alguno" in val_config:
         opciones = val_config["body_contiene_alguno"]
         encontrado = None
@@ -459,15 +571,11 @@ def aplicar_validaciones(resultado, tc_config):
             "paso": encontrado is not None,
         })
 
-    # 8. Items minimos/maximos en resultado
     if "body_min_items" in val_config or "body_max_items" in val_config:
         try:
             data = json.loads(body) if body else {}
             items = data.get("resultado", data) if isinstance(data, dict) else data
-            if isinstance(items, list):
-                n_items = len(items)
-            else:
-                n_items = 0
+            n_items = len(items) if isinstance(items, list) else 0
 
             if "body_min_items" in val_config:
                 mn = val_config["body_min_items"]
@@ -513,7 +621,7 @@ def generar_evidencia(tc, tc_config, resultado, validaciones, ejecutor, ambiente
             "descripcion_caso": tc_config.get("descripcion", ""),
             "timestamp": datetime.now().isoformat(),
             "fecha_legible": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
-            "version_ejecutor": "v3.0",
+            "version_ejecutor": "v3.3",
         },
         "request": resultado["request"],
         "response": {
@@ -583,7 +691,7 @@ def vincular_attachment(tc_id, attachment_url, nombre):
         "value": {
             "rel": "AttachedFile",
             "url": attachment_url,
-            "attributes": {"comment": f"Evidencia v3.0 - {nombre}"},
+            "attributes": {"comment": f"Evidencia v3.3 - {nombre}"},
         }
     }]
     r = requests.patch(url, headers=h_patch(), json=ops, timeout=15)
@@ -634,7 +742,7 @@ def construir_comentario(evidencia, nombre_attachment):
 
     html = f"""
 <div style='font-family:Segoe UI,Arial,sans-serif;border-left:4px solid {color};padding:12px 18px;background:#f8f9fa;'>
-    <h3 style='margin:0 0 12px 0;color:{color};'>{icono} {badge} - Ejecucion Automatica v3.0</h3>
+    <h3 style='margin:0 0 12px 0;color:{color};'>{icono} {badge} - Ejecucion Automatica v3.3</h3>
 
     <table style='border-collapse:collapse;margin-bottom:12px;'>
         <tr><td style='padding:3px 12px 3px 0;'><b>Ejecutor:</b></td><td>{meta['ejecutor']}</td></tr>
@@ -689,7 +797,9 @@ def procesar_tc(tc, tc_config, ambiente_key, ambiente_config, ejecutor,
         if ok:
             print(f"        [OK] Estado -> {ESTADO_EN_PROGRESO}")
 
-    if tc_config.get("tipo") == "e2e_devolucion":
+    tipo_tc = tc_config.get("tipo")
+
+    if tipo_tc == "e2e_devolucion":
         print(f"        [EXEC] E2E colas -> process={tc_config['e2e']['process']}")
         from e2e_adapter import ejecutar_e2e
         resultado, validaciones = ejecutar_e2e(tc_config, dry_run=dry_run,
@@ -698,6 +808,15 @@ def procesar_tc(tc, tc_config, ambiente_key, ambiente_config, ejecutor,
         if not dry_run:
             ok_v = sum(1 for v in validaciones if v["paso"])
             print(f"        [VALID] {ok_v}/{len(validaciones)} validaciones pasaron")
+
+    elif tipo_tc == "ariba_backoff":
+        print(f"        [EXEC] Backoff test -> {tc_config['path_template']}")
+        resultado, validaciones = ejecutar_backoff_ariba(tc_config, ambiente_config, dry_run=dry_run)
+        pasaron = todas_pasaron(validaciones) if not dry_run else True
+        if not dry_run:
+            ok_v = sum(1 for v in validaciones if v["paso"])
+            print(f"        [VALID] {ok_v}/{len(validaciones)} validaciones pasaron")
+
     else:
         print(f"        [EXEC] {tc_config['method']} {tc_config['path_template'][:45]}...")
         resultado = ejecutar_endpoint(tc_config, ambiente_config, dry_run=dry_run)
@@ -730,28 +849,27 @@ def procesar_tc(tc, tc_config, ambiente_key, ambiente_config, ejecutor,
     else:
         print(f"        [WARN] Attachment evidencia: {err}")
 
-    # ============================================================
-    # NUEVO v3.1: Generar y subir .feature Karate como entregable
-    # ============================================================
-    try:
-        karate_output_dir = Path("output") / "karate_features" / f"HT_{padre_id}"
-        feature_path = generar_feature_karate(
-            tc=tc,
-            tc_config=tc_config,
-            ambiente_config=ambiente_config,
-            ht_id=padre_id,
-            datos_prueba=CATALOGO.get("datos_prueba", {}),
-            output_dir=karate_output_dir
-        )
-        print(f"        [KARATE] Feature generado: {feature_path.name}")
+    # Karate solo aplica a endpoints HTTP normales (no a colas ni al backoff loop)
+    if tipo_tc not in ("e2e_devolucion", "ariba_backoff"):
+        try:
+            karate_output_dir = Path("output") / "karate_features" / f"HT_{padre_id}"
+            feature_path = generar_feature_karate(
+                tc=tc,
+                tc_config=tc_config,
+                ambiente_config=ambiente_config,
+                ht_id=padre_id,
+                datos_prueba=CATALOGO.get("datos_prueba", {}),
+                output_dir=karate_output_dir
+            )
+            print(f"        [KARATE] Feature generado: {feature_path.name}")
 
-        feature_url, feature_err = subir_attachment(feature_path)
-        if feature_url and vincular_attachment(tc_id, feature_url, feature_path.name):
-            print(f"        [OK] .feature Karate vinculado al TC")
-        else:
-            print(f"        [WARN] No se pudo subir .feature: {feature_err}")
-    except Exception as e:
-        print(f"        [WARN] Error generando .feature Karate: {e}")
+            feature_url, feature_err = subir_attachment(feature_path)
+            if feature_url and vincular_attachment(tc_id, feature_url, feature_path.name):
+                print(f"        [OK] .feature Karate vinculado al TC")
+            else:
+                print(f"        [WARN] No se pudo subir .feature: {feature_err}")
+        except Exception as e:
+            print(f"        [WARN] Error generando .feature Karate: {e}")
 
     if agregar_comentario(tc_id, construir_comentario(evidencia, nombre_attachment)):
         print(f"        [OK] Comentario agregado")
@@ -794,7 +912,7 @@ def main():
 
     print()
     print("#" * 70)
-    print(f"#  EJECUTOR DE TEST CASES v3.0 (catalogo granular por TC)")
+    print(f"#  EJECUTOR DE TEST CASES v3.3 (catalogo granular por TC)")
     print(f"#  HU/HT: #{padre_id}  |  Ambiente: {ambiente_key.upper()}")
     print(f"#  Modo: {'DRY-RUN' if dry_run else 'REAL'}")
     print("#" * 70)
@@ -803,7 +921,6 @@ def main():
     if not padre:
         sys.exit(1)
 
-    # NUEVO: filtrar solo los catalogados
     print(f"\n[4/7] Filtrando TCs catalogados...")
     catalogados, no_catalogados = filtrar_tcs_catalogados(tcs_validos)
 
@@ -821,7 +938,6 @@ def main():
         for tc in no_catalogados:
             print(f"    - TC #{tc['id']}: {tc.get('fields', {}).get('System.Title', '')[:55]}")
 
-    # Ambiente
     print(f"\n[5/7] Configurando ambiente {ambiente_key.upper()}...")
     ambiente_config = CATALOGO["ambientes"].get(ambiente_key)
     if not ambiente_config:
@@ -834,7 +950,6 @@ def main():
         sys.exit(1)
     print(f"  [OK] Host: {ambiente_config['host']}")
 
-    # Ejecutor
     print(f"\n[6/7] Quien ejecuta?")
     ejecutor = ""
     while True:
@@ -854,7 +969,6 @@ def main():
         print()
     print(f"  [OK] Ejecutor: {ejecutor}")
 
-    # Resumen
     print(f"\n[7/7] Resumen pre-ejecucion:")
     print(f"        TCs a ejecutar (catalogados):  {len(catalogados)}")
     if no_catalogados:
@@ -868,7 +982,6 @@ def main():
         print("[CANCELADO]")
         sys.exit(0)
 
-    # Ejecutar
     resultados = []
     for i, (tc, tc_config) in enumerate(catalogados, 1):
         try:
@@ -882,7 +995,6 @@ def main():
             print(f"        [ERROR] {e}")
             resultados.append({"tc_id": tc["id"], "resultado": "ERROR"})
 
-    # Resumen final
     print()
     print("=" * 70)
     print("RESUMEN FINAL")
