@@ -195,3 +195,12 @@ def ejecutar_e2e(tc_config, dry_run=False, tc_id=None, ejecutor=None):
         "request": request_info,
     }
     return resultado, validaciones
+
+
+SOPORTA_KARATE = False  # no aplica: es un flujo de colas, no un endpoint HTTP directo
+
+
+def ejecutar(tc_config, ambiente_config=None, dry_run=False, tc_id=None, ejecutor=None):
+    """Interfaz estandar del registry (ambiente_config no se usa aqui:
+    la config de colas/BD vive en tcs_devoluciones.json)."""
+    return ejecutar_e2e(tc_config, dry_run=dry_run, tc_id=tc_id, ejecutor=ejecutor)

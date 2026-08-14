@@ -1,0 +1,40 @@
+[
+  {
+    "tipo_prueba": [
+      "Otro"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "1033193, 1033200, 1033207, 1033214, 1033221, 1033235, 1033242, 1033249, 1033277, 1033291, 1033298, 1033344, 1033383, 1033390, 1033397, 1033404, 1033411, 1033418, 1033425, 1033432, 1033439, 1033446, 1110835, 1113358, 1135020, 1150318",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=E2E, Tipo de ejecucion=Manual. (26 Casos de prueba)",
+    "roles": "",
+    "otro_cual": "E2E"
+  },
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Automatizada",
+    "id_hus": "1113366, 1113370, 1113393, 1113395, 1113404, 1113406, 1113661, 1113662, 1113666, 1113667, 1113675, 1113677, 1113704, 1113706, 1113710, 1113714, 1113731, 1113732, 1115697, 1137258, 1137259, 1137269, 1138001, 1150325",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Automatizado. (24 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "1033312, 1078399, 1078401, 1141990, 1141999, 1142020, 1142057, 1142109, 1142111, 1142270, 1142309, 1142312, 1155060",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Manual. (13 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Otro"
+    ],
+    "tipo_ejecucion": "Automatizada",
+    "id_hus": "1111170, 1111224, 1111230, 1111257, 1111260, 1137268, 1137278, 1137279",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=E2E, Tipo de ejecucion=Automatizado. (8 Casos de prueba)",
+    "roles": "",
+    "otro_cual": "E2E"
+  }
+]

@@ -1,18 +1,48 @@
 # -*- coding: utf-8 -*-
-"""qa_core.py - Modulo comun del toolkit qa-cli."""
-import base64, json, os, re
+"""
+qa_core.py - Modulo comun del toolkit qa-cli.
+
+Centraliza lo que hoy esta duplicado en 14 scripts:
+  - Carga de config.json
+  - Autenticacion y headers de Azure DevOps
+  - Operaciones ADO (leer WI, cambiar estado, comentar, adjuntar)
+  - Utilidades compartidas (limpiar_html, es_gherkin)
+
+Uso tipico:
+    from qa_core import Config, ADO, limpiar_html, es_gherkin
+
+    cfg = Config()                 # lee config.json
+    ado = ADO(cfg)                 # toma AZURE_DEVOPS_PAT del entorno
+    wi = ado.get_wi(1129579, relations=True)
+    ado.set_estado(1129579, "En progreso")
+    ado.comentar(1129579, "<b>Hola</b>")
+    url = ado.subir_attachment("evidencia.json")
+    ado.vincular_attachment(1129579, url, "evidencia.json")
+"""
+import base64
+import json
+import os
+import re
+import sys
+
 import requests
 
 TIMEOUT = 30
-API = "7.1"
+API = "7.1"                 # version unica para todo el toolkit
 API_COMMENTS = "7.1-preview.4"
 API_WIQL = "7.1"
 
 
+# ============================================================
+# CONFIG
+# ============================================================
 class Config:
+    """Lee config.json (utf-8-sig por el BOM de Windows) y expone lo comun."""
+
     def __init__(self, path="config.json"):
         if not os.path.exists(path):
-            raise SystemExit(f"[ERROR] No se encontro {path}")
+            raise SystemExit(f"[ERROR] No se encontro {path}. "
+                             f"Copia config.json.example -> config.json")
         with open(path, encoding="utf-8-sig") as f:
             self._raw = json.load(f)
         self.organization = self._raw["organization"]
@@ -24,7 +54,12 @@ class Config:
         return self._raw.get(clave, default)
 
 
+# ============================================================
+# CLIENTE AZURE DEVOPS
+# ============================================================
 class ADO:
+    """Cliente minimo de Azure DevOps con auth por PAT."""
+
     def __init__(self, cfg: Config, pat=None):
         self.cfg = cfg
         self.pat = pat or os.environ.get("AZURE_DEVOPS_PAT")
@@ -34,6 +69,7 @@ class ADO:
         if not self.pat:
             raise SystemExit("[ERROR] PAT requerido (AZURE_DEVOPS_PAT)")
 
+    # ---- headers ----
     def _headers(self, patch=False, octet=False):
         token = base64.b64encode(f":{self.pat}".encode()).decode()
         h = {"Authorization": f"Basic {token}"}
@@ -48,6 +84,7 @@ class ADO:
     def _wit(self, recurso):
         return f"{self.cfg.base}/{self.cfg.project}/_apis/wit/{recurso}"
 
+    # ---- lectura ----
     def get_wi(self, wid, relations=False):
         exp = "&$expand=relations" if relations else ""
         url = self._wit(f"workitems/{wid}?api-version={API}{exp}")
@@ -68,6 +105,7 @@ class ADO:
         return todos
 
     def get_descendientes(self, parent_id):
+        """IDs de todos los descendientes (recursivo) via WIQL."""
         query = f"""
             SELECT [System.Id] FROM workitemLinks
             WHERE [Source].[System.Id] = {parent_id}
@@ -86,6 +124,7 @@ class ADO:
                     ids.append(tid)
         return ids
 
+    # ---- escritura ----
     def set_estado(self, wid, estado):
         url = self._wit(f"workitems/{wid}?api-version={API}")
         ops = [{"op": "add", "path": "/fields/System.State", "value": estado}]
@@ -113,6 +152,9 @@ class ADO:
         return r.status_code in (200, 201)
 
 
+# ============================================================
+# UTILIDADES COMPARTIDAS
+# ============================================================
 def limpiar_html(html):
     if not html:
         return ""
@@ -132,5 +174,45 @@ def es_gherkin(tc):
 
 
 def cargar_json(path):
+    """Carga JSON tolerando BOM de Windows."""
     with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
+
+
+# ============================================================
+# CATALOGO COMPARTIDO (para que los adaptadores no dependan de
+# ejecutar_tcs.py y se evite el import circular)
+# ============================================================
+_catalogo_cache = None
+
+
+def cargar_catalogo(path="tcs_catalog.json"):
+    """Carga tcs_catalog.json una sola vez (cacheado) y lo comparte entre
+    ejecutar_tcs.py y cualquier adaptador que lo necesite (ej. datos_prueba)."""
+    global _catalogo_cache
+    if _catalogo_cache is None:
+        _catalogo_cache = cargar_json(path)
+    return _catalogo_cache
+
+
+def resolver_path_params(template, path_params, datos_prueba=None):
+    """Reemplaza {variables} en un path template con valores de datos_prueba.
+    Generico: no depende de ningun estado global de un script en particular."""
+    datos_prueba = datos_prueba if datos_prueba is not None else {}
+    resultado = template
+    for var, key in (path_params or {}).items():
+        valor = datos_prueba.get(key, key)
+        resultado = resultado.replace("{" + var + "}", str(valor))
+    return resultado
+
+
+def obtener_apikey(tipo, ambiente_config):
+    """Devuelve la apikey segun el tipo declarado en el TC: 'valida'/'invalida'/'vacia'."""
+    if tipo == "valida":
+        return os.environ.get(ambiente_config["apikey_env"])
+    elif tipo == "invalida":
+        return "INVALID_KEY_FOR_TESTING_ONLY"
+    elif tipo == "vacia":
+        return ""
+    else:
+        return os.environ.get(ambiente_config["apikey_env"])

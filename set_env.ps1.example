@@ -1,0 +1,16 @@
+# set_env.ps1.example - Plantilla de credenciales QA SIIFA
+# 
+# USO:
+#   1. Copia este archivo: cp set_env.ps1.example set_env.ps1
+#   2. Rellena con tus credenciales reales
+#   3. Ejecuta: . .\set_env.ps1
+#
+# set_env.ps1 esta en .gitignore -> NUNCA lo subas al repo
+
+$env:AZURE_DEVOPS_PAT = "TU_PAT_DE_AZURE_DEVOPS"     # https://dev.azure.com/SuraColombia/_usersSettings/tokens
+$env:SURA_APIKEY_LAB  = "TU_API_KEY_AMBIENTE_LAB"    # sin VPN
+$env:SURA_APIKEY_DEV  = "TU_API_KEY_AMBIENTE_DEV"    # requiere VPN
+$env:RABBIT_PASS      = "TU_PASSWORD_RABBITMQ"
+$env:BD_PASS          = "TU_PASSWORD_BASE_DE_DATOS"
+
+Write-Host "Credenciales cargadas OK" -ForegroundColor Green

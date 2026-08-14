@@ -16,6 +16,7 @@ campos_tc_referencia.json
 *.key
 *.pem
 *.pat
+set_env.ps1
 
 # ========================================
 # ARCHIVOS DE PYTHON

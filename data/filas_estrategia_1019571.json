@@ -1,0 +1,21 @@
+[
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "1063567, 1063568, 1071139, 1071141, 1071144, 1072079",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Manual. (6 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Otro"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "1035691, 1035792, 1035816, 1035824, 1035835",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=E2E, Tipo de ejecucion=Manual. (5 Casos de prueba)",
+    "roles": "",
+    "otro_cual": "E2E"
+  }
+]

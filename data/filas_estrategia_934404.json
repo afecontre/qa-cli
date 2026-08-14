@@ -1,0 +1,39 @@
+[
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "957518, 957519, 957522, 972284, 972305, 979181, 979184, 979194, 979213, 979215, 979218, 979232, 979234, 979236, 979239, 979240, 981738, 981741, 981752, 981760, 981762, 981763, 981775, 1011548, 1011565, 1011570, 1011574, 1011577, 1011623, 1015373, 1032820, 1032823, 1040647, 1040649, 1041518",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Manual. (35 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Automatizada",
+    "id_hus": "983997, 985375, 985382, 985398, 1002429, 1002439, 1002447, 1002460, 1002469, 1005209, 1005217, 1005225, 1005234, 1005242, 1005250, 1008145, 1008153, 1008161, 1008169, 1008241, 1218246",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Automatizado. (21 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "",
+    "id_hus": "935368, 935383, 935391, 935399, 935407, 935415, 935423, 935431, 935439, 935447, 935455, 935464, 935472, 935480, 935488, 935595, 935603, 945580, 945604",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Híbrido. (19 Casos de prueba) NOTA: el valor real de ADO no corresponde a ninguna de las 2 casillas de la plantilla (Manual/Automatizada); se deja sin marcar para no falsear el dato.",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Otro"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "957113, 957115, 957118, 957119, 957412, 957413, 957423, 981732, 1008190",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=E2E, Tipo de ejecucion=Manual. (9 Casos de prueba)",
+    "roles": "",
+    "otro_cual": "E2E"
+  }
+]
