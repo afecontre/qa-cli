@@ -188,4 +188,4 @@ En `output/<fecha>/evidencia_<ID_TC>.json` y como attachment en el TC de ADO.
 
 ## Autor
 
-**Andrés Felipe Contreras Muñoz** · QA / Quality Engineering Lead · Sofka @ Sura Colombia
+**Andrés Felipe Contreras Muñoz** · QA / Quality Engineering Lead ·  Sura Colombia
