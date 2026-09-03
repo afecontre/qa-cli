@@ -3,12 +3,14 @@
 test_smoke.py - Smoke tests de las piezas criticas de qa-cli.
 
 No requieren conexion a ADO/BD/RabbitMQ: prueban logica pura.
-Correr con:  python -m pytest test_smoke.py -v
-O sin pytest: python test_smoke.py
+Correr desde la raiz del repo con:  python -m pytest tests/test_smoke.py -v
+O sin pytest: python tests/test_smoke.py
 """
 import os
 import json
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
 # ---- qa_core: utilidades ----
