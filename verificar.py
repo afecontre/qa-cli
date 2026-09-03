@@ -121,12 +121,19 @@ def check_conexion_ado():
         import requests as req
         token = base64.b64encode(f":{pat}".encode()).decode()
         headers = {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
-        url = f"https://dev.azure.com/{org}/_apis/connectionData?api-version=7.1"
+        # Validamos con un work item conocido (scope Work Items es suficiente)
+        url = f"https://dev.azure.com/{org}/{proj}/_apis/wit/workitems/1225184?api-version=7.1&$select=System.Title"
         r = req.get(url, headers=headers, timeout=10)
 
         if r.status_code == 200:
-            data = r.json()
-            usuario = data.get("authenticatedUser", {}).get("providerDisplayName", "")
+            usuario = ""
+            try:
+                r2 = req.get("https://app.vssps.visualstudio.com/_apis/profile/profiles/me?api-version=7.1",
+                             headers=headers, timeout=5)
+                if r2.status_code == 200:
+                    usuario = r2.json().get("displayName", "")
+            except Exception:
+                pass
             return True, f"Conexion ADO OK  →  {org}/{proj}  ({usuario})", None
         if r.status_code == 401:
             return (

@@ -11,6 +11,8 @@ NO ejecuta Karate, solo GENERA el archivo .feature como artefacto.
 import json
 from pathlib import Path
 
+from qa_core import limpiar_html
+
 
 def generar_feature_karate(tc, tc_config, ambiente_config, ht_id,
                             datos_prueba, output_dir):
@@ -61,14 +63,8 @@ def generar_feature_karate(tc, tc_config, ambiente_config, ht_id,
     titulo_safe = titulo.replace("'", "").replace('"', "")
 
     # Obtener Gherkin del TC desde la descripcion
-    import re
     desc = tc.get("fields", {}).get("System.Description", "")
-    gherkin = re.sub(r'<br\s*/?>', '\n', desc, flags=re.I)
-    gherkin = re.sub(r'</p>', '\n', gherkin, flags=re.I)
-    gherkin = re.sub(r'<[^>]+>', '', gherkin)
-    gherkin = gherkin.replace('&nbsp;', ' ').replace('&amp;', '&')
-    gherkin = gherkin.replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"')
-    gherkin = gherkin.strip()
+    gherkin = limpiar_html(desc)
 
     gherkin_lines = [f"  # {line.strip()}" for line in gherkin.split("\n") if line.strip()]
     gherkin_comentarios = "\n".join(gherkin_lines)

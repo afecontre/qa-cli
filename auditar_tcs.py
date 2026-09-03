@@ -15,105 +15,26 @@ Uso:
     py auditar_tcs.py 1083516 1083517 1083518 1083519 1083520 1083521
 """
 
-import requests
-import base64
 import os
-import sys
 import re
+import sys
 import json
 from datetime import datetime
 from pathlib import Path
 from collections import Counter
-from getpass import getpass
+
+from qa_core import Config, ADO, limpiar_html
 
 # ============================================================
-# CONFIG
+# CONFIG + CLIENTE ADO
 # ============================================================
-def cargar_config():
-    if not os.path.exists("config.json"):
-        return {"organization": "SuraColombia", "project": "Gerencia_Tecnologia"}
-    with open("config.json", "r", encoding="utf-8-sig") as f:
-        return json.load(f)
-
-CONFIG = cargar_config()
-ORG = CONFIG.get("organization", "SuraColombia")
-PROJ = CONFIG.get("project", "Gerencia_Tecnologia")
-BASE = f"https://dev.azure.com/{ORG}"
-
-PAT = os.environ.get("AZURE_DEVOPS_PAT") or getpass("PAT: ").strip()
-if not PAT:
-    sys.exit(1)
-
-
-def h():
-    t = base64.b64encode(f":{PAT}".encode()).decode()
-    return {"Authorization": f"Basic {t}", "Content-Type": "application/json"}
-
-
-# ============================================================
-# AZURE DEVOPS - LECTURA
-# ============================================================
-def obtener_wi(wid, expand_relations=True):
-    expand = "&$expand=relations" if expand_relations else ""
-    url = f"{BASE}/{PROJ}/_apis/wit/workitems/{wid}?api-version=7.1{expand}"
-    r = requests.get(url, headers=h(), timeout=15)
-    return r.json() if r.status_code == 200 else None
-
-
-def obtener_varios(ids):
-    if not ids:
-        return []
-    todos = []
-    for i in range(0, len(ids), 200):
-        lote = ids[i:i+200]
-        ids_str = ",".join(str(x) for x in lote)
-        url = (f"{BASE}/{PROJ}/_apis/wit/workitems?ids={ids_str}"
-               f"&$expand=relations&api-version=7.1")
-        r = requests.get(url, headers=h(), timeout=30)
-        if r.status_code == 200:
-            todos.extend(r.json().get("value", []))
-    return todos
-
-
-def obtener_hijos_recursivo(parent_id):
-    """Obtiene TODOS los descendientes recursivos (TCs, subtareas, etc.)."""
-    query = f"""
-        SELECT [System.Id]
-        FROM workitemLinks
-        WHERE [Source].[System.Id] = {parent_id}
-        AND [System.Links.LinkType] = 'System.LinkTypes.Hierarchy-Forward'
-        MODE (Recursive)
-    """
-    url = f"{BASE}/{PROJ}/_apis/wit/wiql?api-version=7.1"
-    r = requests.post(url, headers=h(), json={"query": query}, timeout=15)
-    if r.status_code != 200:
-        return []
-    rels = r.json().get("workItemRelations", [])
-    ids = []
-    for rel in rels:
-        if rel.get("target") and rel.get("rel"):
-            tid = rel["target"]["id"]
-            if tid != parent_id:
-                ids.append(tid)
-    return ids
+_cfg = Config()
+_ado = ADO(_cfg)
 
 
 # ============================================================
 # ANALISIS DE CONTENIDO
 # ============================================================
-def limpiar_html(html):
-    if not html:
-        return ""
-    t = html
-    t = re.sub(r'<br\s*/?>', '\n', t, flags=re.I)
-    t = re.sub(r'</p>', '\n', t, flags=re.I)
-    t = re.sub(r'</div>', '\n', t, flags=re.I)
-    t = re.sub(r'<[^>]+>', '', t)
-    t = t.replace('&nbsp;', ' ').replace('&amp;', '&')
-    t = t.replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"')
-    return t.strip()
-
-
 def analizar_tc(tc):
     """Analiza un TC y devuelve diagnostico."""
     fields = tc.get("fields", {})
@@ -192,7 +113,7 @@ def generar_reporte(auditorias_por_padre):
     lineas.append("# Auditoria de Test Cases - Reporte Ejecutivo")
     lineas.append("")
     lineas.append(f"_Fecha: {datetime.now().strftime('%d/%m/%Y %H:%M')}_")
-    lineas.append(f"_Auditor: {CONFIG.get('user_name', 'QA Lead')}_")
+    lineas.append(f"_Auditor: {_cfg.get('user_name', 'QA Lead')}_")
     lineas.append("")
     lineas.append("---")
     lineas.append("")
@@ -381,7 +302,7 @@ def main():
         print(f"\n[INFO] Auditando padre #{padre_id}...")
 
         # Obtener el padre
-        padre = obtener_wi(padre_id, expand_relations=False)
+        padre = _ado.get_wi(padre_id, relations=False)
         if not padre:
             print(f"  [ERROR] No se encontro #{padre_id}")
             auditorias[padre_id] = {"padre": None, "tcs": []}
@@ -392,14 +313,14 @@ def main():
         print(f"  {tipo_padre}: {tit_padre}")
 
         # Obtener todos los descendientes
-        ids_descendientes = obtener_hijos_recursivo(padre_id)
+        ids_descendientes = _ado.get_descendientes(padre_id)
         if not ids_descendientes:
             print(f"  [INFO] Sin descendientes")
             auditorias[padre_id] = {"padre": padre, "tcs": []}
             continue
 
         # Obtener detalle de descendientes
-        descendientes = obtener_varios(ids_descendientes)
+        descendientes = _ado.get_varios(ids_descendientes)
 
         # Filtrar solo Casos de Prueba
         tcs = [d for d in descendientes

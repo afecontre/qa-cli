@@ -24,8 +24,17 @@ import json
 import os
 import re
 import sys
+import time
 
 import requests
+
+# Consolas Windows con codepage heredado (cp1252) revientan al imprimir
+# tildes/emes/cajas Unicode de los banners. Forzamos UTF-8 en stdout/stderr.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 TIMEOUT = 30
 API = "7.1"                 # version unica para todo el toolkit
@@ -69,6 +78,25 @@ class ADO:
         if not self.pat:
             raise SystemExit("[ERROR] PAT requerido (AZURE_DEVOPS_PAT)")
 
+    # ---- request con reintentos ----
+    def _req(self, method, url, **kwargs):
+        """Reintenta hasta 3 veces ante errores de red o 5xx (backoff: 1s, 2s)."""
+        ultima_exc = None
+        r = None
+        for intento in range(3):
+            try:
+                r = requests.request(method, url, **kwargs)
+                if r.status_code < 500:
+                    return r
+            except (requests.exceptions.ConnectionError,
+                    requests.exceptions.Timeout) as exc:
+                ultima_exc = exc
+            if intento < 2:
+                time.sleep(2 ** intento)
+        if ultima_exc:
+            raise ultima_exc
+        return r
+
     # ---- headers ----
     def _headers(self, patch=False, octet=False):
         token = base64.b64encode(f":{self.pat}".encode()).decode()
@@ -88,7 +116,7 @@ class ADO:
     def get_wi(self, wid, relations=False):
         exp = "&$expand=relations" if relations else ""
         url = self._wit(f"workitems/{wid}?api-version={API}{exp}")
-        r = requests.get(url, headers=self._headers(), timeout=TIMEOUT)
+        r = self._req("GET", url, headers=self._headers(), timeout=TIMEOUT)
         return r.json() if r.status_code == 200 else None
 
     def get_varios(self, ids, relations=True):
@@ -99,7 +127,7 @@ class ADO:
         for i in range(0, len(ids), 200):
             lote = ",".join(str(x) for x in ids[i:i + 200])
             url = self._wit(f"workitems?ids={lote}{exp}&api-version={API}")
-            r = requests.get(url, headers=self._headers(), timeout=TIMEOUT)
+            r = self._req("GET", url, headers=self._headers(), timeout=TIMEOUT)
             if r.status_code == 200:
                 todos.extend(r.json().get("value", []))
         return todos
@@ -113,7 +141,7 @@ class ADO:
             MODE (Recursive)
         """
         url = self._wit(f"wiql?api-version={API_WIQL}")
-        r = requests.post(url, headers=self._headers(), json={"query": query}, timeout=TIMEOUT)
+        r = self._req("POST", url, headers=self._headers(), json={"query": query}, timeout=TIMEOUT)
         if r.status_code != 200:
             return []
         ids = []
@@ -128,16 +156,19 @@ class ADO:
     def set_estado(self, wid, estado):
         url = self._wit(f"workitems/{wid}?api-version={API}")
         ops = [{"op": "add", "path": "/fields/System.State", "value": estado}]
-        r = requests.patch(url, headers=self._headers(patch=True), json=ops, timeout=TIMEOUT)
+        r = self._req("PATCH", url, headers=self._headers(patch=True), json=ops, timeout=TIMEOUT)
         return r.status_code in (200, 201)
 
     def comentar(self, wid, texto_html):
         url = self._wit(f"workItems/{wid}/comments?api-version={API_COMMENTS}")
-        r = requests.post(url, headers=self._headers(), json={"text": texto_html}, timeout=TIMEOUT)
+        r = self._req("POST", url, headers=self._headers(), json={"text": texto_html}, timeout=TIMEOUT)
         return r.status_code in (200, 201)
 
-    def subir_attachment(self, ruta):
-        nombre = os.path.basename(ruta)
+    def subir_attachment(self, ruta, nombre=None):
+        """Sube el archivo en `ruta`. El nombre visible en ADO es `nombre` si
+        se pasa (para no depender del nombre real del archivo en disco, ej.
+        un tempfile), o el basename de `ruta` en caso contrario."""
+        nombre = nombre or os.path.basename(ruta)
         url = self._wit(f"attachments?fileName={nombre}&api-version={API}")
         with open(ruta, "rb") as f:
             r = requests.post(url, headers=self._headers(octet=True), data=f.read(), timeout=60)
@@ -147,8 +178,8 @@ class ADO:
         url = self._wit(f"workitems/{wid}?api-version={API}")
         ops = [{"op": "add", "path": "/relations/-",
                 "value": {"rel": "AttachedFile", "url": attachment_url,
-                          "attributes": {"comment": nombre}}}]
-        r = requests.patch(url, headers=self._headers(patch=True), json=ops, timeout=TIMEOUT)
+                          "attributes": {"name": nombre, "comment": nombre}}}]
+        r = self._req("PATCH", url, headers=self._headers(patch=True), json=ops, timeout=TIMEOUT)
         return r.status_code in (200, 201)
 
 

@@ -21,11 +21,12 @@ from pathlib import Path
 # ============================================================
 # CARGAR CATALOGO
 # ============================================================
-if not os.path.exists("endpoints_glosas.json"):
-    print("[ERROR] No se encontro endpoints_glosas.json")
+CATALOGO_PATH = "endpoints_catalog.json"
+if not os.path.exists(CATALOGO_PATH):
+    print(f"[ERROR] No se encontro {CATALOGO_PATH}")
     sys.exit(1)
 
-with open("endpoints_glosas.json", "r", encoding="utf-8") as f:
+with open(CATALOGO_PATH, "r", encoding="utf-8-sig") as f:
     catalogo = json.load(f)
 
 # ============================================================
@@ -57,7 +58,7 @@ print()
 print("#" * 70)
 print(f"#  SMOKE TEST - GLOSAS SURA")
 print(f"#  Ambiente: {amb_config['nombre']} ({host})")
-print(f"#  Servicios: {len(catalogo['servicios'])}")
+print(f"#  Servicios: {len(catalogo['mapeos'])}")
 print(f"#  Evidencia: {output_dir}")
 print("#" * 70)
 
@@ -71,8 +72,10 @@ print()
 # ============================================================
 resultados = []
 
-for i, srv in enumerate(catalogo["servicios"], 1):
-    print(f"[{i}/{len(catalogo['servicios'])}] HT #{srv['ht_id']}: {srv['nombre']}")
+_mapeos = list(catalogo["mapeos"].items())
+for i, (ht_id_key, srv_data) in enumerate(_mapeos, 1):
+    srv = {"ht_id": ht_id_key, **srv_data}
+    print(f"[{i}/{len(_mapeos)}] HT #{srv['ht_id']}: {srv['nombre']}")
 
     # Construir URL
     url = f"https://{host}{srv['path']}"
