@@ -1,0 +1,2256 @@
+{
+  "info": {
+    "_postman_id": "f121bc16-44b6-48a7-9af5-7ec1952ce5b4",
+    "name": "SIIFAIntegrador - 1.0",
+    "description": "Colección de servicios correspondientes al tag Integrador del catálogo SIIFA.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57417729",
+    "_collection_link": "https://go.postman.co/collection/57417729-f121bc16-44b6-48a7-9af5-7ec1952ce5b4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Integrador",
+      "item": [
+        {
+          "name": "Integrador Procesos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa-integrator/v1/jobs/start-process?process=ariba",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa-integrator",
+                "v1",
+                "jobs",
+                "start-process"
+              ],
+              "query": [
+                {
+                  "key": "process",
+                  "value": "ariba"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integrador Facturas",
+      "item": [
+        {
+          "name": "IntegradorFacturas Descarga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "Secure; cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas/facturas/proceso?nit=800088702",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas",
+                "facturas",
+                "proceso"
+              ],
+              "query": [
+                {
+                  "key": "nit",
+                  "value": "800088702"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IntegradorFacturas Radicacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "Secure; cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas/facturas/radicados?nit=800088702",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas",
+                "facturas",
+                "radicados"
+              ],
+              "query": [
+                {
+                  "key": "nit",
+                  "value": "800088702"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IntegradorFacturas Reportes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "Secure; cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas/facturas/reportes?nit=800088702",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas",
+                "facturas",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "nit",
+                  "value": "800088702"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IntegradorFacturas Facturas Empresa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "Secure; cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas/facturas/descargas?nit=800088702",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas",
+                "facturas",
+                "descargas"
+              ],
+              "query": [
+                {
+                  "key": "nit",
+                  "value": "800088702"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IntegradorFacturas Facturas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "890903790"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IntegradorFacturas Radicacion Facturas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFactura\": 118585531,\n  \"radicado\": \"Test\",\n  \"fechaRadicado\": \"2026-04-16T14:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-radicadas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-radicadas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integrador Devoluciones",
+      "item": [
+        {
+          "name": "IntegradorDevoluciones Procesos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": ""
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas-devoluciones/facturas/proceso?process=refund",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas-devoluciones",
+                "facturas",
+                "proceso"
+              ],
+              "query": [
+                {
+                  "key": "process",
+                  "value": "refund"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integrador Glosas",
+      "item": [
+        {
+          "name": "IntegradorGlosas Procesos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-glosas/facturas/proceso?proceso=glosa",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-glosas",
+                "facturas",
+                "proceso"
+              ],
+              "query": [
+                {
+                  "key": "proceso",
+                  "value": "glosa"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integrador Pagos",
+      "item": [
+        {
+          "name": "IntegradorPagos Procesos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "User-Agent",
+                "value": "insomnia/12.6.0"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas-pagos/facturas/pagos?process=payment",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "integradores-facturas-pagos",
+                "facturas",
+                "pagos"
+              ],
+              "query": [
+                {
+                  "key": "process",
+                  "value": "payment"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ariba",
+      "item": [
+        {
+          "name": "Contratos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/ariba/contratos?$filter=LastModified gte 2026-08-14&$count=true",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "ariba",
+                "contratos"
+              ],
+              "query": [
+                {
+                  "key": "$filter",
+                  "value": "LastModified gte 2026-08-14"
+                },
+                {
+                  "key": "$count",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contratos por Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/ariba/contratos/CW123456",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "ariba",
+                "contratos",
+                "CW123456"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Convenios",
+      "item": [
+        {
+          "name": "Contratos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/convenios/contratos?fechaDesde=2026-08-15",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "convenios",
+                "contratos"
+              ],
+              "query": [
+                {
+                  "key": "fechaDesde",
+                  "value": "2026-08-15"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contratos por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/convenios/contratos/CW2239578?nitContratista=811007832",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "convenios",
+                "contratos",
+                "CW2239578"
+              ],
+              "query": [
+                {
+                  "key": "nitContratista",
+                  "value": "811007832"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "OHI",
+      "item": [
+        {
+          "name": "Contratos por dias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/ohi/contratos?dias=3",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "ohi",
+                "contratos"
+              ],
+              "query": [
+                {
+                  "key": "dias",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contratos por Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/ohi/contratos/CW2239366?idContratista=1128467638",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "ohi",
+                "contratos",
+                "CW2239366"
+              ],
+              "query": [
+                {
+                  "key": "idContratista",
+                  "value": "1128467638"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - Contratos",
+      "item": [
+        {
+          "name": "Crear Contratos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"codigoTipoContrato\": 104001,\n    \"nitContratante\": \"890904996\",\n    \"nitContratista\": \"800088702\",\n    \"nombre\": \"Contrato de prestación de servicios Test\",\n    \"fechaSuscripcion\": \"2025-01-15\",\n    \"fechaInicio\": \"2025-02-01\",\n    \"fechaFin\": \"2025-12-31\",\n    \"valor\": 125000.01,\n    \"codigoReferenciaModalidadPago\": [\n        1004\n    ],\n    \"codigoReferenciaAgrupador\": [\n        100001\n    ],\n    \"codigoReferenciaRegimen\": [\n        101000\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contratos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contratos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - ContratosEstado",
+      "item": [
+        {
+          "name": "Contratos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-estado/contratos/310143",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-estado",
+                "contratos",
+                "310143"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear contrato",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idContrato\": 310257,\n  \"codigoEstado\": 102002,\n  \"observacion\": \"nula\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-estado/contratos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-estado",
+                "contratos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - ContratoOperacion",
+      "item": [
+        {
+          "name": "Crear Contratos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idContrato\": 303131,\n  \"codigoMunicipio\": \"91430\", \n  \"codigoDepartamento\": \"92\",\n  \"poblacionCubierta\": 9888,\n  \"codigoAlcance\":105003\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-operacion/contratos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-operacion",
+                "contratos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Contratos",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \t\"idContratoOperacion\": 5000,  \"codigoMunicipio\": \"23807\",   \"codigoDepartamento\": \"23\",   \"poblacionCubierta\": 412,   \"codigoAlcance\": 105003 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-operacion/contratos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-operacion",
+                "contratos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - ContratoOtroSi",
+      "item": [
+        {
+          "name": "Contratos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-otrosi/contratos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-otrosi",
+                "contratos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contrato por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-otrosi/contratos/3",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-otrosi",
+                "contratos",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contrato por IdContrato",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-otrosi/contratos/ByIdContrato/303120",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-otrosi",
+                "contratos",
+                "ByIdContrato",
+                "303120"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contrato id Estados",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96235B2759CCA5DB84B958A7E1"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"codigoEstado\": 102002,\n\t\"observacion\": \"test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/api/siifa/v1/contrato-otrosi/contratos/12068/estados",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "api",
+                "siifa",
+                "v1",
+                "contrato-otrosi",
+                "contratos",
+                "12068",
+                "estados"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - Facturas",
+      "item": [
+        {
+          "name": "Facturas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Facturas por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas/118667550",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas",
+                "118667550"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - FacturasRadicadas",
+      "item": [
+        {
+          "name": "FactrurasRadicas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFactura\": 1192967138,\n  \"radicado\": \"12345H2\",\n  \"fechaRadicado\": \"2027-03-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-radicadas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-radicadas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FactrurasRadicas por Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-radicadas/1192967138",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-radicadas",
+                "1192967138"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FacturasRadicas por Radicado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97715FF172AE288DCEC0889231"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFactura\": 1192967138,\n  \"radicado\": \"12345H2\",\n  \"fechaRadicado\": \"2027-03-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-radicadas/12345H2/radicado",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-radicadas",
+                "12345H2",
+                "radicado"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - FacturaDevoluciones",
+      "item": [
+        {
+          "name": "Devoluciones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones?idFactura=20",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones"
+              ],
+              "query": [
+                {
+                  "key": "idFactura",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devoluciones por Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones/1/devolucion",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones",
+                "1",
+                "devolucion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crea Devolucion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFactura\": 0,\n  \"valorDevolucion\": 0,\n  \"idSeguimientoTipoCodigoDevolucion\": \"string\",\n  \"observacion\": \"string\",\n  \"fechaFormulacion\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devoluciones Resumen",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones/2020/resumen",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones",
+                "2020",
+                "resumen"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devoluciones Respuestas",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaDevolucion\": 0,\n  \"idSeguimientoTipoCodigoRespuesta\": \"string\",\n  \"fechaRespuesta\": \"string\",\n  \"observacionRespuesta\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones/respuesta",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones",
+                "respuesta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devoluciones Reiteracion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaDevolucion\": 0,\n  \"idSeguimientoTipoCodigoDevolucionReiteracion\": \"string\",\n  \"fechaFormulacionDevolucionReiteracion\": \"string\",\n  \"observacionReiteracion\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones/reiteracion",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones",
+                "reiteracion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Devoluciones Reiteracion Respuesta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaDevolucion\": 0,\n  \"idSeguimientoTipoCodigoDevolucionReiteracionRespuesta\": \"string\",\n  \"observacionReiteracionRespuesta\": \"string\",\n  \"fechaFormulacionDevolucionReiteracionRespuesta\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-devoluciones/reiteracion-respuesta",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-devoluciones",
+                "reiteracion-respuesta"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - FacturaGlosas",
+      "item": [
+        {
+          "name": "Seguimiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "890903790"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"idFactura\":118524656,\"idSeguimientoTipoCodigoGlosa\":\"AU0201\",\"fechaFormulacion\":\"2026-02-10T10:30:00Z\",\"codigoSeguimientoInterno\":\"1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-glosas",
+                "seguimientos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Seguimiento Respuesta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "860005114"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaGlosa\": 5280,\n  \"idSeguimientoTipoCodigoRespuesta\": \"RE9502\",\n  \"fechaRespuesta\": \"2026-04-15T14:00:00Z\",\n  \"observacionRespuesta\": \"La glosa ha sido aceptada y se procederá con el ajuste correspondiente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos/respuestas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-glosas",
+                "seguimientos",
+                "respuestas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Seguimiento Reiteraciones",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "890903790"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaGlosa\": 1,\n  \"idSeguimientoTipoCodigoGlosaReiteracion\": \"GRE003\",\n  \"fechaFormulacionGlosaReiteracion\": \"2026-04-15T10:00:00Z\",\n  \"observacionReiteracion\": \"Se reitera la glosa debido a que persiste la inconsistencia en la documentación\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos/reiteraciones",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-glosas",
+                "seguimientos",
+                "reiteraciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Seguimiento por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "860005114"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos/118524656",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-glosas",
+                "seguimientos",
+                "118524656"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Seguimiento Reiteracion respuesta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "860005114"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E97850EC7DF2D3ED71DDA9F5C7D"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaGlosa\": 1,\n  \"idSeguimientoTipoCodigoGlosaReiteracionRespuesta\": \"RE9602\",\n  \"observacionReiteracionRespuesta\": \"La reiteración ha sido evaluada y se acepta parcialmente el ajuste solicitado\",\n  \"fechaFormulacionGlosaReiteracionRespuesta\": \"2026-04-16T14:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-glosas/seguimientos/reiteraciones/respuestas",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-glosas",
+                "seguimientos",
+                "reiteraciones",
+                "respuestas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - CuentasBancarias",
+      "item": [
+        {
+          "name": "CuentasBancarias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "811007832"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752; ;"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/empresa-cuenta-bancaria/163",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "empresa-cuenta-bancaria",
+                "163"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CuentaBancaria por Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "811007832"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752; ;"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/empresa-cuenta-bancaria/163",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "empresa-cuenta-bancaria",
+                "163"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - ReferenciaBancos",
+      "item": [
+        {
+          "name": "ReferenciaBanco",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96A50062644CC156B5CFD2A752"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/empresa-cuenta-bancaria",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "empresa-cuenta-bancaria"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - FacturaPagos",
+      "item": [
+        {
+          "name": "FacturaPagos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96235B2759CCA5DB84B958A7E1"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-pagos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-pagos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FacturaPagos por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96235B2759CCA5DB84B958A7E1"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-pagos/118523948",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-pagos",
+                "118523948"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear FacturaPagos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Cookie",
+                "value": "cookiesession1=678A3E96235B2759CCA5DB84B958A7E1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idFactura\": 118523948,\n  \"codigoFuente\": 111002,\n  \"codigoSubFuente\": 112001,\n \"idCuentaOrigen\": 164,\n \"idCuentaDestino\": 163,\n  \"valor\": 1.00,\n  \"fechaPago\": \"2026-06-19T10:30:00-05:00\",\n  \"referenciaBancaria\": \"test-ref\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-pagos",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-pagos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SIIFA - SeguimientoFacturaPagoEstado",
+      "item": [
+        {
+          "name": "SeguimientoFacturaPago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSeguimientoFacturaPago\": 0,\n  \"codigoEstado\": 0,\n  \"observacion\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-pagos-estados",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-pagos-estados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SeguimientoFacturaPago por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+              },
+              {
+                "key": "Business-Line",
+                "value": "800088702"
+              }
+            ],
+            "url": {
+              "raw": "https://api.labsura.com/siifaintegrador/v1/facturas-pagos-estados/1",
+              "protocol": "https",
+              "host": [
+                "api",
+                "labsura",
+                "com"
+              ],
+              "path": [
+                "siifaintegrador",
+                "v1",
+                "facturas-pagos-estados",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "Business-Line",
+      "value": "890903790"
+    },
+    {
+      "key": "x-apikey",
+      "value": "5m75P9NKPep0Fl8xFcprhQAH53fCE3T3MxeukseAUpNpSLTR"
+    },
+    {
+      "key": "Host",
+      "value": "api.labsura.com"
+    }
+  ]
+}
