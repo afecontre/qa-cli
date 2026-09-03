@@ -129,8 +129,10 @@ def check_conexion_ado():
         import requests as req
         token = base64.b64encode(f":{pat}".encode()).decode()
         headers = {"Authorization": f"Basic {token}", "Content-Type": "application/json"}
-        # Validamos con un work item conocido (scope Work Items es suficiente)
-        url = f"https://dev.azure.com/{org}/{proj}/_apis/wit/workitems/1225184?api-version=7.1&$select=System.Title"
+        # Validamos contra los tipos de work item del proyecto: existe siempre
+        # (a diferencia de un WI puntual, que se puede borrar/archivar) y ya
+        # exige el scope Work Items igual que un GET de work item normal.
+        url = f"https://dev.azure.com/{org}/{proj}/_apis/wit/workitemtypes?api-version=7.1"
         r = req.get(url, headers=headers, timeout=10)
 
         if r.status_code == 200:
