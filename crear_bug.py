@@ -27,6 +27,14 @@ from datetime import datetime
 
 import requests
 
+# Consolas Windows con codepage heredado (cp1252) revientan al imprimir
+# iconos/cajas Unicode. Forzamos UTF-8 en stdout/stderr.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 # ---------------------------------------------------------------------------
 CONFIG_PATH   = os.path.join(os.path.dirname(__file__), "config.json")
 REGISTRO_PATH = os.path.join(os.path.dirname(__file__), "output", "registro_bugs.csv")

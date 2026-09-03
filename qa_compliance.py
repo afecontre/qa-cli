@@ -16,7 +16,15 @@ Uso:
     py qa_compliance.py [--dry-run]
     py qa_compliance.py --solo-auditoria    # solo imprime el reporte Gherkin
 """
-import argparse, os, re, requests, base64
+import argparse, os, re, requests, base64, sys
+
+# Consolas Windows con codepage heredado (cp1252) revientan al imprimir
+# tildes/simbolos Unicode. Forzamos UTF-8 en stdout/stderr.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 BASE   = "https://dev.azure.com/SuraColombia/Gerencia_Tecnologia"
 API    = "7.1"

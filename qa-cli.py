@@ -32,6 +32,14 @@ import subprocess
 import platform
 import shutil
 from datetime import datetime
+
+# Consolas Windows con codepage heredado (cp1252) revientan al imprimir
+# iconos/cajas Unicode. Forzamos UTF-8 en stdout/stderr.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 from getpass import getpass
 
 # ============================================================
