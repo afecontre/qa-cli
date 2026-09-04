@@ -130,13 +130,13 @@ ni la posibilidad de revisar el archivo.
 ## Estructura del proyecto
 
 ```
-                                    qa-cli/
-                                    ├── qa-cli.py               ← Herramienta #1: crear TCs con Gherkin
-                                    ├── ejecutar_tcs.py         ← Herramienta #2: ejecutar TCs contra API
-                                    ├── auditar_tcs.py          ← Herramienta #3: auditar estado de TCs
-                                    ├── crear_bug.py            ← Herramienta #4: crear bugs desde TC fallido
-                                    ├── smoke.py                ← Herramienta #5: smoke test endpoints
-                                    ├── buscar_tcs_por_palabra.py ← Herramienta #6: buscar TCs en ADO
+qa-cli/
+├── qa-cli.py               ← Herramienta #1: crear TCs con Gherkin
+├── ejecutar_tcs.py         ← Herramienta #2: ejecutar TCs contra API
+├── auditar_tcs.py          ← Herramienta #3: auditar estado de TCs
+├── crear_bug.py            ← Herramienta #4: crear bugs desde TC fallido
+├── smoke.py                ← Herramienta #5: smoke test endpoints
+├── buscar_tcs_por_palabra.py ← Herramienta #6: buscar TCs en ADO
 ├── catalogar_tc.py         ← Herramienta #7: catalogar TC para ejecución automática
 ├── qa_compliance.py        ← Gate de Excelencia Técnica de SIIFA (no generico, no via qa.py)
 │
