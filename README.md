@@ -1,7 +1,10 @@
 # QA-CLI — Toolkit de QA para Azure DevOps · Sura Colombia
 
 Automatiza la creación, ejecución y auditoría de Test Cases en Azure DevOps
-para el proyecto **SIIFA** (Gerencia Tecnología).
+para iniciativas de Gerencia Tecnología (`SuraColombia` / `Gerencia_Tecnologia`).
+El PAT y la configuración son a nivel de organización/proyecto, no de Area Path,
+así que el mismo toolkit sirve para cualquier iniciativa sin reconfigurar nada
+— hoy se usa en **SIIFA** y en **RDA Medicamentos — Dirección**.
 
 ---
 
@@ -36,7 +39,11 @@ Todos los comandos se lanzan desde un único punto de entrada:
 ```powershell
 py qa.py --help                                   # ver todos los comandos
 py qa.py --help crear                             # ayuda de un comando específico
+py qa.py                                          # sin argumentos: modo guiado
 ```
+
+> **¿No te sabes los comandos de memoria?** Corre `py qa.py` sin argumentos: abre un
+> menú interactivo que pregunta paso a paso qué necesitas y arma los argumentos por ti.
 
 | Comando | Qué hace | Cuándo usarlo |
 |---|---|---|
@@ -46,6 +53,7 @@ py qa.py --help crear                             # ayuda de un comando específ
 | `py qa.py bug --tc <ID_TC>` | Crea un Bug en ADO desde un TC fallido | Cuando un TC falla |
 | `py qa.py smoke lab` | Smoke test rápido de los endpoints | Al iniciar el día / post-deploy |
 | `py qa.py buscar <texto>` | Busca TCs por texto en ADO | Para ubicar TCs existentes |
+| `py qa.py catalogar <ID_TC>` | Genera el esqueleto JSON para `tcs_catalog.json` desde un TC | Al registrar un TC para ejecución automática |
 
 > También puedes llamar cada script directamente si lo prefieres: `py qa-cli.py`, `py auditar_tcs.py`, etc.
 
@@ -66,6 +74,22 @@ py qa.py --help crear                             # ayuda de un comando específ
 4. BUG        →  py qa.py bug --tc <ID_TC_FALLIDO>
                  (Pre-llena el bug con título, pasos y resultado esperado del TC)
 ```
+
+---
+
+## Uso de IA generativa
+
+Este toolkit usa IA generativa (Copilot Chat en VS Code) en **un único paso**:
+redactar el borrador de Gherkin (`Feature`/`Scenario`/`Given-When-Then`) de los
+Test Cases en `py qa.py crear`, a partir de la descripción de la HU/HT y de las
+instrucciones fijas en `.github/copilot-instructions.md`.
+
+Todo lo demás — parsear ese borrador, subirlo a ADO, ejecutar contra el API real,
+comparar resultados y decidir PASS/FAIL, crear el Bug — es código Python
+determinístico, sin ningún modelo de lenguaje de por medio. El borrador de la IA
+queda primero en un archivo intermedio (`TCs_HU_<ID>.md`) que una persona revisa
+antes de confirmar la subida; `--yes` salta esa confirmación, nunca la generación
+ni la posibilidad de revisar el archivo.
 
 ---
 
@@ -106,15 +130,17 @@ py qa.py --help crear                             # ayuda de un comando específ
 ## Estructura del proyecto
 
 ```
-qa-cli/
-├── qa-cli.py               ← Herramienta #1: crear TCs con Gherkin
-├── ejecutar_tcs.py         ← Herramienta #2: ejecutar TCs contra API
-├── auditar_tcs.py          ← Herramienta #3: auditar estado de TCs
-├── crear_bug.py            ← Herramienta #4: crear bugs desde TC fallido
-├── smoke.py                ← Herramienta #5: smoke test endpoints
-├── buscar_tcs_por_palabra.py ← Herramienta #6: buscar TCs en ADO
+                                    qa-cli/
+                                    ├── qa-cli.py               ← Herramienta #1: crear TCs con Gherkin
+                                    ├── ejecutar_tcs.py         ← Herramienta #2: ejecutar TCs contra API
+                                    ├── auditar_tcs.py          ← Herramienta #3: auditar estado de TCs
+                                    ├── crear_bug.py            ← Herramienta #4: crear bugs desde TC fallido
+                                    ├── smoke.py                ← Herramienta #5: smoke test endpoints
+                                    ├── buscar_tcs_por_palabra.py ← Herramienta #6: buscar TCs en ADO
+├── catalogar_tc.py         ← Herramienta #7: catalogar TC para ejecución automática
+├── qa_compliance.py        ← Gate de Excelencia Técnica de SIIFA (no generico, no via qa.py)
 │
-├── qa.py                   ← Punto de entrada único (usar este siempre)
+├── qa.py                   ← Punto de entrada único (usar este siempre; sin args = modo guiado)
 ├── verificar.py            ← Diagnóstico de setup (ejecutar la primera vez)
 ├── qa_core.py              ← Módulo compartido (no ejecutar directamente)
 ├── adapters_registry.py    ← Registro de adaptadores de ejecución
@@ -137,10 +163,11 @@ qa-cli/
 ├── requirements.txt        ← Dependencias Python
 │
 ├── data/                   ← Datos de referencia: inventarios, estrategias, etc.
+├── docs/                   ← Documentación y colecciones (ej. Postman)
 ├── output/                 ← Archivos generados (WI_*.md, evidencias, etc.)
 ├── scripts/                ← Scripts de administración y mantenimiento ADO
 ├── tests/                  ← Tests de la propia herramienta
-└── _archivado/             ← Scripts históricos (no usar, solo referencia)
+└── _archivado/             ← Scripts históricos de un solo uso (ver _archivado/README.md)
 ```
 
 ---
@@ -183,6 +210,13 @@ Sí: `py qa-cli.py 1129577 1129578 1129579` o con `--yes` para saltar confirmaci
 
 **¿Dónde queda la evidencia de ejecución?**
 En `output/<fecha>/evidencia_<ID_TC>.json` y como attachment en el TC de ADO.
+
+**¿Sirve para una iniciativa distinta a SIIFA?**
+Sí, sin reconfigurar nada, siempre que sea la misma organización/proyecto
+(`SuraColombia` / `Gerencia_Tecnologia`) — el PAT y `config.json` no dependen
+del Area Path ni del equipo. Lo que sí hay que construir de nuevo por
+iniciativa es el catálogo de endpoints/datos de prueba (`endpoints_catalog.json`,
+`tcs_catalog.json`) si vas a ejecutar contra un API distinto.
 
 ---
 
