@@ -1,0 +1,3 @@
+[submodule "amaris-harness"]
+	path = amaris-harness
+	url = https://github.com/JaviMantu/amaris-harness.git
