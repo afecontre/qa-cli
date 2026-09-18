@@ -91,6 +91,10 @@ queda primero en un archivo intermedio (`TCs_HU_<ID>.md`) que una persona revisa
 antes de confirmar la subida; `--yes` salta esa confirmación, nunca la generación
 ni la posibilidad de revisar el archivo.
 
+**¿Quieres usar Claude o Copilot para operar este toolkit (una HU/HT puntual, un lote
+grande de un Proyecto/Feature completo, o dejar el Plan de pruebas de un sprint)?**
+Ver [docs/PROMPTS_IA.md](docs/PROMPTS_IA.md) — prompts listos para copiar y compartir.
+
 ---
 
 ## Configuración detallada
