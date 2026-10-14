@@ -420,8 +420,10 @@ IMPORTANTE: Al terminar, GUARDA TODOS los TCs en un archivo nuevo llamado "{arch
         print(f"        [WARN] No se pudo copiar al portapapeles, copia manual desde {archivo_hu}")
 
     # Abrir VS Code con el archivo
+    # stdin=DEVNULL: evita que "code" (via shell=True) consuma el stdin
+    # destinado al input() de confirmacion mas abajo en este mismo proceso.
     try:
-        subprocess.Popen(["code", archivo_hu], shell=True)
+        subprocess.Popen(["code", archivo_hu], shell=True, stdin=subprocess.DEVNULL)
     except Exception:
         pass
 
