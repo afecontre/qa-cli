@@ -10,6 +10,10 @@
 $env:AZURE_DEVOPS_PAT = "TU_PAT_DE_AZURE_DEVOPS"     # https://dev.azure.com/SuraColombia/_usersSettings/tokens
 $env:SURA_APIKEY_LAB  = "TU_API_KEY_AMBIENTE_LAB"    # sin VPN
 $env:SURA_APIKEY_DEV  = "TU_API_KEY_AMBIENTE_DEV"    # requiere VPN
+$env:RDA_APIKEY_MINSALUD  = "APIKEY_PROXIES_MINISTERIO"   # RDA: proxies Apigee 1242681/82/83 (lo entrega desarrollo)
+$env:RDA_APIKEY_RECEPCION = "APIKEY_PROXY_RECEPCION"      # RDA: proxy Direccionamiento 1242680
+$env:SIIFA_OHI_USER   = "TU_USUARIO_OHI"
+$env:SIIFA_OHI_PASS   = "TU_PASSWORD_OHI"
 $env:RABBIT_PASS      = "TU_PASSWORD_RABBITMQ"
 $env:BD_PASS          = "TU_PASSWORD_BASE_DE_DATOS"
 
