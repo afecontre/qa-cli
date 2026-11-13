@@ -1,0 +1,30 @@
+- [⭐ REGLA DE ORO estados HU/HT](regla_oro_estados_hu_ht.md) — QA solo pasa Disponible pruebas → En pruebas al iniciar; Certificado y Cerrado los pasa el PO; DEV pasa a Disponible pruebas
+- [Gate ALM Excelencia Técnica](gate_alm_excelencia_tecnica.md) — qué valida el check "Test Design and Execution" y qué es seguro auto-corregir vs qué requiere insumo humano
+- [Duplicidad taxonomía SIIFA](taxonomia_siifa_duplicidad.md) — árbol viejo "Entregables transversales" vs vigente "Pilar Estrategia de pruebas", ya resuelto
+- [Patrón espejo Flujos/Regresión](patron_espejo_flujos_regresion.md) — Feature > Tarea espejo > Caso de prueba movido, usado para Flujos Críticos y Regresiones en SIIFA
+- [Historia sin transición de estado](workitem_historia_sin_transicion_estado.md) — no se puede cerrar una Historia vía API en este proceso ADO
+- [Delegación de decisiones al experto](feedback_delegacion_experto.md) — el usuario delega criterio, pero sigue exigiendo dry-run antes de escribir y no fabricar contenido
+- [Gate Automatización Pruebas PA](gate_automatizacion_pruebas_pa.md) — OHI completo; Ariba casi completo (falta 1 campo por confirmar); los 3 de API bloqueados por caída de api.labsura.com
+- [Identidad ADO de Andrés](identidad_ado_andres.md) — su UPN real en ADO es afcontreras@sura.com.co, no su email de Sofka
+- [Permiso Area Path Sostenibilidad PlataformaDigital](permiso_area_path_sostenibilidad_plataformadigital.md) — Andrés sin permiso de escritura ahí; bloquea TCs de HT #1251233
+- [Plan de pruebas obligatorio por sprint](regla_plan_pruebas_obligatorio_por_sprint.md) — siempre crear/completar un Plan de pruebas por sprint probado, sin importar tamaño; no usar "ya auditado" como excusa
+- [Datos de prueba Mongo SIIFA facturas duplicadas](datos_prueba_mongo_siifa_facturas_duplicadas.md) — NIT test 811007832, reglas reales del reporte ARL/Póliza (solo esDuplicadoOtroNegocio=true, ventana semana calendario con rezago), cómo usar el Mongo Shell de Cosmos
+- [Datos de prueba SIIFA pagos bankReference upsert](datos_prueba_siifa_pagos_bankreference_upsert.md) — reusar bankReference dispara UPDATE no INSERT (HT #1270427); usar referencia nueva para probar "pago nuevo", repetir referencia para probar concatenación
+- [HT 1270427 estado pendiente](ht_1270427_estado_pendiente.md) — TC #1275470 cerrado Passed; TC #1275471 pendiente, hallazgo de posible condición de carrera duplicando pagos (REF-BBVA-123 con 2 filas)
+- [Topología RabbitMQ pagos SIIFA](topologia_rabbitmq_pagos_siifa.md) — exchanges/colas EPS vs ARL; payment.state.queue es EPS, la ARL es payment.state.arl.queue
+- [E2E pagos ARL SAP](e2e_pagos_arl_sap.md) — cómo correr e2e_pagos_arl.py, job async process=payment|paymentstatus&segment=ARL, factura con saldo, resultados y hallazgos 2026-10-05
+- [Sin nombres de dev en ADO](feedback_sin_nombres_dev_en_ado.md) — en comentarios de Azure Boards decir "equipo de desarrollo", nunca el nombre del dev
+- [Evidencia BD visual](feedback_evidencia_bd_visual.md) — adjuntar evidencia de BD como xlsx con formato/colores; pago y notificación por separado; no exponer fallos sin que Andrés los analice
+- [Gate PlanPruebas e iteraciones del equipo](gate_planpruebas_iteraciones_equipo.md) — "NO se encontraron iteraciones configuradas" = faltan sprints suscritos al equipo SIIFA, no un problema de los planes
+- [Gate PruebasEnPipeline OHI Definición](gate_pruebas_en_pipeline_ohi_definicion.md) — build pagos-ms falla porque el Serenity e2e de OHI no encuentra 'CC_' en Definición (dato OHI UAT, no código)
+- [Backlog QA Noviembre xlsx](backlog_qa_noviembre_xlsx.md) — mejorar el original in-place vía Excel COM (checkboxes nativos), no crear archivos/hojas nuevas
+- [kubectl GKE interoperabilidad QA](kubectl_gke_interoperabilidad_qa.md) — clúster/namespace/contenedor para logs de ms RDA; kubectl instalado sin admin
+- [E2E FHIR direccionamiento RDA](e2e_fhir_direccionamiento_rda.md) — HT 1242635: gcloud local para token, plantilla real del store, hallazgos 201/412, ND99 aceptado
+- [Pub/Sub RDA medication routing](pubsub_rda_medication_routing.md) — HT 1242637: tópico/sub reales, store no publica (dev confirmó 2026-11-05: publicar directo es el alcance); TCs 1258872/73/74 Cerrados 2026-11-05 con log kubectl, hallazgo Composition 400
+- [Documentación plataforma RDA](documentacion_plataforma_rda.md) — PDF del RDA clínico: componentes, repos, proxies, reglas de IDs hacia el Gobierno; patrón para RDA Medicamentos
+- [⏰ PENDIENTES RDA no olvidar](pendientes_rda_abiertos.md) — 400 TECH-001 Composition (1242639/1281924) y TC 1258876 que consulta Composition tras fallo; recordárselos a Andrés al retomar
+- [Foco RDA: Apigee primero](foco_rda_componente_integrador.md) — desde 2026-11-09 prioridad Feature 1242540 Apigee (5 HT, 16 TC); integrador en espera por 400
+- [Alcance QA RDA sin SaludWeb](alcance_qa_rda_sin_saludweb.md) — en RDA, las HT de SaludWeb (Leonardo/Rafael) no son del equipo de Andrés: no contarlas ni tocarlas
+- [Normalización RDA HT 1242638](normalizacion_rda_1242638.md) — reglas reales del ms, 1258875/77 Cerrados, 1258876 hallazgo: sigue a Composition tras fallo mandatory
+- [Paquete de traspaso](paquete_traspaso_equipo_nuevo.md) — respaldo sin secretos en C:\Sura\TRASPASO_QA_2026-11-12; seguimos en el mismo equipo; regenerarlo antes de mudarse
+- [IG MinSalud MedicationRequestAddressing](ig_minsalud_medicationrequestaddressing.md) — oráculo oficial del perfil (vulcano): canonical, fijos, 0..0, invariantes authoredOn, conflicto priority

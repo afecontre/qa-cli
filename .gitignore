@@ -71,3 +71,6 @@ probar_clave.py
 output/
 registro_bugs.csv
 *.pat
+
+# Config personal de Claude Code (permisos locales)
+.claude/settings.local.json

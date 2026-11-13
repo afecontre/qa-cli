@@ -1,0 +1,398 @@
+<title>Mapa SIIFA Facturas y Pagos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: misma familia que el mapa de RDA, en tinta de libro contable: columna de lectura, riel vertical con el ciclo de vida de la factura. */
+:root{
+  --bg:#F4F5F8; --surface:#FFFFFF; --ink:#18203A; --muted:#5B6278; --line:#D7DBE6;
+  --accent:#2F4FA2; --accent-soft:#E3E9F7;
+  --ok:#1E7B45; --ok-bg:#DDF2E4;
+  --test:#6A3FA0; --test-bg:#EDE4F8;
+  --ready:#8A5A00; --ready-bg:#FCEFCF;
+  --dev:#58607A; --dev-bg:#E8EAF0;
+  --block:#A3272E; --block-bg:#F8DEDF;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11141E; --surface:#191E2B; --ink:#E3E7F2; --muted:#9CA3B8; --line:#2B3245;
+  --accent:#8EA8F0; --accent-soft:#1F2A47;
+  --ok:#6FD39A; --ok-bg:#183A27; --test:#C3A2F0; --test-bg:#30224A;
+  --ready:#F0C46A; --ready-bg:#3A2E12; --dev:#B0B6C8; --dev-bg:#262B3A;
+  --block:#F28B90; --block-bg:#45191C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141E; --surface:#191E2B; --ink:#E3E7F2; --muted:#9CA3B8; --line:#2B3245;
+  --accent:#8EA8F0; --accent-soft:#1F2A47;
+  --ok:#6FD39A; --ok-bg:#183A27; --test:#C3A2F0; --test-bg:#30224A;
+  --ready:#F0C46A; --ready-bg:#3A2E12; --dev:#B0B6C8; --dev-bg:#262B3A;
+  --block:#F28B90; --block-bg:#45191C; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted)}
+section{display:grid;gap:18px}
+code,.mono{font-family:var(--f-mono);font-size:.85em;overflow-wrap:anywhere}
+header{display:grid;gap:14px}
+.meta{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+
+/* actores */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.piece{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.piece .who{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.piece .clay{color:var(--accent);font-weight:600}
+
+/* la factura */
+.factura{background:var(--surface);border:2px solid var(--ink);border-radius:4px;padding:22px;display:grid;gap:16px;background-image:repeating-linear-gradient(var(--surface) 0 31px,var(--line) 31px 32px)}
+.factura-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.ledger{display:grid;gap:0;overflow-x:auto}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);min-width:0}
+.row .k{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.row .v{min-width:0}
+.row .n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:560px){.row{grid-template-columns:1fr auto}.row .k{grid-column:1 / -1}}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+
+/* legend + chips */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--ok);background:var(--ok-bg)}
+.c-test{color:var(--test);background:var(--test-bg)}
+.c-ready{color:var(--ready);background:var(--ready-bg)}
+.c-dev{color:var(--dev);background:var(--dev-bg)}
+.c-block{color:var(--block);background:var(--block-bg)}
+
+/* riel */
+.rail{display:grid}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.stop::before{content:"";position:absolute;left:25px;top:44px;bottom:0;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.num{width:52px;height:44px;border-radius:10px;background:var(--accent);color:var(--bg);font-family:var(--f-display);font-weight:700;font-size:1.25rem;display:grid;place-items:center}
+.stop-body{display:grid;gap:10px;min-width:0}
+.stop-title{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.comp{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.analog b{color:var(--accent)}
+.tech{font-size:.9rem;color:var(--muted)}
+.hts{display:grid;gap:6px}
+.ht{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.ht .id{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums}
+.ht .t{min-width:0}
+.ht .sub{grid-column:2 / -1;font-size:.84rem;color:var(--muted)}
+.ht.cert{border-left:4px solid var(--test)}
+@media (max-width:560px){.ht{grid-template-columns:auto 1fr}.ht .chip{grid-column:1 / -1;justify-self:start}.ht .sub{grid-column:1 / -1}}
+.side{font-size:.85rem;color:var(--muted)}
+
+/* tubería */
+.pipe-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.pipe{font-family:var(--f-mono);font-size:.8rem;line-height:1.7;margin:0;white-space:pre;color:var(--ink)}
+.pipe .hl{color:var(--accent);font-weight:600}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+
+/* trampas / preguntas */
+.qs{display:grid;gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.q .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.trap{border-left:4px solid var(--ready)}
+
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0}
+dt{font-family:var(--f-mono);font-weight:600;font-size:.88rem}
+dd{margin:0;color:var(--muted);min-width:0}
+@media (max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Iniciativa normativa · SIIFA · id APM 1270</span>
+  <h1>De la cuenta de la clínica al pago reportado: la vida de una factura</h1>
+  <p class="lead">Mapa del negocio y del flujo técnico de SIIFA, con cada historia técnica en la etapa que prueba y su estado actual.</p>
+  <span class="meta">Estados de Azure Boards al 5-nov-2026 · Sprint 2 Q4 2026</span>
+</header>
+
+<section>
+  <span class="eyebrow">El negocio en tres piezas</span>
+  <h2>Quien cobra, quien paga y quien vigila</h2>
+  <div class="trio">
+    <div class="piece">
+      <span class="who">Prestador / IPS · contratista</span>
+      <h3>La clínica que factura</h3>
+      <p>Atiende al afiliado y le cobra a Sura con una factura electrónica (FEV) y sus RIPS, que son el detalle de lo que prestó.</p>
+      <p class="clay">El restaurante que pasa la cuenta.</p>
+    </div>
+    <div class="piece">
+      <span class="who">Sura · contratante, por segmento</span>
+      <h3>EPS y ARL</h3>
+      <p>Radica, revisa, glosa o devuelve, y paga desde SAP. EPS y ARL son segmentos separados, con colas y procesos distintos.</p>
+      <p class="clay">El cliente que revisa la cuenta, reclama lo que no cuadra y paga el resto.</p>
+    </div>
+    <div class="piece">
+      <span class="who">Ministerio de Salud</span>
+      <h3>SIIFA</h3>
+      <p>La plataforma donde se reporta qué pasó con cada factura: contrato, radicación, glosa, devolución y pago. Sura le reporta a través del Integrador SIIFA.</p>
+      <p class="clay">El auditor que ve el libro de cuentas de todos.</p>
+    </div>
+  </div>
+  <p class="side">El nombre exacto de la sigla y la resolución que lo exige están pendientes de confirmar con el PO.</p>
+</section>
+
+<section>
+  <span class="eyebrow">El dato de prueba de cabecera</span>
+  <h2>Una factura de prueba, renglón por renglón</h2>
+  <div class="factura">
+    <div class="factura-head">
+      <h3>Factura de prueba · segmento ARL</h3>
+      <span class="comp">datos de QA, nunca inventados</span>
+    </div>
+    <div class="ledger">
+      <div class="row"><span class="k">contratista</span><span class="v">Prestador de prueba (NIT de la IPS)</span><span class="n">811007832</span></div>
+      <div class="row"><span class="k">contratante</span><span class="v">Sura ARL</span><span class="n">890903790</span></div>
+      <div class="row"><span class="k">factura</span><span class="v">Radicada y con saldo; sin saldo, SIIFA responde 400</span><span class="n">1364674697</span></div>
+      <div class="row"><span class="k">monto</span><span class="v">Siempre pequeño, para no agotar el saldo</span><span class="n">1</span></div>
+      <div class="row"><span class="k">bankReference</span><span class="v">Llave del pago. Si se repite, actualiza en lugar de crear</span><span class="n">nueva en cada prueba</span></div>
+      <div class="row"><span class="k">estado de pago</span><span class="v">Únicos códigos aceptados</span><span class="n">1402 · 1404 · 1405</span></div>
+    </div>
+    <p class="note">Otros testers publican en las mismas colas. Para encontrar tu mensaje, búscalo siempre por tu propio <code>bankReference</code>.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">El flujo</span>
+  <h2>Siete estaciones en la vida de una factura</h2>
+  <div class="legend">
+    <span class="chip c-ok">Certificado</span>
+    <span class="chip c-test">En pruebas</span>
+    <span class="chip c-ready">Disponible pruebas</span>
+    <span class="chip c-dev">Nueva</span>
+    <span class="chip c-block">Impedimento</span>
+    <span>Borde morado: casos cerrados, lista para que el PO certifique</span>
+  </div>
+
+  <div class="rail">
+
+    <div class="stop">
+      <div class="num">1</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Hay un contrato</h3><span class="comp">ARIBA · OHI · Convenios · Masivo · COUPA (nuevo)</span></div>
+        <p class="analog"><b>Plastilina:</b> antes de comer, el restaurante y el cliente acuerdan el menú y los precios. Ese acuerdo se registra en SIIFA.</p>
+        <p class="tech">COUPA llega como nuevo origen de contratos: proxies de autenticación, listado y detalle, búsqueda del contrato "par" y de los otros sí, y homologación de datos.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1312671</span><span class="t">Proxy de autenticación en COUPA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312672</span><span class="t">Proxy de listado de contratos COUPA por fecha</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312673</span><span class="t">Proxy de detalle del contrato COUPA por id</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312654</span><span class="t">API de listado de contratos por fecha COUPA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312655</span><span class="t">Ajuste del flujo para buscar el par en COUPA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312656</span><span class="t">Homologación de área solicitante y compañía contratante</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312657</span><span class="t">Ajuste del objeto canónico de datos de COUPA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312658</span><span class="t">Ajuste del flujo inicial de ARIBA y Masivo</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312659</span><span class="t">Ajuste de los flujos de Convenios y OHI (buscar par en COUPA)</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312660</span><span class="t">Otro sí a demanda para ARL en COUPA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312661</span><span class="t">Búsqueda y validación del otro sí del contrato padre</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312662</span><span class="t">Otros sí EPS por ampliación de vigencia, validados contra Firestore</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1312663</span><span class="t">Ajuste de los consumidores de Rabbit (cola interna)</span><span class="chip c-dev">Nueva</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">2</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>La clínica radica la factura</h3><span class="comp">FEV + RIPS · procesador RIPS (Cosmos Mongo)</span></div>
+        <p class="analog"><b>Plastilina:</b> el cliente recibe la cuenta, le pone sello de recibido y le avisa al auditor.</p>
+        <p class="tech">Aquí también vive el informe de facturas duplicadas ARL/Póliza (<code>procesadorRipsDB.soportes_p8</code>). Solo muestra los registros <code>esDuplicadoOtroNegocio=true</code> de la semana calendario anterior.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1284930</span><span class="t">Cron SIIFA EPS para el desatraso de facturas</span><span class="chip c-ready">Disponible pruebas</span></div>
+          <div class="ht"><span class="id">1309640</span><span class="t">Mejora del flujo de reconciliación de radicación</span><span class="chip c-dev">Nueva</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">3</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Sura objeta una parte: glosa</h3><span class="comp">Integrador de glosas · proxy Apigee</span></div>
+        <p class="analog"><b>Plastilina:</b> "este plato no lo pedí, no lo pago".</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1296351</span><span class="t">Optimización del procesamiento de formulación de glosas</span><span class="chip c-ok">Certificado</span></div>
+          <div class="ht"><span class="id">1304517</span><span class="t">Parámetro opcional "tipo" en el proxy del integrador de glosas</span><span class="chip c-ready">Disponible pruebas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">4</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Sura rechaza la factura entera: devolución</h3><span class="comp">Cola de devoluciones · proxy Apigee</span></div>
+        <p class="analog"><b>Plastilina:</b> "esta cuenta está mal hecha, haz otra".</p>
+        <p class="tech">Se prueba con <code>e2e_devoluciones.py</code>: publica en la cola y drena el integrador.</p>
+        <div class="hts">
+          <div class="ht cert"><span class="id">1284036</span><span class="t">Proxy de devoluciones en Apigee con soporte de decimales</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht"><span class="id">1284559</span><span class="t">Proceso de devoluciones con decimales</span><span class="chip c-ok">Certificado</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">5</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Sura paga desde SAP</h3><span class="comp">SAP ZFI606 → RabbitMQ → Integrador de pagos → Postgres</span></div>
+        <p class="analog"><b>Plastilina:</b> el cliente paga, guarda el comprobante del banco y le manda copia al auditor.</p>
+        <p class="tech">El pago se publica en <code>payment.arl</code> o en <code>payment.eps</code>, se drena con <code>POST …/facturas/pagos?process=payment&amp;segment=ARL</code> y queda en <code>sc_siifa_payment_integrator.payments</code>. Lo que queda pendiente lo reintenta un job nocturno hacia las 03:00.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1236964</span><span class="t">Desencolamiento y persistencia de pagos (SAP)</span><span class="chip c-block">Impedimento</span></div>
+          <div class="ht"><span class="id">1236962</span><span class="t">Flujo para reportar SeguimientoFacturaPago (SAP) en SIIFA</span><span class="chip c-block">Impedimento</span></div>
+          <div class="ht"><span class="id">1270427</span><span class="t">Unificación de registros de pago con intentos concatenados</span><span class="chip c-ok">Certificado</span></div>
+          <div class="ht cert"><span class="id">1236979</span><span class="t">Autenticación ARL para generar pagos al recibir el NIT</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht cert"><span class="id">1278276</span><span class="t">Ejecución independiente por segmento (EPS/ARL) en el proxy de pagos</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">6</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Se confirma el estado del pago</h3><span class="comp">payment.state (EPS) · payment.state.arl (ARL)</span></div>
+        <p class="analog"><b>Plastilina:</b> el banco confirma que el dinero sí llegó, y el auditor lo anota.</p>
+        <p class="tech">Se drena con <code>process=paymentstatus</code> y queda en <code>payment_status</code>. Solo se aceptan los estados 1402, 1404 y 1405.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1236963</span><span class="t">Desencolamiento y persistencia del cambio de estado de pagos (SAP)</span><span class="chip c-block">Impedimento</span></div>
+          <div class="ht"><span class="id">1236961</span><span class="t">Flujo SeguimientoFacturaPagoEstado (SAP) en SIIFA</span><span class="chip c-block">Impedimento</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">7</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Se concilia y se rinde cuentas</h3><span class="comp">Reconciliación · informes de trazabilidad · reenvío</span></div>
+        <p class="analog"><b>Plastilina:</b> a fin de mes el cliente compara su libro con el del auditor, ve qué no cuadra y lo vuelve a enviar.</p>
+        <div class="hts">
+          <div class="ht cert"><span class="id">1304469</span><span class="t">Reconciliación de pagos con SIIFA en el integrador</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht cert"><span class="id">1163338</span><span class="t">Informe de trazabilidad del registro de pagos en SIIFA</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht cert"><span class="id">1163339</span><span class="t">Informe de trazabilidad del registro de pagos (parte 2)</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht cert"><span class="id">1236992</span><span class="t">Log de trazabilidad de facturas con error y reintento al integrador</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados.</span></div>
+          <div class="ht"><span class="id">1163334</span><span class="t">HU · Opción de reenvío en el informe de conciliaciones</span><span class="chip c-ready">Disponible pruebas</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Por dónde viaja el dato</span>
+  <h2>La tubería técnica</h2>
+  <div class="pipe-wrap"><pre class="pipe">Origen: ARIBA · OHI · Convenios · COUPA │ SAP ZFI606 │ FEV + RIPS
+        │
+        ▼
+<span class="hl">RabbitMQ</span> (CloudAMQP QA, vhost "siifa")        ← aquí publica QA
+  sura.siifa.invoice.&lt;tema&gt;.exchange → &lt;tema&gt;.queue   (+ .DLQ si se rechaza)
+        │
+        ▼  POST de drenado (asíncrono, devuelve jobId)
+<span class="hl">Integrador SIIFA</span> (pagos · facturas · glosas · devoluciones)
+  Postgres db-siifa-integrador → sc_siifa_payment_integrator.payments / payment_status
+        │
+        ▼
+<span class="hl">Apigee</span>  api.labsura.com/siifaintegrador/v1/…   (header x-apikey)
+        │
+        ▼
+<span class="hl">SIIFA</span> (Ministerio) ── respuesta ──► &lt;tema&gt;.response.queue</pre></div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tema</th><th>EPS</th><th>ARL</th></tr></thead>
+    <tbody>
+      <tr><td>Pago</td><td><code>payment.eps</code></td><td><code>payment.arl</code></td></tr>
+      <tr><td>Estado de pago</td><td><code>payment.state.queue</code></td><td><code>payment.state.arl.queue</code></td></tr>
+      <tr><td>Respuesta</td><td>cola de respuesta EPS</td><td><code>payment.response.arl.queue</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Diferencia</th><th>RDA</th><th>SIIFA</th></tr></thead>
+    <tbody>
+      <tr><td>Mensajería</td><td>Google Pub/Sub</td><td>RabbitMQ (CloudAMQP)</td></tr>
+      <tr><td>Disparo</td><td>El microservicio escucha solo</td><td>Hay que drenar la cola con un POST</td></tr>
+      <tr><td>Dónde se ve el resultado</td><td>Log del microservicio</td><td>Postgres y cola de respuesta</td></tr>
+      <tr><td>Reintentos</td><td>Inmediatos</td><td>Job nocturno hacia las 03:00</td></tr>
+      <tr><td>Gates</td><td>Más livianos</td><td>Excelencia Técnica, flujos críticos, regresión y automatización</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">Cómo se prueba</span>
+  <h2>Herramientas que ya existen</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Qué</th><th>Cómo</th></tr></thead>
+    <tbody>
+      <tr><td>Pagos ARL</td><td><code>e2e_pagos_arl.py</code>: publica, drena, valida en <code>payments</code> y lee la respuesta</td></tr>
+      <tr><td>Estados de pago</td><td><code>e2e_pagos_arl.py --fase estados</code></td></tr>
+      <tr><td>Devoluciones</td><td><code>e2e_devoluciones.py</code></td></tr>
+      <tr><td>Duplicadas ARL/Póliza</td><td>Insertar en Cosmos Mongo <code>soportes_p8</code> con pymongo</td></tr>
+      <tr><td>Evidencia</td><td>Excel de la base con formato y colores; el pago y la notificación por separado</td></tr>
+      <tr><td>Automatización</td><td>4 repos Serenity <code>1270-siifa_pruebas_*-pa</code> en el pipeline</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">Lo que ya nos mordió</span>
+  <h2>Trampas conocidas</h2>
+  <div class="qs">
+    <div class="q trap"><span class="tag">Colas</span><p><code>payment.state.queue</code> es de <strong>EPS</strong>. La de ARL es <code>payment.state.arl.queue</code>. Confundirlas obligó a corregir 34 casos de prueba.</p></div>
+    <div class="q trap"><span class="tag">Datos</span><p>Repetir un <code>bankReference</code> actualiza el pago y concatena el intento. Para probar un pago nuevo, usa una referencia nueva.</p></div>
+    <div class="q trap"><span class="tag">Datos</span><p>La base de QA se limpia de vez en cuando. Saca la evidencia apenas termines de ejecutar.</p></div>
+    <div class="q trap"><span class="tag">Pipeline · pagos-ms</span><p>El e2e Serenity de OHI falla cuando no encuentra <code>CC_</code> en Definición. Es un problema de los datos de OHI UAT, no del código.</p></div>
+    <div class="q trap"><span class="tag">Gate · Excelencia Técnica</span><p>La evidencia cuenta solo como adjunto formal del caso. Los casos van en Gherkin y cada sprint lleva su plan de pruebas.</p></div>
+    <div class="q trap"><span class="tag">Gate · Flujos críticos</span><p>Los casos de <code>1270-Flujos críticos SIIFA</code> quedan en New y sin evidencia. La ejecución va en la copia bajo <code>Regresión 2026</code>.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Para decidir con dev y PO</span>
+  <h2>Comportamientos de pagos ARL por definir</h2>
+  <p class="side">Observados en la ejecución del 5-oct-2026. Pendientes de tu análisis antes de reportarlos.</p>
+  <div class="qs">
+    <div class="q"><span class="tag">Validación</span><p>Un monto en 0 o negativo va a la DLQ sin emitir evento de error.</p></div>
+    <div class="q"><span class="tag">Reintentos</span><p>Una factura no radicada se reintenta a diario, sin límite.</p></div>
+    <div class="q"><span class="tag">Estados</span><p>Si falta la observación del estado, SIIFA responde 400.</p></div>
+    <div class="q"><span class="tag">Validación</span><p>Una observación de 1000 caracteres termina en la DLQ.</p></div>
+    <div class="q"><span class="tag">Bloqueo · 1236961 a 1236964</span><p>¿Qué impide hoy las cuatro HT de SAP y cuándo se espera liberarlas?</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Glosario</span>
+  <h2>Palabras que vas a oír</h2>
+  <dl>
+    <dt>FEV</dt><dd>Factura electrónica de venta en salud.</dd>
+    <dt>RIPS</dt><dd>Registros individuales de prestación de servicios: el detalle de lo facturado.</dd>
+    <dt>Radicación</dt><dd>Recibir formalmente la factura. Desde ahí corren los plazos.</dd>
+    <dt>Glosa</dt><dd>Objeción a una parte de la factura.</dd>
+    <dt>Devolución</dt><dd>Rechazo de la factura completa.</dd>
+    <dt>Otro sí</dt><dd>Modificación de un contrato existente, por ejemplo para ampliar su vigencia.</dd>
+    <dt>Segmento</dt><dd>EPS o ARL. Define colas, procesos y reglas.</dd>
+    <dt>ZFI606</dt><dd>Transacción de SAP de donde salen los pagos ARL.</dd>
+    <dt>DLQ</dt><dd>Cola de mensajes rechazados (dead letter queue).</dd>
+    <dt>Drenar</dt><dd>Disparar el integrador para que consuma lo que está en la cola.</dd>
+  </dl>
+</section>
+
+<footer>Construido con los datos de Azure Boards (iniciativa SIIFA, Sprint 2 Q4 2026) y con lo aprendido en las ejecuciones de pagos ARL, devoluciones y facturas duplicadas. Los estados cambian a diario. Los conceptos normativos conviene validarlos con el PO.</footer>
+
+</div>

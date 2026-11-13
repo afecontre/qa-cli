@@ -1,0 +1,181 @@
+{
+  "token_indirecto": [
+    {
+      "caso": "Token 1. $document sin Authorization (Apigee obtiene el token)",
+      "hora_cot": "2026-11-10 12:24:42",
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json"
+      },
+      "status": 200,
+      "ms": 1215,
+      "response_headers": {
+        "content-type": "application/json; charset=utf-8",
+        "x-correlation-id": "a6f5a151-3d3f-9b26-b4ea-f420d9e4301d",
+        "x-request-id": "9dab145b-658f-449d-bef3-a69b36ae9c01"
+      },
+      "response": {
+        "resourceType": "Bundle",
+        "type": "transaction-response",
+        "entries": 14
+      }
+    },
+    {
+      "caso": "Token 2. $document con Authorization Bearer FALSO",
+      "hora_cot": "2026-11-10 12:24:44",
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json",
+        "Authorization": "Bearer QA.token-falso.no-emitido-por-entra-id"
+      },
+      "status": 200,
+      "ms": 707,
+      "response_headers": {
+        "content-type": "application/json; charset=utf-8",
+        "x-correlation-id": "88350244-96bf-9557-9fd1-564e376bff33",
+        "x-request-id": "ac201d09-f1c1-424b-98df-a21b16e81277"
+      },
+      "response": {
+        "resourceType": "Bundle",
+        "type": "transaction-response",
+        "entries": 14
+      }
+    },
+    {
+      "caso": "Token 3. $consultar-rda con Authorization Bearer FALSO",
+      "hora_cot": "2026-11-10 12:24:45",
+      "metodo": "POST",
+      "url": "https://api.labsura.com/interoperability/v1/composition/prescripcion",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer QA.token-falso.no-emitido-por-entra-id"
+      },
+      "status": 200,
+      "ms": 4043,
+      "response_headers": {
+        "content-type": "application/json; charset=utf-8",
+        "x-correlation-id": "22a84182-bd5e-9b36-a76e-4be3f6bb18e0",
+        "x-request-id": "75f4f7e8-4362-405b-a7fb-7db85147a776"
+      },
+      "response": {
+        "resourceType": "Bundle",
+        "type": "searchset",
+        "entries": 30
+      }
+    }
+  ],
+  "contrato_errores": [
+    {
+      "caso": "Contrato 405. DELETE sobre $document",
+      "hora_cot": "2026-11-10 12:24:49",
+      "metodo": "DELETE",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json"
+      },
+      "status": 415,
+      "ms": 605,
+      "response_headers": {
+        "content-type": "application/json",
+        "x-request-id": "364e62ad-b020-4337-9b18-23d18f5f6f6c"
+      },
+      "response": {
+        "errors": [
+          {
+            "id": "FORMAT-004",
+            "type": "Error Formato",
+            "message": "Tipo de contenido no soportado",
+            "detail": "El header Content-Type no corresponde a un formato aceptado por el servicio"
+          }
+        ]
+      }
+    },
+    {
+      "caso": "Contrato 405. GET sobre $consultar-rda (solo POST)",
+      "hora_cot": "2026-11-10 12:24:50",
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/prescripcion",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json"
+      },
+      "status": 405,
+      "ms": 663,
+      "response_headers": {
+        "content-type": "application/json",
+        "x-request-id": "61e08958-dd22-4fa3-a548-400911578860"
+      },
+      "response": {
+        "errors": [
+          {
+            "id": "FORMAT-003",
+            "type": "Error Protocolo",
+            "message": "Método HTTP no permitido para este recurso",
+            "detail": "Verifique los métodos soportados en la documentación del endpoint"
+          }
+        ]
+      }
+    },
+    {
+      "caso": "Contrato 415. $consultar-rda con Content-Type text/plain",
+      "hora_cot": "2026-11-10 12:24:50",
+      "metodo": "POST",
+      "url": "https://api.labsura.com/interoperability/v1/composition/prescripcion",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json",
+        "Content-Type": "text/plain"
+      },
+      "status": 415,
+      "ms": 619,
+      "response_headers": {
+        "content-type": "application/json",
+        "x-request-id": "44ecb825-ca93-4caf-b248-bd04920ebb5e"
+      },
+      "response": {
+        "errors": [
+          {
+            "id": "FORMAT-004",
+            "type": "Error Formato",
+            "message": "Tipo de contenido no soportado",
+            "detail": "El header Content-Type no corresponde a un formato aceptado por el servicio"
+          }
+        ]
+      }
+    },
+    {
+      "caso": "Contrato 415. $enviar-direccionamiento con Content-Type text/plain",
+      "hora_cot": "2026-11-10 12:24:51",
+      "metodo": "POST",
+      "url": "https://api.labsura.com/interoperability/v1/medication/addressing",
+      "headers_enviados": {
+        "x-apikey": "***",
+        "Accept": "application/json",
+        "Content-Type": "text/plain"
+      },
+      "status": 415,
+      "ms": 641,
+      "response_headers": {
+        "content-type": "application/json",
+        "x-request-id": "21987290-fb9a-4de0-bf82-e4ef9382d53a"
+      },
+      "response": {
+        "errors": [
+          {
+            "id": "FORMAT-004",
+            "type": "Error Formato",
+            "message": "Tipo de contenido no soportado",
+            "detail": "El header Content-Type no corresponde a un formato aceptado por el servicio"
+          }
+        ]
+      }
+    }
+  ]
+}

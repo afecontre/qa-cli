@@ -279,7 +279,18 @@ Origen (ARIBA/OHI/Convenios/Masivo/COUPA · SAP ZFI606 · FEV+RIPS)
 
 ---
 
-## 6. Artefactos visuales
+## 6. Contratos de las APIs (firmas, swagger, curls, Postman)
+
+**`handoff/contratos_api/CATALOGO_APIS.md`** es el índice. Contiene:
+- el OpenAPI de los proxies RDA;
+- los curls oficiales de cada HT Apigee;
+- la colección Postman del sandbox del Ministerio y la del Integrador SIIFA;
+- el MedicationRequest de referencia del equipo de desarrollo;
+- `ejemplos_reales/`: el request y response real de cada TC ejecutado.
+
+Las llaves están reemplazadas por los nombres de las variables.
+
+## 6b. Artefactos visuales
 - `handoff/mapas/mapa_rda_direccionamiento.html`: mapa del negocio y del flujo de RDA (versión del 4-nov).
 - `handoff/mapas/mapa_siifa.html`: mapa de SIIFA.
 
@@ -296,6 +307,8 @@ Origen (ARIBA/OHI/Convenios/Masivo/COUPA · SAP ZFI606 · FEV+RIPS)
 | `RDA_APIKEY_RECEPCION` | Proxy de recepción (1242680) | Desarrollo de los proxies |
 | `SURA_APIKEY_LAB` / `SURA_APIKEY_DEV` | SIIFA integrador (lab / dev con VPN) | Equipo SIIFA |
 | `SIIFA_OHI_USER` / `SIIFA_OHI_PASS` | UI de OHI para el e2e | Equipo SIIFA |
+| `BD_PASS` / `RABBIT_PASS` | Postgres `db-siifa-integrador` y RabbitMQ CloudAMQP (usuario `qa_usr`) | Equipo SIIFA |
+| `clientid`, `clientsecret`, `tenantid`, `APIMsubsKey` (variables de Postman) | Sandbox del Ministerio directo, sin Apigee | Equipo de Interoperabilidad |
 | `GCP_TOKEN` (temporal) | Healthcare / Pub/Sub | `gcloud auth print-access-token` (dura unos 60 minutos) |
 
 Cómo cargarlas: `[Environment]::SetEnvironmentVariable('NOMBRE','valor','User')`, o con `set_env.ps1` (está en .gitignore).

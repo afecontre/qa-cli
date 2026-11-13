@@ -1,0 +1,2617 @@
+{
+  "tc": 1258981,
+  "titulo": "Recuperación exitosa del detalle completo de un Composition a través del proxy Apigee",
+  "llamadas": [
+    {
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "x_apikey": "válido (desarrollo)",
+      "request_body": null,
+      "hora_cot": "2026-11-10 11:14:38",
+      "status": 200,
+      "ms": 765,
+      "response": {
+        "resourceType": "Bundle",
+        "type": "transaction-response",
+        "entry": [
+          {
+            "resource": {
+              "resourceType": "Composition",
+              "id": "283d9755-736e-4a43-b235-e594a5ae009c",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/CompositionAmbulatoryRDA"
+                ]
+              },
+              "identifier": {
+                "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/identifier-RDA",
+                "value": "593324"
+              },
+              "status": "final",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "51845-6",
+                    "display": "Outpatient Consult note"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9",
+                "type": "Patient"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c",
+                "type": "Encounter"
+              },
+              "date": "2026-01-26T11:00:00-05:00",
+              "author": [
+                {
+                  "reference": "Practitioner/f9ea606b-02fa-2870-4917-b54b3fa0971e",
+                  "type": "Practitioner"
+                }
+              ],
+              "title": "RDA Consulta",
+              "custodian": {
+                "reference": "Organization/c2834363-2419-07e7-bb56-6f2b7a47652e",
+                "type": "Organization"
+              },
+              "section": [
+                {
+                  "title": "Entidad(es) responsable(s) por el plan de beneficios en salud (consulta)",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "48768-6",
+                        "display": "Payment sources Document"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687"
+                    }
+                  ]
+                },
+                {
+                  "title": "Otros datos demográficos",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "74208-0",
+                        "display": "Demographic information + History of occupation Document"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "Observation/2fa74a69-24b5-4520-b0fa-9baeed150f4e",
+                      "type": "Observation"
+                    }
+                  ]
+                },
+                {
+                  "title": "Datos incapacidad (SIPE – Sistema de Incapacidades y Prestaciones Economicas)",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "105583-9",
+                        "display": "Worker Sick leave form"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "Observation/042b7fe0-4c85-45d7-b01d-a3435099444d"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de diagnósticos de problemas de salud",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "11450-4",
+                        "display": "Problem list - Reported"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "Condition/f6b6dc30-4cf7-4912-9c8e-3256900a9494",
+                      "type": "Condition"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de alergias, intolerancias y reacciones adversas",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "48765-2",
+                        "display": "Allergies and adverse reactions Document"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "AllergyIntolerance/37aef9eb-0e43-46c4-b5bc-5023f4dba411"
+                    }
+                  ]
+                },
+                {
+                  "title": "Factores de riesgo",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "75492-9",
+                        "display": "Risk assessment and screening note"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "RiskAssessment/678010d4-6d9a-4734-99f4-700f9d713faf"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de medicamentos",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "10160-0",
+                        "display": "History of Medication use Narrative"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "MedicationRequest/f67bc063-efc4-432f-8124-6c922c8c1ae9"
+                    }
+                  ]
+                },
+                {
+                  "title": "Órdenes, prescripciones o solicitudes de servicio",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "61146-1",
+                        "display": "Orders for services Document"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Sin información registrada para esta sección.</div>"
+                  },
+                  "entry": [
+                    {
+                      "reference": "ServiceRequest/4405e417-ff07-46ae-ac27-54a5a2f531d9"
+                    }
+                  ]
+                },
+                {
+                  "title": "Documentos de soporte",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "55107-7",
+                        "display": "Addendum Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "DocumentReference/591cf1a0-69cc-4bd2-877f-8ef1d65c49c8"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Patient",
+              "id": "f4047b38-38fc-8b69-6dd9-3e58a7ccfee9",
+              "meta": {
+                "versionId": "112",
+                "lastUpdated": "2026-10-15T13:55:18.879-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PatientRDA"
+                ]
+              },
+              "extension": [
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientNationality",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661",
+                    "code": "170",
+                    "display": "Colombia"
+                  }
+                },
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientEthnicity",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianEthnicGroup",
+                    "code": "6",
+                    "display": "Otras etnias"
+                  }
+                },
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientDisability",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDisabilityClassification",
+                    "code": "01",
+                    "display": "Discapacidad física"
+                  }
+                }
+              ],
+              "identifier": [
+                {
+                  "id": "NationalPersonIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PN",
+                        "display": "Person number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier",
+                        "code": "PA",
+                        "display": "Pasaporte"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/RNEC",
+                  "value": "TEST123456"
+                }
+              ],
+              "active": true,
+              "name": [
+                {
+                  "use": "official",
+                  "family": "Garcia Perez",
+                  "_family": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionFathersFamilyName",
+                        "valueString": "Garcia"
+                      },
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMothersFamilyName",
+                        "valueString": "Perez"
+                      }
+                    ]
+                  },
+                  "given": [
+                    "Juan",
+                    "Carlos"
+                  ]
+                }
+              ],
+              "gender": "female",
+              "_gender": {
+                "extension": [
+                  {
+                    "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionBiologicalGender",
+                    "valueCoding": {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianGenderGroup",
+                      "code": "02",
+                      "display": "Mujer"
+                    }
+                  }
+                ]
+              },
+              "birthDate": "1962-03-22",
+              "address": [
+                {
+                  "id": "HomeAddress-0",
+                  "extension": [
+                    {
+                      "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionResidenceZone",
+                      "valueCoding": {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianResidenceZone",
+                        "code": "01",
+                        "display": "Urbana"
+                      }
+                    }
+                  ],
+                  "use": "home",
+                  "type": "physical",
+                  "city": "COPACABANA",
+                  "country": "Colombia",
+                  "_country": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661",
+                          "code": "170"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "283d9755-736e-4a43-b235-e594a5ae009c",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/EncounterAmbulatoryRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "id": "EncounterIdentifier",
+                  "use": "usual",
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/Encounters",
+                  "value": "8ba2b9ce-acf3-4bda-9c7c-9b3c3dd9e666"
+                }
+              ],
+              "status": "finished",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB",
+                "display": "ambulatory"
+              },
+              "type": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianTechModality",
+                      "code": "01",
+                      "display": "Intramural"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/GrupoServicios",
+                      "code": "01",
+                      "display": "Consulta externa"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/EntornoAtencion",
+                      "code": "05",
+                      "display": "Institucional"
+                    }
+                  ]
+                }
+              ],
+              "serviceType": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CUPS",
+                    "code": "890201",
+                    "display": "CONSULTA DE PRIMERA VEZ POR MEDICINA GENERAL"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9",
+                "type": "Patient"
+              },
+              "participant": [
+                {
+                  "id": "AttenderPhysician",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                          "code": "ATND",
+                          "display": "attender"
+                        }
+                      ]
+                    }
+                  ],
+                  "individual": {
+                    "reference": "Practitioner/f9ea606b-02fa-2870-4917-b54b3fa0971e",
+                    "type": "Practitioner"
+                  }
+                }
+              ],
+              "period": {
+                "start": "2026-09-20T01:00:00-05:00",
+                "end": "2026-09-20T01:11:12-05:00"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSCausaExternaVersion2",
+                      "code": "38",
+                      "display": "ENFERMEDAD GENERAL"
+                    },
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSCausaExternaVersion2",
+                      "code": "22",
+                      "display": "ACCIDENTE EN EL HOGAR"
+                    }
+                  ]
+                }
+              ],
+              "diagnosis": [
+                {
+                  "id": "MainDiagnosis",
+                  "extension": [
+                    {
+                      "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDiagnosisType",
+                      "valueCoding": {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSTipoDiagnosticoPrincipalVersion2",
+                        "code": "01",
+                        "display": "Impresión Diagnóstica"
+                      }
+                    }
+                  ],
+                  "condition": {
+                    "reference": "Condition/f6b6dc30-4cf7-4912-9c8e-3256900a9494"
+                  },
+                  "use": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDiagnosisRole",
+                        "code": "8319008",
+                        "display": "diagnóstico primario"
+                      }
+                    ]
+                  },
+                  "rank": 1
+                }
+              ],
+              "location": [
+                {
+                  "location": {
+                    "reference": "Location/de3bc59a-0f24-4368-2165-28a9a15b39cd"
+                  }
+                }
+              ],
+              "serviceProvider": {
+                "reference": "Organization/c2834363-2419-07e7-bb56-6f2b7a47652e",
+                "type": "Organization"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Practitioner",
+              "id": "f9ea606b-02fa-2870-4917-b54b3fa0971e",
+              "meta": {
+                "versionId": "2",
+                "lastUpdated": "2025-10-09T21:07:56.165-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PractitionerRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "id": "NationalPersonIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PN",
+                        "display": "Person number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier",
+                        "code": "CC",
+                        "display": "Cédula ciudadanía"
+                      }
+                    ]
+                  },
+                  "value": "43867287"
+                }
+              ],
+              "active": true,
+              "name": [
+                {
+                  "use": "official",
+                  "family": "TATIANA NULL",
+                  "_family": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionFathersFamilyName",
+                        "valueString": "TATIANA"
+                      },
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMothersFamilyName",
+                        "valueString": "NULL"
+                      }
+                    ]
+                  },
+                  "given": [
+                    "LOPERA",
+                    "ARANGO"
+                  ]
+                }
+              ],
+              "qualification": [
+                {
+                  "identifier": [
+                    {
+                      "use": "official",
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "LN",
+                            "display": "License number"
+                          }
+                        ]
+                      },
+                      "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS",
+                      "value": "23531615",
+                      "assigner": {
+                        "type": "Organization",
+                        "display": "MinSalud"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RETHUSqualification",
+                        "code": "P07",
+                        "display": "Medicina"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2005-01-26"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Organization",
+              "id": "c2834363-2419-07e7-bb56-6f2b7a47652e",
+              "meta": {
+                "versionId": "3",
+                "lastUpdated": "2026-03-03T16:42:13.74-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/CareDeliveryOrganizationRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "id": "TaxIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "TAX",
+                        "display": "Tax ID number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "NIT",
+                        "display": "Número de Identificación Tributaria"
+                      }
+                    ]
+                  },
+                  "value": "811007832"
+                },
+                {
+                  "id": "HealthcareProviderIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PRN",
+                        "display": "Provider number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "CodigoPrestador",
+                        "display": "Código de habilitación de prestador de servicios de salud"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/REPS",
+                  "value": "0500104259",
+                  "period": {
+                    "start": "2003-04-10"
+                  }
+                }
+              ],
+              "active": true,
+              "type": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianProviderClass",
+                      "code": "IPS",
+                      "display": "Institución Prestadora de Servicios de Salud"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianLegalNatureType",
+                      "code": "PRIV",
+                      "display": "Privada"
+                    }
+                  ]
+                }
+              ],
+              "name": "Servicios de Salud IPS Suramericana S.A.S",
+              "address": [
+                {
+                  "use": "work",
+                  "type": "physical",
+                  "text": "Sin informacion",
+                  "city": "MEDELLÍN",
+                  "_city": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA",
+                          "code": "05001"
+                        }
+                      }
+                    ]
+                  },
+                  "state": "ANTIOQUIA",
+                  "_state": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA",
+                          "code": "05"
+                        }
+                      }
+                    ]
+                  },
+                  "country": "CO"
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Organization",
+              "id": "67bdd41d-5be5-ea61-6099-0b3dd053c687",
+              "meta": {
+                "versionId": "3",
+                "lastUpdated": "2026-04-24T16:06:19.623-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/HealthBenefitPlanAdminOrganizationRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "NIIP",
+                        "display": "National Insurance Payor Identifier"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "EAPB",
+                        "display": "Entidad Administradora de Planes de Beneficios"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/EAPB",
+                  "value": "EPS010"
+                }
+              ],
+              "active": true,
+              "name": "EPS Y MEDICINA PREPAGADA SURAMERICANA S.A."
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Observation",
+              "id": "2fa74a69-24b5-4520-b0fa-9baeed150f4e",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PatientOccupationAtEncounterRDA"
+                ]
+              },
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "184104002",
+                    "display": "ocupación del paciente"
+                  }
+                ],
+                "text": "Ocupación del paciente en el momento de la atención"
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CIUO88AC",
+                    "code": "3121",
+                    "display": "Analistas de sistemas informáticos"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Observation",
+              "id": "042b7fe0-4c85-45d7-b01d-a3435099444d",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/AttendanceAllowanceRDA"
+                ]
+              },
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "160983005",
+                    "display": "permiso de concurrencia"
+                  }
+                ],
+                "text": "Datos incapacidad (SIPE – Sistema de Incapacidades y Prestaciones Economicas)"
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c"
+              },
+              "component": [
+                {
+                  "id": "LicenseScope",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "255590007",
+                        "display": "alcance"
+                      }
+                    ],
+                    "text": "Incapacidad - Alcance de la incapacidad"
+                  },
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianLicenseScope",
+                        "code": "01",
+                        "display": "Nueva"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "MaternityLicenseTime",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "410670007",
+                        "display": "tiempo"
+                      }
+                    ],
+                    "text": "Días de licencia de maternidad"
+                  },
+                  "valueQuantity": {
+                    "value": 126.0,
+                    "unit": "días",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "d"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Condition",
+              "id": "f6b6dc30-4cf7-4912-9c8e-3256900a9494",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/ConditionRDA"
+                ]
+              },
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                    "code": "active",
+                    "display": "Active"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/sid/icd-10",
+                    "code": "A059",
+                    "display": "INTOXICACION ALIMENTARIA BACTERIANA, NO ESPECIFICADA"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9",
+                "type": "Patient"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "37aef9eb-0e43-46c4-b5bc-5023f4dba411",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/AllergyIntoleranceRDA"
+                ]
+              },
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "code": "active",
+                    "display": "Active"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/TipoAlergia",
+                    "code": "01",
+                    "display": "Medicamento"
+                  }
+                ],
+                "text": "alergia a penicilina"
+              },
+              "patient": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "RiskAssessment",
+              "id": "678010d4-6d9a-4734-99f4-700f9d713faf",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/RiskFactorRDA"
+                ]
+              },
+              "status": "registered",
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/FactorRiesgo",
+                    "code": "01",
+                    "display": "Químicos"
+                  }
+                ],
+                "text": "Tabaquismo"
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "f67bc063-efc4-432f-8124-6c922c8c1ae9",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestRDA"
+                ]
+              },
+              "status": "active",
+              "intent": "order",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory",
+                      "code": "02",
+                      "display": "Medicamento con registro sanitario"
+                    }
+                  ]
+                }
+              ],
+              "reportedBoolean": true,
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MipresINN",
+                    "code": "626",
+                    "display": "PARACETAMOL"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c"
+              },
+              "authoredOn": "2025-08-08T09:40:00-05:00",
+              "requester": {
+                "reference": "Practitioner/f9ea606b-02fa-2870-4917-b54b3fa0971e"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2",
+                      "code": "15",
+                      "display": "DIAGNOSTICO"
+                    }
+                  ]
+                }
+              ],
+              "dosageInstruction": [
+                {
+                  "timing": {
+                    "repeat": {
+                      "duration": 7.0,
+                      "durationUnit": "d"
+                    },
+                    "code": {
+                      "coding": [
+                        {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationTime",
+                          "code": "3",
+                          "display": "Día"
+                        }
+                      ]
+                    }
+                  },
+                  "route": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/VAD",
+                        "code": "048",
+                        "display": "ORAL"
+                      }
+                    ]
+                  },
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 10.0,
+                        "unit": "mg",
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/UMM",
+                        "code": "168"
+                      },
+                      "rateQuantity": {
+                        "value": 8.0,
+                        "unit": "Día",
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationTime",
+                        "code": "3"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "ServiceRequest",
+              "id": "4405e417-ff07-46ae-ac27-54a5a2f531d9",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/ServiceRequestRDA"
+                ]
+              },
+              "status": "active",
+              "intent": "order",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory",
+                      "code": "01",
+                      "display": "Procedimiento en salud"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CUPS",
+                    "code": "902211",
+                    "display": "HEMATOCRITO"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "encounter": {
+                "reference": "Encounter/283d9755-736e-4a43-b235-e594a5ae009c"
+              },
+              "authoredOn": "2026-01-26",
+              "requester": {
+                "reference": "Practitioner/f9ea606b-02fa-2870-4917-b54b3fa0971e"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2",
+                      "code": "15",
+                      "display": "DIAGNOSTICO"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "DocumentReference",
+              "id": "591cf1a0-69cc-4bd2-877f-8ef1d65c49c8",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-24T22:10:44.823-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/DocumentReferenceEPIRDA"
+                ]
+              },
+              "status": "current",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "18842-5",
+                    "display": "Discharge summary"
+                  },
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDocumentTypes",
+                    "code": "EPI",
+                    "display": "Epicrisis"
+                  }
+                ]
+              },
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://loinc.org",
+                      "code": "55108-5",
+                      "display": "Clinical presentation Document"
+                    }
+                  ]
+                }
+              ],
+              "subject": {
+                "reference": "Patient/f4047b38-38fc-8b69-6dd9-3e58a7ccfee9"
+              },
+              "date": "2026-01-26T11:00:00-05:00",
+              "author": [
+                {
+                  "reference": "Organization/c2834363-2419-07e7-bb56-6f2b7a47652e"
+                }
+              ],
+              "custodian": {
+                "reference": "Organization/MinSalud"
+              },
+              "description": "Epicrisis del encuentro de atención en salud - RDA",
+              "securityLabel": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                      "code": "R",
+                      "display": "restricted"
+                    }
+                  ]
+                }
+              ],
+              "content": [
+                {
+                  "attachment": {
+                    "url": "https://sandbox.ihcecol.gov.co/ihce/DocumentReference/591cf1a0-69cc-4bd2-877f-8ef1d65c49c8/0"
+                  },
+                  "format": {
+                    "system": "urn:ietf:bcp:13",
+                    "code": "application/pdf",
+                    "display": "PDF"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/35761e99-3134-4f1d-9c82-de8440518040/document",
+      "x_apikey": "válido (desarrollo)",
+      "request_body": null,
+      "hora_cot": "2026-11-10 11:14:39",
+      "status": 200,
+      "ms": 879,
+      "response": {
+        "resourceType": "Bundle",
+        "type": "transaction-response",
+        "entry": [
+          {
+            "resource": {
+              "resourceType": "Composition",
+              "id": "35761e99-3134-4f1d-9c82-de8440518040",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/CompositionAmbulatoryRDA"
+                ]
+              },
+              "status": "final",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "51845-6",
+                    "display": "Outpatient Consult note"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              },
+              "date": "2026-09-25T07:46:44Z",
+              "author": [
+                {
+                  "reference": "Organization/74c38d0e-0911-15e1-9fbd-2e5dba83a34e"
+                }
+              ],
+              "title": "RDA Consulta",
+              "confidentiality": "N",
+              "attester": [
+                {
+                  "mode": "legal",
+                  "party": {
+                    "reference": "Practitioner/516ec92f-05d8-2ede-76bc-fa7122e59da0"
+                  }
+                }
+              ],
+              "custodian": {
+                "reference": "Organization/74c38d0e-0911-15e1-9fbd-2e5dba83a34e"
+              },
+              "event": [
+                {
+                  "period": {
+                    "start": "2025-08-12T10:59:00-05:00",
+                    "end": "2025-08-13T11:59:00-05:00"
+                  }
+                }
+              ],
+              "section": [
+                {
+                  "title": "Entidad(es) responsable(s) por el plan de beneficios en salud (consulta)",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "48768-6",
+                        "display": "Payment sources Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687"
+                    }
+                  ]
+                },
+                {
+                  "title": "Otros datos demográficos",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "74208-0",
+                        "display": "Demographic information + History of occupation Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "Observation/54193a60-ea8c-4f68-9935-a79e33b734a5"
+                    }
+                  ]
+                },
+                {
+                  "title": "Datos incapacidad (SIPE – Sistema de Incapacidades y Prestaciones Economicas)",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "105583-9",
+                        "display": "Worker Sick leave form"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "Observation/92ad4ba4-b30c-48d2-a2d3-629ec1514794"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de diagnósticos de problemas de salud",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "11450-4",
+                        "display": "Problem list - Reported"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "Condition/6631f98b-6788-426a-870e-0f11bae9f985"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de alergias, intolerancias y reacciones adversas",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "48765-2",
+                        "display": "Allergies and adverse reactions Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "AllergyIntolerance/c752a22c-9717-4b59-9dd7-0ec7fbd585bb"
+                    }
+                  ]
+                },
+                {
+                  "title": "Factores de riesgo",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "75492-9",
+                        "display": "Risk assessment and screening note"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "RiskAssessment/f860205a-4b30-4e7c-8b77-e670bdd72741"
+                    }
+                  ]
+                },
+                {
+                  "title": "Historial de medicamentos",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "10160-0",
+                        "display": "History of Medication use Narrative"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "MedicationRequest/c4773f5f-c916-4029-8f37-d37cc58055a6"
+                    }
+                  ]
+                },
+                {
+                  "title": "Órdenes, prescripciones o solicitudes de servicio",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "61146-1",
+                        "display": "Orders for services Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "ServiceRequest/7af49604-8724-4ce7-86ba-7e548fd9d1d5"
+                    },
+                    {
+                      "reference": "ServiceRequest/1abd252f-aa0a-4ba3-a58d-68ff59388f29"
+                    }
+                  ]
+                },
+                {
+                  "title": "Documentos de soporte",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "55107-7",
+                        "display": "Addendum Document"
+                      }
+                    ]
+                  },
+                  "entry": [
+                    {
+                      "reference": "DocumentReference/5c2d10f4-ceb7-44d0-9f40-0b79ef752ea1"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Patient",
+              "id": "8b3fe2ea-fc0f-798f-ba6e-267f029e973e",
+              "meta": {
+                "versionId": "2",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PatientRDA"
+                ]
+              },
+              "extension": [
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientNationality",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661",
+                    "code": "170",
+                    "display": "Colombia"
+                  }
+                },
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientEthnicity",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianEthnicGroup",
+                    "code": "6",
+                    "display": "Otras etnias"
+                  }
+                },
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientDisability",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDisabilityClassification",
+                    "code": "08",
+                    "display": "Sin discapacidad"
+                  }
+                },
+                {
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPatientGenderIdentity",
+                  "valueCoding": {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianGenderIdentity",
+                    "code": "01",
+                    "display": "Masculino"
+                  }
+                }
+              ],
+              "identifier": [
+                {
+                  "id": "NationalPersonIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PN",
+                        "display": "Person number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier",
+                        "code": "CC",
+                        "display": "Cédula ciudadanía"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/RNEC",
+                  "value": "1037600201"
+                }
+              ],
+              "active": true,
+              "name": [
+                {
+                  "use": "official",
+                  "family": "GUTIERREZ PAREJA",
+                  "_family": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionFathersFamilyName",
+                        "valueString": "GUTIERREZ"
+                      },
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMothersFamilyName",
+                        "valueString": "PAREJA"
+                      }
+                    ]
+                  },
+                  "given": [
+                    "DIANA",
+                    "MARCELA"
+                  ]
+                }
+              ],
+              "gender": "female",
+              "_gender": {
+                "extension": [
+                  {
+                    "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionBiologicalGender",
+                    "valueCoding": {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianGenderGroup",
+                      "code": "02",
+                      "display": "Mujer"
+                    }
+                  }
+                ]
+              },
+              "birthDate": "1989-11-21",
+              "_birthDate": {
+                "extension": [
+                  {
+                    "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionBirthTime",
+                    "valueTime": "14:30:00"
+                  }
+                ]
+              },
+              "deceasedBoolean": false,
+              "address": [
+                {
+                  "id": "HomeAddress-0",
+                  "extension": [
+                    {
+                      "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionResidenceZone",
+                      "valueCoding": {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianResidenceZone",
+                        "code": "01",
+                        "display": "Urbana"
+                      }
+                    }
+                  ],
+                  "use": "home",
+                  "type": "physical",
+                  "city": "Bogotá D.C.",
+                  "_city": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA",
+                          "code": "11001"
+                        }
+                      }
+                    ]
+                  },
+                  "country": "Colombia",
+                  "_country": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661",
+                          "code": "170"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "35761e99-3134-4f1d-9c82-de8440518040",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/EncounterAmbulatoryRDA"
+                ]
+              },
+              "extension": [
+                {
+                  "extension": [
+                    {
+                      "url": "DispositionCode",
+                      "valueCoding": {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CondicionyDestinoUsuarioEgreso",
+                        "code": "04",
+                        "display": "REFERIDO A OTRA INSTITUCION"
+                      }
+                    },
+                    {
+                      "url": "ReferenceOrganization",
+                      "valueReference": {
+                        "reference": "Organization/74c38d0e-0911-15e1-9fbd-2e5dba83a34e"
+                      }
+                    }
+                  ],
+                  "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDischargeDisposition"
+                }
+              ],
+              "identifier": [
+                {
+                  "id": "EncounterIdentifier",
+                  "use": "usual",
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/Encounters",
+                  "value": "ADT-HS-9864463-12"
+                }
+              ],
+              "status": "finished",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB",
+                "display": "ambulatory"
+              },
+              "type": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianTechModality",
+                      "code": "01",
+                      "display": "Intramural"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/GrupoServicios",
+                      "code": "01",
+                      "display": "Consulta externa"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/REPShealthcareServices",
+                      "code": "328",
+                      "display": "MEDICINA GENERAL"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/EntornoAtencion",
+                      "code": "05",
+                      "display": "Institucional"
+                    }
+                  ]
+                }
+              ],
+              "serviceType": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CUPS",
+                    "code": "890201",
+                    "display": "CONSULTA DE PRIMERA VEZ POR MEDICINA GENERAL"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "participant": [
+                {
+                  "id": "AttenderPhysician",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                          "code": "ATND",
+                          "display": "attender"
+                        }
+                      ]
+                    }
+                  ],
+                  "individual": {
+                    "reference": "Practitioner/516ec92f-05d8-2ede-76bc-fa7122e59da0"
+                  }
+                }
+              ],
+              "period": {
+                "start": "2026-09-25T07:46:44Z",
+                "end": "2026-09-25T12:46:44Z"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSCausaExternaVersion2",
+                      "code": "22",
+                      "display": "ACCIDENTE EN EL HOGAR"
+                    }
+                  ]
+                }
+              ],
+              "diagnosis": [
+                {
+                  "id": "MainDiagnosis",
+                  "extension": [
+                    {
+                      "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDiagnosisType",
+                      "valueCoding": {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSTipoDiagnosticoPrincipalVersion2",
+                        "code": "02",
+                        "display": "Confirmado Nuevo"
+                      }
+                    }
+                  ],
+                  "condition": {
+                    "reference": "Condition/6631f98b-6788-426a-870e-0f11bae9f985"
+                  },
+                  "use": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDiagnosisRole",
+                        "code": "8319008",
+                        "display": "diagnóstico primario"
+                      }
+                    ]
+                  },
+                  "rank": 1
+                }
+              ],
+              "location": [
+                {
+                  "location": {
+                    "reference": "Location/375a0a75-e3b3-2985-b99a-fafc32fb3e15"
+                  }
+                }
+              ],
+              "serviceProvider": {
+                "reference": "Organization/74c38d0e-0911-15e1-9fbd-2e5dba83a34e"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Organization",
+              "id": "74c38d0e-0911-15e1-9fbd-2e5dba83a34e",
+              "meta": {
+                "versionId": "2",
+                "lastUpdated": "2025-10-09T20:41:34.85-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/CareDeliveryOrganizationRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "id": "TaxIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "TAX",
+                        "display": "Tax ID number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "NIT",
+                        "display": "Número de Identificación Tributaria"
+                      }
+                    ]
+                  },
+                  "value": "844002258"
+                },
+                {
+                  "id": "HealthcareProviderIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PRN",
+                        "display": "Provider number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "CodigoPrestador",
+                        "display": "Código de habilitación de prestador de servicios de salud"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/REPS",
+                  "value": "9100100196",
+                  "period": {
+                    "start": "2022-07-13"
+                  }
+                }
+              ],
+              "active": true,
+              "type": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianProviderClass",
+                      "code": "IPS",
+                      "display": "Institución Prestadora de Servicios de Salud"
+                    }
+                  ]
+                },
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianLegalNatureType",
+                      "code": "PRIV",
+                      "display": "Privada"
+                    }
+                  ]
+                }
+              ],
+              "name": "CLINICA MEISEL S.A.S",
+              "address": [
+                {
+                  "use": "work",
+                  "type": "physical",
+                  "text": "Sin informacion",
+                  "city": "LETICIA",
+                  "_city": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA",
+                          "code": "91001"
+                        }
+                      }
+                    ]
+                  },
+                  "state": "AMAZONAS",
+                  "_state": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment",
+                        "valueCoding": {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA",
+                          "code": "91"
+                        }
+                      }
+                    ]
+                  },
+                  "country": "CO"
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Practitioner",
+              "id": "516ec92f-05d8-2ede-76bc-fa7122e59da0",
+              "meta": {
+                "versionId": "2",
+                "lastUpdated": "2025-10-09T21:33:21.621-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PractitionerRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "id": "NationalPersonIdentifier-0",
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "PN",
+                        "display": "Person number"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier",
+                        "code": "CC",
+                        "display": "Cédula ciudadanía"
+                      }
+                    ]
+                  },
+                  "value": "79880830"
+                }
+              ],
+              "active": true,
+              "name": [
+                {
+                  "use": "official",
+                  "family": "TALERO ROMERO",
+                  "_family": {
+                    "extension": [
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionFathersFamilyName",
+                        "valueString": "TALERO"
+                      },
+                      {
+                        "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMothersFamilyName",
+                        "valueString": "ROMERO"
+                      }
+                    ]
+                  },
+                  "given": [
+                    "HERNAN",
+                    "DARIO"
+                  ]
+                }
+              ],
+              "qualification": [
+                {
+                  "identifier": [
+                    {
+                      "use": "official",
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "LN",
+                            "display": "License number"
+                          }
+                        ]
+                      },
+                      "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS",
+                      "value": "40169388",
+                      "assigner": {
+                        "type": "Organization",
+                        "display": "MinSalud"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RETHUSqualification",
+                        "code": "P07",
+                        "display": "Medicina"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2009-11-09"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Organization",
+              "id": "67bdd41d-5be5-ea61-6099-0b3dd053c687",
+              "meta": {
+                "versionId": "3",
+                "lastUpdated": "2026-04-24T16:06:19.623-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/HealthBenefitPlanAdminOrganizationRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "use": "official",
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                        "code": "NIIP",
+                        "display": "National Insurance Payor Identifier"
+                      },
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers",
+                        "code": "EAPB",
+                        "display": "Entidad Administradora de Planes de Beneficios"
+                      }
+                    ]
+                  },
+                  "system": "https://fhir.minsalud.gov.co/rda/NamingSystem/EAPB",
+                  "value": "EPS010"
+                }
+              ],
+              "active": true,
+              "name": "EPS Y MEDICINA PREPAGADA SURAMERICANA S.A."
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Observation",
+              "id": "54193a60-ea8c-4f68-9935-a79e33b734a5",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/PatientOccupationAtEncounterRDA"
+                ]
+              },
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "184104002",
+                    "display": "ocupación del paciente"
+                  }
+                ],
+                "text": "Ocupación del paciente en el momento de la atención"
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CIUO88AC",
+                    "code": "3121",
+                    "display": "Analistas de sistemas informáticos"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Observation",
+              "id": "92ad4ba4-b30c-48d2-a2d3-629ec1514794",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/AttendanceAllowanceRDA"
+                ]
+              },
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "160983005",
+                    "display": "permiso de concurrencia"
+                  }
+                ],
+                "text": "Datos incapacidad (SIPE – Sistema de Incapacidades y Prestaciones Economicas)"
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              },
+              "component": [
+                {
+                  "id": "LicenseScope",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "255590007",
+                        "display": "alcance"
+                      }
+                    ],
+                    "text": "Incapacidad - Alcance de la incapacidad"
+                  },
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianLicenseScope",
+                        "code": "01",
+                        "display": "Nueva"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "MaternityLicenseTime",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "410670007",
+                        "display": "tiempo"
+                      }
+                    ],
+                    "text": "Días de licencia de maternidad"
+                  },
+                  "valueQuantity": {
+                    "value": 126.0,
+                    "unit": "días",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "d"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "Condition",
+              "id": "6631f98b-6788-426a-870e-0f11bae9f985",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/ConditionRDA"
+                ]
+              },
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                    "code": "active",
+                    "display": "Active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "code": "confirmed",
+                    "display": "Confirmed"
+                  }
+                ]
+              },
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                      "code": "encounter-diagnosis",
+                      "display": "Encounter Diagnosis"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/sid/icd-10",
+                    "code": "A059",
+                    "display": "INTOXICACION ALIMENTARIA BACTERIANA, NO ESPECIFICADA"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "c752a22c-9717-4b59-9dd7-0ec7fbd585bb",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/AllergyIntoleranceRDA"
+                ]
+              },
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "code": "active",
+                    "display": "Active"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/TipoAlergia",
+                    "code": "01",
+                    "display": "Medicamento"
+                  }
+                ],
+                "text": "alergia a penicilina"
+              },
+              "patient": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "RiskAssessment",
+              "id": "f860205a-4b30-4e7c-8b77-e670bdd72741",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/RiskFactorRDA"
+                ]
+              },
+              "status": "registered",
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/FactorRiesgo",
+                    "code": "01",
+                    "display": "Químicos"
+                  }
+                ],
+                "text": "Tabaquismo"
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "c4773f5f-c916-4029-8f37-d37cc58055a6",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestRDA"
+                ]
+              },
+              "identifier": [
+                {
+                  "system": "https://example.org/NamingSystem/NumeroPrescripcion",
+                  "value": "12345"
+                }
+              ],
+              "status": "active",
+              "intent": "order",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory",
+                      "code": "02",
+                      "display": "Medicamento con registro sanitario"
+                    }
+                  ]
+                }
+              ],
+              "reportedBoolean": true,
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel",
+                    "code": "1M100526",
+                    "display": "MEBEVERINA 200-mg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              },
+              "authoredOn": "2026-09-25T07:46:44Z",
+              "requester": {
+                "reference": "Practitioner/516ec92f-05d8-2ede-76bc-fa7122e59da0"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2",
+                      "code": "15",
+                      "display": "DIAGNOSTICO"
+                    }
+                  ]
+                }
+              ],
+              "reasonReference": [
+                {
+                  "reference": "Condition/6631f98b-6788-426a-870e-0f11bae9f985"
+                }
+              ],
+              "groupIdentifier": {
+                "system": "https://example.org/NamingSystem/NumeroPrescripcion",
+                "value": "ORD-123"
+              },
+              "dosageInstruction": [
+                {
+                  "text": "Tomar una tableta al día en ayunas durante 30 días.",
+                  "additionalInstruction": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MipresSpecialInstruction",
+                          "code": "10",
+                          "display": "Sin indicación Especial"
+                        }
+                      ]
+                    }
+                  ],
+                  "patientInstruction": "No tomar junto con antiinflamatorios no esteroideos sin previa consulta médica.",
+                  "timing": {
+                    "repeat": {
+                      "duration": 6.0,
+                      "durationUnit": "mo"
+                    },
+                    "code": {
+                      "coding": [
+                        {
+                          "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationTime",
+                          "code": "5",
+                          "display": "Mes"
+                        }
+                      ]
+                    }
+                  },
+                  "route": {
+                    "coding": [
+                      {
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/VAD",
+                        "code": "048",
+                        "display": "ORAL"
+                      }
+                    ]
+                  },
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 50.0,
+                        "unit": "mg",
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/UMM",
+                        "code": "168"
+                      },
+                      "rateQuantity": {
+                        "value": 12.0,
+                        "unit": "Hora",
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationTime",
+                        "code": "2"
+                      }
+                    },
+                    {
+                      "doseQuantity": {
+                        "value": 360.0,
+                        "unit": "PASTA",
+                        "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDoseForm",
+                        "code": "C42967"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "dispenseRequest": {
+                "extension": [
+                  {
+                    "url": "https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity",
+                    "valueQuantity": {
+                      "value": 30.0,
+                      "unit": "TABLETA",
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit",
+                      "code": "66"
+                    }
+                  }
+                ],
+                "numberOfRepeatsAllowed": 6,
+                "quantity": {
+                  "value": 30.0,
+                  "unit": "TABLETA",
+                  "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit",
+                  "code": "66"
+                }
+              }
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "ServiceRequest",
+              "id": "7af49604-8724-4ce7-86ba-7e548fd9d1d5",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/OtherTechnologyServiceRequestRDA"
+                ]
+              },
+              "status": "active",
+              "intent": "order",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory",
+                      "code": "06",
+                      "display": "Dispositivo médico"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "text": "Infusión intravenosa de solución salina normal"
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              },
+              "authoredOn": "2025-07-15",
+              "requester": {
+                "reference": "Practitioner/516ec92f-05d8-2ede-76bc-fa7122e59da0"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2",
+                      "code": "15",
+                      "display": "DIAGNOSTICO"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "ServiceRequest",
+              "id": "1abd252f-aa0a-4ba3-a58d-68ff59388f29",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/ServiceRequestRDA"
+                ]
+              },
+              "status": "active",
+              "intent": "order",
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory",
+                      "code": "01",
+                      "display": "Procedimiento en salud"
+                    }
+                  ]
+                }
+              ],
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/CUPS",
+                    "code": "399501",
+                    "display": "HEMODIÁLISIS ESTÁNDAR CON BICARBONATO"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "encounter": {
+                "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+              },
+              "authoredOn": "2025-09-10",
+              "requester": {
+                "reference": "Practitioner/516ec92f-05d8-2ede-76bc-fa7122e59da0"
+              },
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2",
+                      "code": "15",
+                      "display": "DIAGNOSTICO"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "resource": {
+              "resourceType": "DocumentReference",
+              "id": "5c2d10f4-ceb7-44d0-9f40-0b79ef752ea1",
+              "meta": {
+                "versionId": "1",
+                "lastUpdated": "2026-09-25T07:46:51.195-05:00",
+                "profile": [
+                  "https://fhir.minsalud.gov.co/rda/StructureDefinition/DocumentReferenceEPIRDA"
+                ]
+              },
+              "text": {
+                "status": "generated",
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Document Reference</div>"
+              },
+              "status": "current",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "18842-5",
+                    "display": "Discharge summary"
+                  },
+                  {
+                    "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianDocumentTypes",
+                    "code": "EPI",
+                    "display": "Epicrisis"
+                  }
+                ]
+              },
+              "category": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://loinc.org",
+                      "code": "55108-5",
+                      "display": "Clinical presentation Document"
+                    }
+                  ]
+                }
+              ],
+              "subject": {
+                "reference": "Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e"
+              },
+              "date": "2025-02-18T14:00:00-05:00",
+              "author": [
+                {
+                  "reference": "Organization/74c38d0e-0911-15e1-9fbd-2e5dba83a34e"
+                }
+              ],
+              "custodian": {
+                "reference": "Organization/MinSalud"
+              },
+              "description": "Epicrisis del encuentro de atención en salud - RDA",
+              "securityLabel": [
+                {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                      "code": "R",
+                      "display": "restricted"
+                    }
+                  ]
+                }
+              ],
+              "content": [
+                {
+                  "attachment": {
+                    "url": "https://sandbox.ihcecol.gov.co/ihce/DocumentReference/5c2d10f4-ceb7-44d0-9f40-0b79ef752ea1/0"
+                  },
+                  "format": {
+                    "system": "urn:ietf:bcp:13",
+                    "code": "application/pdf",
+                    "display": "PDF"
+                  }
+                }
+              ],
+              "context": {
+                "encounter": [
+                  {
+                    "reference": "Encounter/35761e99-3134-4f1d-9c82-de8440518040"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "resultado": [
+    [
+      "HTTP id 283d9755-736e-4a43-b235-e594a5ae009c",
+      "200",
+      200,
+      "PASA"
+    ],
+    [
+      "Respuesta es Bundle con el Composition primero",
+      "Bundle + Composition",
+      "Bundle + ['Composition']",
+      "PASA"
+    ],
+    [
+      "Incluye recursos asociados",
+      "Patient, Practitioner, Organization, MedicationRequest",
+      "AllergyIntolerance, Composition, Condition, DocumentReference, Encounter, MedicationRequest, Observation, Organization, Patient, Practitioner, RiskAssessment, ServiceRequest",
+      "PASA"
+    ],
+    [
+      "HTTP id 35761e99-3134-4f1d-9c82-de8440518040 (paciente CC 1037600201)",
+      "200",
+      200,
+      "PASA"
+    ],
+    [
+      "Composition del paciente retornado",
+      "Bundle con Composition",
+      "AllergyIntolerance, Composition, Condition, DocumentReference, Encounter, MedicationRequest, Observation, Organization, Patient, Practitioner, RiskAssessment, ServiceRequest",
+      "PASA"
+    ]
+  ]
+}

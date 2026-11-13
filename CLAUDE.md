@@ -25,3 +25,14 @@ Medicamentos y SIIFA, el estado actual y los pendientes. Las notas por tema est�
 
 ## Al iniciar una sesión
 Recuérdale a Andrés los pendientes de `handoff/CONTEXTO_MAESTRO.md` §2.5, empezando por el **TC 1258876**.
+
+## Memoria del proyecto (versionada)
+La memoria aprendida está en `handoff/memoria/` y se carga sola para cualquier cuenta que abra este repo.
+Índice (cada línea apunta a un archivo de `handoff/memoria/`; léelo cuando el tema aplique):
+
+@handoff/memoria/MEMORY.md
+
+- Skills del proyecto: `.claude/skills/` (daily-qa, ejecutar-ht-con-evidencia, refinar-casos-gherkin, diagnostico-rda-micro).
+- Agente revisor: `.claude/agents/revisor-evidencia-ado.md` (usarlo antes de publicar evidencia).
+- Si aprendes algo nuevo en tu memoria local, súbelo al repo con `.\handoff\sincronizar_memoria.ps1` y commit.
+- Opcional, para que la memoria quede también como memoria nativa en otro equipo: `.\handoff\restaurar_memoria.ps1`.

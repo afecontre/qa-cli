@@ -1,0 +1,139 @@
+{
+  "tc": 1258873,
+  "titulo": "Error de parsing y ACK de un mensaje con JSON mal formado",
+  "publicacion": {
+    "messageId": "23282036927429018",
+    "publicado_utc": "2026-11-05T19:13:07Z",
+    "publicado_cot": "2026-11-05 14:13:07",
+    "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+    "atributos": {
+      "action": "CreateResource",
+      "resourceType": "MedicationRequest",
+      "payloadType": "FullResource",
+      "versionId": "1",
+      "lastUpdatedTime": "Thu, 05 Nov 2026 19:13:07 UTC",
+      "origen": "QA-e2e_pubsub_rda HT1242637"
+    },
+    "data": "{\"resourceType\": \"MedicationRequest\", \"id\": \"QA-PUBSUB-20261105141001-JSON\", \"status\": \"active\", \"intent\": \"order\", \"subject\": {\"identifier\": {\"value\": \"QA\""
+  },
+  "extra": {
+    "nota": "JSON truncado: faltan cierres de llaves"
+  },
+  "ventana_utc": [
+    "2026-11-05T19:12:07Z",
+    "2026-11-05T19:16:08Z"
+  ],
+  "metricas": {
+    "ACK de la suscripcion": {
+      "metrica": "ACK de la suscripcion",
+      "tipo": "pubsub.googleapis.com/subscription/ack_message_count",
+      "agregado": "suma",
+      "valor": 1,
+      "puntos": [
+        [
+          "2026-11-05T19:13:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:14:00Z",
+          1
+        ]
+      ]
+    },
+    "Mensajes sin entregar (backlog)": {
+      "metrica": "Mensajes sin entregar (backlog)",
+      "tipo": "pubsub.googleapis.com/subscription/num_undelivered_messages",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T19:13:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:14:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:15:00Z",
+          0
+        ]
+      ]
+    },
+    "Antiguedad mensaje sin ACK (s)": {
+      "metrica": "Antiguedad mensaje sin ACK (s)",
+      "tipo": "pubsub.googleapis.com/subscription/oldest_unacked_message_age",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T19:13:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:14:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:15:00Z",
+          0
+        ]
+      ]
+    },
+    "Publicaciones en topico -failed": {
+      "metrica": "Publicaciones en topico -failed",
+      "tipo": "pubsub.googleapis.com/topic/send_message_operation_count",
+      "agregado": "suma",
+      "valor": 1,
+      "puntos": [
+        [
+          "2026-11-05T19:14:00Z",
+          1
+        ]
+      ]
+    }
+  },
+  "resultado": [
+    [
+      "Mensaje publicado en rda-fhir-medication-routing",
+      "messageId asignado",
+      "OK",
+      "PASA",
+      ""
+    ],
+    [
+      "El microservicio desencola y confirma (ACK)",
+      ">= 1 ACK en la ventana",
+      "1 ACK",
+      "PASA",
+      "Cloud Monitoring: subscription/ack_message_count"
+    ],
+    [
+      "No queda pendiente de reentrega",
+      "backlog 0",
+      "backlog 0 (antiguedad 0s)",
+      "PASA",
+      "subscription/num_undelivered_messages"
+    ],
+    [
+      "Registra en log el error de parsing/validacion",
+      "log de error",
+      "registrado en log",
+      "PASA",
+      "Log ERROR (BusinessException): 'Invalid message: payload is not valid JSON'; publica en rda-fhir-medication-routing-failed, notifica a SaludWeb outcome=UNPROCESSABLE y envía ACK."
+    ],
+    [
+      "Publicaciones en topico rda-fhir-medication-routing-failed",
+      "informativo",
+      "1",
+      "INFO",
+      "Indica si el ms deriva el mensaje al topico de fallidos"
+    ]
+  ],
+  "log_microservicio": [
+    "2026-11-05T19:13:08.316009179Z 2026-11-05T19:13:08.315Z  INFO 1 --- [rda-medications] [sub-subscriber1] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message received from Pub/Sub: subscriptionId=rda-fhir-medication-routing-sub, messageId=23282036927429018",
+    "2026-11-05T19:13:08.574569002Z 2026-11-05T19:13:08.573Z  INFO 1 --- [rda-medications] [bsub-publisher4] s.m.r.a.FailedMessagePubSubAdapter       : [MEDICATIONS] Failed message published: topic=rda-fhir-medication-routing-failed, messageId=23282036927429018, publishedId=23280549098799956",
+    "2026-11-05T19:13:08.576389972Z 2026-11-05T19:13:08.575Z  INFO 1 --- [rda-medications] [bsub-publisher4] s.m.r.a.SaludWebNotificationAdapter      : [MEDICATIONS] Notifying SaludWeb: app=saludweb, command=direccionamiento.resultado, outcome=UNPROCESSABLE, messageId=23282036927429018, governmentId=null",
+    "2026-11-05T19:13:08.688587215Z 2026-11-05T19:13:08.688Z  INFO 1 --- [rda-medications] [oundedElastic-8] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message processed and ACK sent: subscriptionId=rda-fhir-medication-routing-sub, messageId=23282036927429018"
+  ]
+}

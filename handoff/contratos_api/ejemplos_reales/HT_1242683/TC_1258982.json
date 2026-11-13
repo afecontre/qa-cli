@@ -1,0 +1,54 @@
+{
+  "tc": 1258982,
+  "titulo": "Retransmisión de errores de negocio e infraestructura del Ministerio a través del proxy",
+  "llamadas": [
+    {
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/00000000-0000-4000-8000-000000000000/document",
+      "x_apikey": "válido (desarrollo)",
+      "request_body": null,
+      "hora_cot": "2026-11-10 11:14:40",
+      "status": 404,
+      "ms": 682,
+      "response": {
+        "resourceType": "OperationOutcome",
+        "id": "1636a2e7-7faa-41f0-9e9e-02c7219c5438",
+        "meta": {
+          "lastUpdated": "2026-11-10T16:14:40.943744+00:00"
+        },
+        "issue": [
+          {
+            "severity": "error",
+            "code": "processing",
+            "diagnostics": "Transaction failed on 'GET' for the requested url '/Composition/00000000-0000-4000-8000-000000000000'."
+          },
+          {
+            "severity": "error",
+            "code": "not-found",
+            "diagnostics": "Resource type 'Composition' with id '00000000-0000-4000-8000-000000000000' couldn't be found."
+          }
+        ]
+      }
+    }
+  ],
+  "resultado": [
+    [
+      "Id inexistente: el proxy retransmite error 4xx",
+      "4xx (404 esperado)",
+      404,
+      "PASA"
+    ],
+    [
+      "Cuerpo del error retransmitido",
+      "OperationOutcome o detalle del error",
+      "{\"resourceType\": \"OperationOutcome\", \"id\": \"1636a2e7-7faa-41f0-9e9e-02c7219c5438\", \"meta\": {\"lastUpdated\": \"2026-11-10T16:14:40.943744+00:00\"}, \"issue\": [{\"severity\": \"error\", \"code\": \"processing\", \"diagnostics\": \"Transaction failed on 'GET' for the requested url '/Composition/00000000-0000-4000-800",
+      "PASA"
+    ],
+    [
+      "Error 5xx del Ministerio",
+      "Retransmitir 5xx",
+      "No simulable desde QA: requiere apoyo de desarrollo",
+      "PENDIENTE"
+    ]
+  ]
+}
