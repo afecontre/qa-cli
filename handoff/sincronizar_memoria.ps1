@@ -3,7 +3,7 @@
 # Es el inverso de restaurar_memoria.ps1.
 
 $repo = (Resolve-Path "$PSScriptRoot\..").Path
-$slug = ($repo -replace '^([A-Za-z]):', { $_.Groups[1].Value.ToLower() + '-' }) -replace '[\/:]', '-'
+$slug = ($repo -replace '^([A-Za-z]):', { $_.Groups[1].Value.ToLower() + '-' }) -replace '[\\/:]', '-'
 $origen = Join-Path $env:USERPROFILE ".claude\projects\$slug\memory"
 
 if (-not (Test-Path $origen)) { Write-Host "No hay memoria local en $origen" -ForegroundColor Yellow; exit 1 }
