@@ -28,3 +28,5 @@
 - [Normalización RDA HT 1242638](normalizacion_rda_1242638.md) — reglas reales del ms, 1258875/77 Cerrados, 1258876 hallazgo: sigue a Composition tras fallo mandatory
 - [Paquete de traspaso](paquete_traspaso_equipo_nuevo.md) — respaldo sin secretos en C:\Sura\TRASPASO_QA_2026-11-12; seguimos en el mismo equipo; regenerarlo antes de mudarse
 - [IG MinSalud MedicationRequestAddressing](ig_minsalud_medicationrequestaddressing.md) — oráculo oficial del perfil (vulcano): canonical, fijos, 0..0, invariantes authoredOn, conflicto priority
+- [HT 1322587 facturas Infinito](ht_1322587_facturas_infinito.md) — proyecto 1309159 (no COUPA); 6 TC Cerrados 2026-11-25, HT lista para el PO
+- [COUPA SIIFA proxies estado](coupa_siifa_proxies_estado.md) — HT 1312671/72/73 ejecutadas 2026-11-23: 1326914 Cerrado, 3 FALLIDOS sin bug (decide Andrés), resto pendiente traza Apigee
