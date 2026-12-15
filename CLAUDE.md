@@ -32,7 +32,10 @@ La memoria aprendida está en `handoff/memoria/` y se carga sola para cualquier 
 
 @handoff/memoria/MEMORY.md
 
-- Skills del proyecto: `.claude/skills/` (daily-qa, ejecutar-ht-con-evidencia, refinar-casos-gherkin, diagnostico-rda-micro).
+- Skills del proyecto: `.claude/skills/` (daily-qa, ejecutar-ht-con-evidencia, refinar-casos-gherkin, diagnostico-rda-micro,
+  qa-analisis-sprint, qa-cierre-sprint, qa-inventario-modulo).
+  Ciclo del sprint: qa-inventario-modulo → qa-analisis-sprint → refinar-casos-gherkin → ejecutar-ht-con-evidencia → qa-cierre-sprint.
 - Agente revisor: `.claude/agents/revisor-evidencia-ado.md` (usarlo antes de publicar evidencia).
+- Agente investigador: `.claude/agents/qa-investigador.md` (aísla un fallo y devuelve evidencia; nunca escribe en ADO).
 - Si aprendes algo nuevo en tu memoria local, súbelo al repo con `.\handoff\sincronizar_memoria.ps1` y commit.
 - Opcional, para que la memoria quede también como memoria nativa en otro equipo: `.\handoff\restaurar_memoria.ps1`.
