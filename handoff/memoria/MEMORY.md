@@ -29,8 +29,8 @@
 - [Paquete de traspaso](paquete_traspaso_equipo_nuevo.md) — respaldo sin secretos en C:\Sura\TRASPASO_QA_2026-11-12; seguimos en el mismo equipo; regenerarlo antes de mudarse
 - [IG MinSalud MedicationRequestAddressing](ig_minsalud_medicationrequestaddressing.md) — oráculo oficial del perfil (vulcano): canonical, fijos, 0..0, invariantes authoredOn, conflicto priority
 - [HT 1322587 facturas Infinito](ht_1322587_facturas_infinito.md) — proyecto 1309159 (no COUPA); 6 TC Cerrados 2026-11-25, HT lista para el PO
-- [COUPA SIIFA proxies estado](coupa_siifa_proxies_estado.md) — HT 1312671/72/73 ejecutadas 2026-11-23: 1326914 Cerrado, 3 FALLIDOS sin bug (decide Andrés), resto pendiente traza Apigee
+- [COUPA SIIFA proxies estado](coupa_siifa_proxies_estado.md) — HT 1312671/72/73 (Certificadas); basePath nuevo /coupa/v1 re-ejecutado 2026-12-17; 1326915 sin checkpoint ahora 200 (decide Andrés); resto pendiente traza Apigee
 - [RDA paquete integrador (00-04)](casos_bundle_rda_integrador.md) — scripts 00_preparar/01_flujo/02_org/03_empaquetar/04_casos_bundle + analizar_log_rda: HT/TC que cubre cada uno, dedup Ministerio, pendientes que piden RDA de desarrollo
 - [Ciclo de sprint QA (qa-framework)](ciclo_sprint_qa_framework.md) — inventario/análisis/cierre/investigador, solo lectura; no hay campo Passed en TC; usar --incluir con --mias en RDA
-- [COUPA integrador evidencia E2E](coupa_integrador_evidencia_e2e.md) — Feature 1312395: E2E del 03-dic es con contratos de ARIBA; 7 TC En progreso hasta repetir con contratos COUPA EPS y ARL
+- [COUPA integrador evidencia E2E](coupa_integrador_evidencia_e2e.md) — Feature 1312395: E2E 03-dic con ARIBA; E2E 17-dic con COUPA (458/461) cargado, 1326950/41/35 Cerrados, 1326938/29 En progreso; rotar apikey LAB
 - [Ramas release de QA](convencion_ramas_release_qa.md) — formato release/<sprint>-<Q>-QA<tema><ID HT>, deducido de ramas reales en ADO

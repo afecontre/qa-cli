@@ -14,7 +14,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 KEY = os.environ.get("SURA_APIKEY_LAB") or os.environ.get("COUPA_KEY")
 if not KEY:
     raise SystemExit("[ERROR] falta SURA_APIKEY_LAB en la sesión")
-BASE = "https://api.labsura.com/siifaintegrador/v1/contratos"
+# basePath vigente desde 2026-12-17 (estándar Apigee). El anterior /siifaintegrador/v1/contratos ya responde 404.
+BASE = os.environ.get("COUPA_BASE", "https://api.labsura.com/coupa/v1/contratos")
 DET = f"{BASE}/detalles"
 CP_OK = "2026-11-11T13%3A39%3A45.837Z"
 COT = timezone(timedelta(hours=-5))
@@ -29,7 +30,7 @@ PII = {"login", "fullname", "email", "firstname", "lastname", "first-name", "las
 def enmascarar(x):
     """Oculta datos personales de terceros (contract-owner, usuarios) antes de guardar evidencia."""
     if isinstance(x, dict):
-        return {k: ("***" if k.lower() in PII and v else enmascarar(v)) for k, v in x.items()}
+        return {k: ("***" if (k.lower() in PII or "documento" in k.lower()) and v else enmascarar(v)) for k, v in x.items()}
     if isinstance(x, list):
         return [enmascarar(v) for v in x]
     return x
