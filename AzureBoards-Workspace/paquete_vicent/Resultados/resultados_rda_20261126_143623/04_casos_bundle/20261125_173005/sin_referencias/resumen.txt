@@ -1,0 +1,23 @@
+
+=== messageId 23616662501530128 ===
+  [Flujo  ] recibido                 observado   suscripcion=rda-fhir-medication-routing-sub
+  [Flujo  ] normalizado              observado   
+  [1242639] consulta_composition     observado   eapb=EPS010, tipo=CC, valor=1037600201
+  [1242639] seleccion_composition    NO APARECE  
+  [1242639] composition_fallo        observado   status=400
+  [1242639] composition_resuelto     NO APARECE  
+  [1242639] detalle_composition      NO APARECE  
+  [1242639] detalle_parcial          NO APARECE  
+  [1242640] patient                  NO APARECE  
+  [1242641] organization             NO APARECE  
+  [1242643] practitioner             NO APARECE  
+  [Otro   ] encounter                NO APARECE  
+  [Otro   ] prescripcion_original    NO APARECE  
+  [Flujo  ] construido               NO APARECE  
+  [Flujo  ] envio_gobierno           NO APARECE  
+  [Flujo  ] respuesta_gobierno       NO APARECE  
+  [Flujo  ] notifica_saludweb        NO APARECE  
+  [Flujo  ] publicado_fallidos       NO APARECE  
+  [Flujo  ] ack                      observado   
+  [aviso ] da-medications] [sub-subscriber2] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #0500104259
+  [aviso ] medications] [sub-subscriber2] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #GFA-860007336

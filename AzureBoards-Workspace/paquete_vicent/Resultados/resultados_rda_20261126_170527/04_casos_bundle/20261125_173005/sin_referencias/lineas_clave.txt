@@ -1,0 +1,5 @@
+2026-11-25T22:31:32.235248998Z 2026-11-25T22:31:32.234Z  WARN 1 --- [rda-medications] [sub-subscriber2] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #0500104259
+2026-11-25T22:31:32.235324488Z 2026-11-25T22:31:32.235Z  WARN 1 --- [rda-medications] [sub-subscriber2] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #GFA-860007336
+MedicationRequest normalized, ready for reference resolution: resourceId=fbb96582-87e2-45ab-a0ed-bb7d63bf3de1
+Composition request failed: status=400, body={
+2026-11-25T22:31:32.463385431Z 2026-11-25T22:31:32.462Z ERROR 1 --- [rda-medications] [oundedElastic-8] s.m.u.e.global.GlobalErrorHandler        : {"message":"Error consulting prescription composition: status=400, body={\r\n                                        \"resourceType\": \"OperationOutcome

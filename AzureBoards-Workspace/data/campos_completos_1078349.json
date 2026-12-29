@@ -1,0 +1,74 @@
+{
+  "System.AreaPath": "Gerencia_Tecnologia\\t-regulat_crossf-Iniciativa Normativa SIIFA",
+  "System.TeamProject": "Gerencia_Tecnologia",
+  "System.IterationPath": "Gerencia_Tecnologia\\2026 [11 días hábiles]\\Sprint 1 Q3 2026",
+  "System.WorkItemType": "Proyecto",
+  "System.State": "En progreso",
+  "System.Reason": "Moved to state En progreso",
+  "System.AssignedTo": {
+    "displayName": "Hamilton Tabares Villada",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+      }
+    },
+    "id": "b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "uniqueName": "hamitavi@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5",
+    "descriptor": "aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+  },
+  "System.CreatedDate": "2026-03-17T15:26:20.097Z",
+  "System.CreatedBy": {
+    "displayName": "Andres Ricardo Bolivar Zamudio",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+      }
+    },
+    "id": "2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "uniqueName": "andrboza@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4",
+    "descriptor": "aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+  },
+  "System.ChangedDate": "2026-07-17T13:49:36.033Z",
+  "System.ChangedBy": {
+    "displayName": "Andres Ricardo Bolivar Zamudio",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+      }
+    },
+    "id": "2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "uniqueName": "andrboza@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4",
+    "descriptor": "aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+  },
+  "System.CommentCount": 0,
+  "System.Title": "EPS + PRESTACIÓN - MOD 3 - FASE 1 (Seguimiento a facturas)",
+  "System.BoardColumn": "En progreso",
+  "System.BoardColumnDone": false,
+  "Microsoft.VSTS.Common.StateChangeDate": "2026-03-24T17:38:03.05Z",
+  "Microsoft.VSTS.Common.ActivatedDate": "2026-03-24T17:38:03.05Z",
+  "Microsoft.VSTS.Common.ActivatedBy": {
+    "displayName": "Andres Ricardo Bolivar Zamudio",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+      }
+    },
+    "id": "2e898b2e-cffa-6b25-96ef-4029d89962b8",
+    "uniqueName": "andrboza@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4",
+    "descriptor": "aad.MmU4OThiMmUtY2ZmYS03YjI1LTk2ZWYtNDAyOWQ4OTk2MmI4"
+  },
+  "Microsoft.VSTS.Common.StackRank": 1999850266.0,
+  "Custom.Tipodeproyecto": "Iniciativa",
+  "Custom.TrenesyDominios": "T-Crossfuncional y Regulatorio",
+  "WEF_083EA5260AE74FB38DD97EAD00AF511F_Kanban.Column": "En progreso",
+  "WEF_083EA5260AE74FB38DD97EAD00AF511F_Kanban.Column.Done": false,
+  "System.Description": "<div><span style=\"display:inline !important;\">Yo como product owner del proyecto de SIIFA quiero que se implemente un desarrollo para integrarnos con la aplicación del ministerio SIIFA</span><br> </div>"
+}

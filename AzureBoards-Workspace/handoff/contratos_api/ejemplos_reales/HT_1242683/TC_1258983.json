@@ -1,0 +1,64 @@
+{
+  "tc": 1258983,
+  "titulo": "Rechazo de acceso al proxy sin credenciales de autenticación válidas",
+  "llamadas": [
+    {
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "x_apikey": "sin header",
+      "request_body": null,
+      "hora_cot": "2026-11-10 11:14:41",
+      "status": 401,
+      "ms": 468,
+      "response": {
+        "errors": [
+          {
+            "id": "Authentication-001",
+            "type": "Error de Autenticación",
+            "message": "Credencial faltante o incorrecta",
+            "detail": "La credencial enviada en la petición no es correcta o no fue enviada. Revise que la credencial esté siendo enviada correctamente donde corresponde"
+          }
+        ]
+      }
+    },
+    {
+      "metodo": "GET",
+      "url": "https://api.labsura.com/interoperability/v1/composition/283d9755-736e-4a43-b235-e594a5ae009c/document",
+      "x_apikey": "inválido (QA)",
+      "request_body": null,
+      "hora_cot": "2026-11-10 11:14:41",
+      "status": 401,
+      "ms": 547,
+      "response": {
+        "errors": [
+          {
+            "id": "Authentication-001",
+            "type": "Error de Autenticación",
+            "message": "Credencial faltante o incorrecta",
+            "detail": "La credencial enviada en la petición no es correcta o no fue enviada. Revise que la credencial esté siendo enviada correctamente donde corresponde"
+          }
+        ]
+      }
+    }
+  ],
+  "resultado": [
+    [
+      "Sin x-apikey",
+      "401",
+      401,
+      "PASA"
+    ],
+    [
+      "x-apikey inválido",
+      "401",
+      401,
+      "PASA"
+    ],
+    [
+      "No retorna datos clínicos",
+      "Sin Bundle",
+      "{\"errors\": [{\"id\": \"Authentication-001\", \"type\": \"Error de Autenticación\", \"message\": \"Credencial faltante o incorrecta\"",
+      "PASA"
+    ]
+  ]
+}

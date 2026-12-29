@@ -1,0 +1,17 @@
+{
+  "messageId": "23628660487076971",
+  "publicado_utc": "2026-11-26T19:35:10Z",
+  "publicado_cot": "2026-11-26 14:35:10",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795721710",
+    "lastUpdatedTime": "Thu, 26 Nov 2026 19:35:10 UTC",
+    "origen": "QA-casos bundle sin_referencias"
+  },
+  "caso": "sin_referencias",
+  "titulo": "Mensaje sin referencias gubernamentales (TC 1258881, 1258890, 1303658)",
+  "datos": "paciente 1037600201; sin subject.reference, encounter, Composition ni Practitioner.reference; validityPeriod.end 2026-10-18"
+}

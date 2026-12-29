@@ -1,0 +1,16 @@
+2026-11-26T22:04:23.419901967Z 2026-11-26T22:04:23.419Z  WARN 1 --- [rda-medications] [sub-subscriber3] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #0500104259
+2026-11-26T22:04:23.419953527Z 2026-11-26T22:04:23.419Z  WARN 1 --- [rda-medications] [sub-subscriber3] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #GFA-860007336
+MedicationRequest normalized, ready for reference resolution: resourceId=dd150ed2-f42c-427d-b2bc-7a2b9adc14ac
+No Composition found, continuing decoupled: eapb=EPS010, identifierType=CC, identifierValue=9999000111, payload={resourceType=Parameters, parameter=[{valueString=EPS010, name=eapb}, {name=authoredOn, part=[{valueString=2026-07-22, name=start}, {valueString=2026-10-18, name=end}]}, {name=identifier, 
+Subject decoupled: RDA Bundle not available in memory; reference=#CC-9999000111
+Organization references resolved: [ReferenceResolution[slice=EAPB, status=DECOUPLED, reference=#EPS010, identifierValue=null, missingFields=[]], ReferenceResolution[slice=CARE_DELIVERY_ORGANIZATION, status=DECOUPLED, reference=#0500104259, identifierValue=null, missingFields=[]], ReferenceResolution
+PrescriberPractitioner decoupled: RDA Bundle not available in memory; reference=#CC-71391945
+Encounter resolution skipped, RDA Bundle not available; encounter decoupled
+MedicationRequestAddressing built: messageId=23630268644637956, correlationId=85dfbaa8-39e1-45c3-affb-0d7f931f1abe, mode=DECOUPLED, compositionId=null, unresolvedReferences=[PATIENT, EAPB, CARE_DELIVERY_ORGANIZATION, PHARMACY, PRESCRIBER, RDA, ENCOUNTER, ORIGINAL_PRESCRIPTION], references=[Reference
+Sending MedicationRequestAddressing to government: mode=DECOUPLED, path=/interoperability/v1/medication/addressing
+MedicationRequestAddressing rejected by government: status=404, operationOutcome={
+2026-11-26T22:04:46.235951026Z                                                     "Patient.identifier"
+MedicationRequestAddressing rejected by government: mode=DECOUPLED, messageId=23630268644637956, operationOutcome={
+2026-11-26T22:04:46.236212676Z                                                     "Patient.identifier"
+Notifying SaludWeb: app=saludweb, command=direccionamiento.resultado, outcome=REJECTED, messageId=23630268644637956, governmentId=null
+Failed message published: topic=rda-fhir-medication-routing-failed, messageId=23630268644637956, publishedId=23630855095373121

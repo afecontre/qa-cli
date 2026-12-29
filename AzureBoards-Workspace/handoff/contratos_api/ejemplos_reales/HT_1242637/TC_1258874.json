@@ -1,0 +1,138 @@
+{
+  "tc": 1258874,
+  "titulo": "Error de validacion y ACK de un mensaje con tipo de recurso FHIR incorrecto",
+  "publicacion": {
+    "messageId": "23281559173369487",
+    "publicado_utc": "2026-11-05T19:16:15Z",
+    "publicado_cot": "2026-11-05 14:16:15",
+    "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+    "atributos": {
+      "action": "CreateResource",
+      "resourceType": "Patient",
+      "payloadType": "FullResource",
+      "versionId": "1",
+      "lastUpdatedTime": "Thu, 05 Nov 2026 19:16:15 UTC",
+      "origen": "QA-e2e_pubsub_rda HT1242637"
+    },
+    "data": "{\"resourceType\": \"Patient\", \"id\": \"QA-PUBSUB-20261105141001-PAT\", \"identifier\": [{\"system\": \"https://saludweb.com\", \"value\": \"QA-PUBSUB-20261105141001-PAT\"}], \"name\": [{\"family\": \"QA\", \"given\": [\"Prueba Pub/Sub\"]}], \"gender\": \"unknown\"}"
+  },
+  "extra": {
+    "nota": "Recurso FHIR Patient valido en lugar de MedicationRequest"
+  },
+  "ventana_utc": [
+    "2026-11-05T19:15:15Z",
+    "2026-11-05T19:19:15Z"
+  ],
+  "metricas": {
+    "ACK de la suscripcion": {
+      "metrica": "ACK de la suscripcion",
+      "tipo": "pubsub.googleapis.com/subscription/ack_message_count",
+      "agregado": "suma",
+      "valor": 1,
+      "puntos": [
+        [
+          "2026-11-05T19:16:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:17:00Z",
+          1
+        ]
+      ]
+    },
+    "Mensajes sin entregar (backlog)": {
+      "metrica": "Mensajes sin entregar (backlog)",
+      "tipo": "pubsub.googleapis.com/subscription/num_undelivered_messages",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T19:16:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:17:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:18:00Z",
+          0
+        ]
+      ]
+    },
+    "Antiguedad mensaje sin ACK (s)": {
+      "metrica": "Antiguedad mensaje sin ACK (s)",
+      "tipo": "pubsub.googleapis.com/subscription/oldest_unacked_message_age",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T19:16:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:17:00Z",
+          0
+        ],
+        [
+          "2026-11-05T19:18:00Z",
+          0
+        ]
+      ]
+    },
+    "Publicaciones en topico -failed": {
+      "metrica": "Publicaciones en topico -failed",
+      "tipo": "pubsub.googleapis.com/topic/send_message_operation_count",
+      "agregado": "suma",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T19:16:00Z",
+          0
+        ]
+      ]
+    }
+  },
+  "resultado": [
+    [
+      "Mensaje publicado en rda-fhir-medication-routing",
+      "messageId asignado",
+      "OK",
+      "PASA",
+      ""
+    ],
+    [
+      "El microservicio desencola y confirma (ACK)",
+      ">= 1 ACK en la ventana",
+      "1 ACK",
+      "PASA",
+      "Cloud Monitoring: subscription/ack_message_count"
+    ],
+    [
+      "No queda pendiente de reentrega",
+      "backlog 0",
+      "backlog 0 (antiguedad 0s)",
+      "PASA",
+      "subscription/num_undelivered_messages"
+    ],
+    [
+      "Registra en log el error de parsing/validacion",
+      "log de error",
+      "registrado en log",
+      "PASA",
+      "Log: 'Event discarded, not a processable MedicationRequest event: resourceType=Patient' y ACK. Observación: queda en nivel INFO, sin publicar en -failed ni notificar a SaludWeb."
+    ],
+    [
+      "Publicaciones en topico rda-fhir-medication-routing-failed",
+      "informativo",
+      "0",
+      "INFO",
+      "Indica si el ms deriva el mensaje al topico de fallidos"
+    ]
+  ],
+  "log_microservicio": [
+    "2026-11-05T19:16:16.123625395Z 2026-11-05T19:16:16.122Z  INFO 1 --- [rda-medications] [sub-subscriber2] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message received from Pub/Sub: subscriptionId=rda-fhir-medication-routing-sub, messageId=23281559173369487",
+    "2026-11-05T19:16:16.124205656Z 2026-11-05T19:16:16.123Z  INFO 1 --- [rda-medications] [sub-subscriber2] ProcessMedicationRequestEventUseCaseImpl : [MEDICATIONS] Event discarded, not a processable MedicationRequest event: messageId=23281559173369487, resourceType=Patient, action=CreateResource",
+    "2026-11-05T19:16:16.124607126Z 2026-11-05T19:16:16.124Z  INFO 1 --- [rda-medications] [sub-subscriber2] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message processed and ACK sent: subscriptionId=rda-fhir-medication-routing-sub, messageId=23281559173369487"
+  ]
+}

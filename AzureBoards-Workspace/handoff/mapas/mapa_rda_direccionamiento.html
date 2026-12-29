@@ -1,0 +1,319 @@
+<title>Mapa RDA Direccionamiento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una sola columna de lectura; el flujo es un riel vertical de 8 estaciones, cada una con analogía + componente + HT. */
+:root{
+  --bg:#F5F7F4; --surface:#FFFFFF; --ink:#16231F; --muted:#5A6A64; --line:#D6DED9;
+  --accent:#0F6E5A; --accent-soft:#E1F0EB;
+  --ok:#1E7B45; --ok-bg:#DDF2E4;
+  --test:#1F5FA8; --test-bg:#DEE9F7;
+  --ready:#8A5A00; --ready-bg:#FCEFCF;
+  --dev:#55625D; --dev-bg:#E8ECEA;
+  --block:#A3272E; --block-bg:#F8DEDF;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101815; --surface:#17211D; --ink:#E4ECE8; --muted:#9AABA4; --line:#2A3833;
+  --accent:#5CC4A8; --accent-soft:#1C3A31;
+  --ok:#6FD39A; --ok-bg:#183A27; --test:#86B6F0; --test-bg:#182C45;
+  --ready:#F0C46A; --ready-bg:#3A2E12; --dev:#AEBAB5; --dev-bg:#26302C;
+  --block:#F28B90; --block-bg:#45191C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101815; --surface:#17211D; --ink:#E4ECE8; --muted:#9AABA4; --line:#2A3833;
+  --accent:#5CC4A8; --accent-soft:#1C3A31;
+  --ok:#6FD39A; --ok-bg:#183A27; --test:#86B6F0; --test-bg:#182C45;
+  --ready:#F0C46A; --ready-bg:#3A2E12; --dev:#AEBAB5; --dev-bg:#26302C;
+  --block:#F28B90; --block-bg:#45191C; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted)}
+section{display:grid;gap:18px}
+code,.mono{font-family:var(--f-mono);font-size:.85em}
+
+/* hero */
+header{display:grid;gap:14px}
+.meta{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+
+/* concepto: 3 piezas */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.piece{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.piece .who{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.piece .clay{color:var(--accent);font-weight:600}
+
+/* el vale */
+.vale{background:var(--surface);border:2px dashed var(--accent);border-radius:14px;padding:22px;display:grid;gap:16px}
+.vale-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.vale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px}
+.field{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.field .k{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.03em}
+.field .v{font-weight:600;overflow-wrap:anywhere}
+.field .d{font-size:.9rem;color:var(--muted)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+
+/* leyenda */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--ok);background:var(--ok-bg)}
+.c-test{color:var(--test);background:var(--test-bg)}
+.c-ready{color:var(--ready);background:var(--ready-bg)}
+.c-dev{color:var(--dev);background:var(--dev-bg)}
+.c-block{color:var(--block);background:var(--block-bg)}
+
+/* riel del flujo */
+.rail{display:grid;gap:0;position:relative}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.stop::before{content:"";position:absolute;left:25px;top:44px;bottom:0;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.num{width:52px;height:44px;border-radius:10px;background:var(--accent);color:var(--bg);font-family:var(--f-display);font-weight:700;font-size:1.25rem;display:grid;place-items:center}
+.stop-body{display:grid;gap:10px;min-width:0}
+.stop-title{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.comp{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.analog{font-size:.95rem}
+.analog b{color:var(--accent)}
+.hts{display:grid;gap:6px}
+.ht{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.ht .id{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums}
+.ht .t{min-width:0}
+.ht .sub{grid-column:2 / -1;font-size:.84rem;color:var(--muted)}
+.ht.mine{border-left:4px solid var(--accent)}
+@media (max-width:560px){.ht{grid-template-columns:auto 1fr}.ht .chip{grid-column:1 / -1;justify-self:start}.ht .sub{grid-column:1 / -1}}
+.side{font-size:.85rem;color:var(--muted)}
+
+/* tabla preguntas */
+.qs{display:grid;gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.q .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+
+/* glosario */
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0}
+dt{font-family:var(--f-mono);font-weight:600;font-size:.88rem}
+dd{margin:0;color:var(--muted);min-width:0}
+@media (max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Iniciativa normativa · RDA Medicamentos</span>
+  <h1>Del médico a la farmacia: cómo viaja un direccionamiento</h1>
+  <p class="lead">Mapa del negocio y del flujo técnico, con cada historia técnica ubicada en la etapa que prueba y su estado actual.</p>
+  <span class="meta">Estados de Azure Boards al 4-nov-2026 · Sprint 2 Q4 2026</span>
+</header>
+
+<section>
+  <span class="eyebrow">El negocio en tres piezas</span>
+  <h2>Receta, resumen y vale</h2>
+  <div class="trio">
+    <div class="piece">
+      <span class="who">La IPS / el médico</span>
+      <h3>RDA: Resumen Digital de Atención</h3>
+      <p>El resumen de cada atención (paciente, médico, diagnóstico, lo que se formuló) que queda en la plataforma de interoperabilidad del Ministerio de Salud, en formato FHIR.</p>
+      <p class="clay">La hoja de resumen de la cita, guardada en un archivo nacional.</p>
+    </div>
+    <div class="piece">
+      <span class="who">El médico</span>
+      <h3>Prescripción</h3>
+      <p>El medicamento que el médico formula en esa atención. Dice <em>qué</em> necesita el paciente, pero no <em>dónde</em> reclamarlo.</p>
+      <p class="clay">La receta.</p>
+    </div>
+    <div class="piece">
+      <span class="who">La EPS (Sura)</span>
+      <h3>Direccionamiento</h3>
+      <p>La decisión de la EPS sobre a qué farmacia va el paciente, cuánto le entregan y hasta cuándo. La normativa exige reportarlo al Ministerio, enlazado al RDA de la atención.</p>
+      <p class="clay">El vale que dice "ve a esta farmacia".</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Anatomía del recurso</span>
+  <h2>Un direccionamiento real, campo por campo</h2>
+  <div class="vale">
+    <div class="vale-head">
+      <h3>MedicationRequestAddressing</h3>
+      <span class="comp">perfil MedicationRequestAddressingRDA · FHIR R4</span>
+    </div>
+    <div class="vale-grid">
+      <div class="field"><span class="k">requester</span><span class="v">EPS Sura · EPS010</span><span class="d">Quién direcciona: la EAPB.</span></div>
+      <div class="field"><span class="k">subject</span><span class="v">Paciente por cédula</span><span class="d">A quién se le entrega. Solo identificador, sin referencia del Gobierno.</span></div>
+      <div class="field"><span class="k">supportingInformation</span><span class="v">Prescriptor (RETHUS) e IPS</span><span class="d">Quién formuló y dónde.</span></div>
+      <div class="field"><span class="k">medicationCodeableConcept</span><span class="v">Levotiroxina 75 µg tabletas</span><span class="d">Código del catálogo IUM.</span></div>
+      <div class="field"><span class="k">dispenseRequest.performer</span><span class="v">SF La Aguacatala · Colsubsidio</span><span class="d">La farmacia asignada (gestor farmacéutico), NIT 860007336.</span></div>
+      <div class="field"><span class="k">dispenseRequest.validityPeriod</span><span class="v">Hasta 48 horas</span><span class="d">Plazo para reclamar, limitado por el perfil.</span></div>
+    </div>
+    <p class="note">Si la EPS <strong>no</strong> direcciona, envía <code>status: stopped</code> con una causa del catálogo <code>MipresCausasNoDireccionamiento</code>, por ejemplo <code>ND07 · Prescripción anulada o sustituida</code>. El código <code>ND99</code> del Bug #1312184 no existe en esa lista.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">El flujo</span>
+  <h2>Ocho estaciones, de SaludWeb al Ministerio y de vuelta</h2>
+  <div class="legend">
+    <span class="chip c-ok">Probado</span>
+    <span class="chip c-test">En pruebas</span>
+    <span class="chip c-ready">Listo para probar</span>
+    <span class="chip c-dev">En desarrollo</span>
+    <span class="chip c-block">Bloqueado</span>
+    <span>Borde verde: HT asignada a Andrés</span>
+  </div>
+
+  <div class="rail">
+
+    <div class="stop">
+      <div class="num">1</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>La EPS autoriza y decide la farmacia</h3><span class="comp">SaludWeb</span></div>
+        <p class="analog"><b>Plastilina:</b> la EPS llena el vale a mano.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1242662</span><span class="t">Notificación de autorizaciones de medicamentos desde SaludWeb</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht"><span class="id">1316969</span><span class="t">Notificación de autorizaciones (adición)</span><span class="chip c-dev">Nueva · sin casos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">2</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Se arma el vale en FHIR</h3><span class="comp">Microintegrador SaludWeb</span></div>
+        <p class="analog"><b>Plastilina:</b> el vale se pasa en limpio al formato oficial, todavía solo con cédulas y NIT.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1242663</span><span class="t">Recibir información de autorizaciones desde SaludWeb (parte 1)</span><span class="chip c-block">Casos en impedimento</span></div>
+          <div class="ht"><span class="id">1242664</span><span class="t">Recibir información de autorizaciones desde SaludWeb (parte 2)</span><span class="chip c-block">Casos en impedimento</span></div>
+          <div class="ht"><span class="id">1242665</span><span class="t">Construir estructura de direccionamiento HL7 FHIR (parte 1)</span><span class="chip c-block">Casos en impedimento</span></div>
+          <div class="ht"><span class="id">1242666</span><span class="t">Construir estructura de direccionamiento HL7 FHIR (parte 2)</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1242660</span><span class="t">Microservicio de integración SaludWeb e Integrador RDA (partes 1 y 2, con 1242661)</span><span class="chip c-dev">En desarrollo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">3</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Entra por la puerta</h3><span class="comp">Proxy Apigee "Direccionamiento"</span></div>
+        <p class="analog"><b>Plastilina:</b> la ventanilla de recepción del archivo.</p>
+        <div class="hts">
+          <div class="ht mine"><span class="id">1242680</span><span class="t">Proxy RDA-Direccionamiento para recibir el MedicationRequestAddressing</span><span class="chip c-ready">Listo para probar</span><span class="sub">4 casos diseñados (incluye el nuevo #1313863, sin referencias del Gobierno).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">4</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>Se revisa que esté bien armado y se guarda</h3><span class="comp">Healthcare API · FHIR store RDAMedicamentos-R4</span></div>
+        <p class="analog"><b>Plastilina:</b> el archivador revisa que el vale tenga todas sus casillas. No revisa si la farmacia o la causa existen en los catálogos del Ministerio.</p>
+        <div class="hts">
+          <div class="ht mine"><span class="id">1242635</span><span class="t">Perfil MedicationRequestAddressing en FHIR</span><span class="chip c-test">En pruebas</span><span class="sub">3/3 casos cerrados con evidencia. Pendiente: 201 vs 200, 412 vs 400 y la decisión sobre ND99.</span></div>
+          <div class="ht"><span class="id">1242764</span><span class="t">Ajuste del perfil para no direccionamiento</span><span class="chip c-dev">Nueva</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">5</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>El vale cae al buzón</h3><span class="comp">Pub/Sub · rda-fhir-medication-routing</span></div>
+        <p class="analog"><b>Plastilina:</b> el archivador debería echar una copia al buzón. Hoy no tiene conectado el tubo: el store no tiene notificación configurada.</p>
+        <p class="side">Precondición del criterio de la HT 1242637, pendiente de configurar por el equipo.</p>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">6</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>El cartero recoge y completa el vale</h3><span class="comp">rda-medications-ms · GKE</span></div>
+        <p class="analog"><b>Plastilina:</b> el cartero recoge el vale y busca en el RDA del Gobierno los números oficiales del paciente, el médico, la IPS y la cita.</p>
+        <div class="hts">
+          <div class="ht mine"><span class="id">1242637</span><span class="t">Desencolamiento desde Pub/Sub</span><span class="chip c-test">En pruebas</span><span class="sub">3 mensajes publicados, 3 ACK, backlog 0. Falta el log del microservicio.</span></div>
+          <div class="ht mine"><span class="id">1242636</span><span class="t">Microservicio con arquetipo de Plataforma Digital</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados sin evidencia adjunta.</span></div>
+          <div class="ht mine"><span class="id">1242638</span><span class="t">Transformación y normalización de datos de SaludWeb</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht mine"><span class="id">1242640</span><span class="t">Resolver referencias Patient</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht mine"><span class="id">1242643</span><span class="t">Resolver referencias Practitioner</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht mine"><span class="id">1282949</span><span class="t">Resolver referencia Encounter</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht mine"><span class="id">1242641</span><span class="t">Resolver referencias Organization</span><span class="chip c-dev">En desarrollo</span></div>
+          <div class="ht"><span class="id">1242639</span><span class="t">Resolver referencias del Gobierno: Composition</span><span class="chip c-dev">En desarrollo</span></div>
+          <div class="ht"><span class="id">1281924</span><span class="t">Resolver referencia al Composition: detalle del RDA</span><span class="chip c-dev">Nueva</span></div>
+          <div class="ht"><span class="id">1283001</span><span class="t">Resolver referencia RDA (Código Vida)</span><span class="chip c-dev">En desarrollo</span></div>
+          <div class="ht mine"><span class="id">1242682</span><span class="t">Proxy $consultar-rda-con-prescripcion-eapb</span><span class="chip c-ready">Listo para probar</span><span class="sub">Ventanilla para preguntarle al Gobierno por el RDA.</span></div>
+          <div class="ht mine"><span class="id">1242683</span><span class="t">Proxy para recuperar el detalle completo del Composition</span><span class="chip c-ready">Listo para probar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">7</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>El vale completo llega al Ministerio</h3><span class="comp">Proxy $enviar-direccionamiento · API del Gobierno</span></div>
+        <p class="analog"><b>Plastilina:</b> el cartero entrega el vale, ya con los números oficiales, en la oficina del Ministerio.</p>
+        <div class="hts">
+          <div class="ht mine"><span class="id">1242646</span><span class="t">Construir y enviar MedicationRequestAddressing desacoplado</span><span class="chip c-ready">Listo para probar</span></div>
+          <div class="ht"><span class="id">1242645</span><span class="t">Construir y enviar MedicationRequestAddressing acoplado (con referencias del Gobierno)</span><span class="chip c-dev">En desarrollo</span></div>
+          <div class="ht mine"><span class="id">1242681</span><span class="t">Proxy POST /MedicationRequest/$enviar-direccionamiento</span><span class="chip c-ready">Listo para probar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="num">8</div>
+      <div class="stop-body">
+        <div class="stop-title"><h3>SaludWeb se entera del resultado</h3><span class="comp">Respuesta, trazabilidad y re-notificación</span></div>
+        <p class="analog"><b>Plastilina:</b> el cartero vuelve y le cuenta a la EPS si el Ministerio aceptó el vale o por qué no.</p>
+        <div class="hts">
+          <div class="ht"><span class="id">1309756</span><span class="t">Envío de respuesta a SaludWeb</span><span class="chip c-dev">Nueva · sin casos</span></div>
+          <div class="ht"><span class="id">1294581</span><span class="t">SaludWeb recibe la notificación de direccionamiento</span><span class="chip c-dev">En desarrollo · sin casos</span></div>
+          <div class="ht"><span class="id">1267592</span><span class="t">SaludWeb: consumidor de la respuesta del registro de autorización</span><span class="chip c-dev">En desarrollo · sin casos</span></div>
+          <div class="ht"><span class="id">1257355</span><span class="t">Tabla de trazabilidad RDA medicamentos</span><span class="chip c-test">En pruebas</span><span class="sub">Casos cerrados sin evidencia adjunta.</span></div>
+          <div class="ht"><span class="id">1242667</span><span class="t">Notificar al integrador fórmulas con información de direccionamiento (y cron de re-notificación, 1242668)</span><span class="chip c-dev">Planeado</span></div>
+          <div class="ht"><span class="id">1242669</span><span class="t">Notificar autorizaciones anuladas y reactivadas</span><span class="chip c-dev">Nueva</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="side">Transversales a todo el flujo: 1242647 (errores notificados vía Rabbit) y 1242763 (logging estructurado para trazabilidad), ambas nuevas.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Para preguntar al PO o al equipo</span>
+  <h2>Preguntas abiertas</h2>
+  <div class="qs">
+    <div class="q"><span class="tag">Negocio · 1242645 / 1242646</span><p>¿Cuándo se envía un direccionamiento <strong>acoplado</strong> (con referencias del Gobierno) y cuándo <strong>desacoplado</strong>?</p></div>
+    <div class="q"><span class="tag">Negocio · 1283001</span><p>¿Qué representa el <strong>Código Vida</strong> dentro del RDA?</p></div>
+    <div class="q"><span class="tag">Criterio · 1242680 vs Bug #1312184</span><p>Si la estación 4 no debe validar catálogos del Ministerio, ¿el ND99 aceptado es correcto y el bug debe apuntar a una etapa posterior?</p></div>
+    <div class="q"><span class="tag">Infraestructura · 1242637</span><p>El FHIR store no publica en Pub/Sub. ¿Se configura la notificación hacia <code>rda-fhir-medication-routing</code> o en el flujo real publica otro componente?</p></div>
+    <div class="q"><span class="tag">Contrato · 1242635 / 1242680</span><p>¿El proxy responde 200 o 201 al crear, y 400 o 412 ante errores de perfil?</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Glosario</span>
+  <h2>Palabras que vas a oír</h2>
+  <dl>
+    <dt>RDA</dt><dd>Resumen Digital de Atención: el resumen de cada atención en la plataforma del Ministerio.</dd>
+    <dt>IHCE</dt><dd>Mecanismo de interoperabilidad de historia clínica electrónica del Ministerio de Salud.</dd>
+    <dt>FHIR</dt><dd>Estándar internacional para intercambiar información clínica como recursos JSON (Patient, MedicationRequest, Composition…).</dd>
+    <dt>EAPB</dt><dd>Entidad administradora de planes de beneficios; en este caso, la EPS.</dd>
+    <dt>Gestor farmacéutico</dt><dd>La farmacia o dispensador donde el paciente reclama el medicamento.</dd>
+    <dt>Composition</dt><dd>El recurso FHIR que representa el documento RDA y enlaza sus partes.</dd>
+    <dt>Perfil</dt><dd>Las reglas de forma del recurso: campos obligatorios, tipos y cardinalidades.</dd>
+    <dt>ACK</dt><dd>La confirmación de que el consumidor recibió un mensaje de Pub/Sub; sin ella el mensaje se reenvía.</dd>
+  </dl>
+</section>
+
+<footer>Construido con los datos de Azure Boards (iniciativa t-regulat_crossf RDA Medicamentos Dirección) y del FHIR store QA. Los estados cambian a diario; los conceptos de normativa conviene validarlos con el PO.</footer>
+
+</div>

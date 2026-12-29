@@ -1,0 +1,44 @@
+DUDAS PENDIENTES - RDA Medicamentos (micro rda-medications-ms) - 2026-12-11
+
+1) EAPB ACOPLADA CUANDO NO HAY BUNDLE  (HT 1242641 y HT 1242646; TC 1346386)
+   Observado:
+   - Búsqueda 200 + detalle 404 (Bundle no disponible): el micro envía requester.reference = Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687
+     (identifier.value = EPS010). Log: "slice=EAPB, status=COUPLED ... bundleAvailable=false".
+     La IPS (#0500104259), el gestor (#GFA-860007336), el paciente y el profesional salen desacoplados.
+   - Búsqueda 404 (sin Composition, candidatesFound=0): la EAPB sale DECOUPLED #EPS010.
+   - Mismo comportamiento con el Bundle presente pero sin la Organization de la EAPB (detalle 200 sin EAPB).
+   - El id 67bdd41d-... aparece en la respuesta de la búsqueda (section[0].entry[0].reference del Composition).
+   Criterio (HT 1242641, Escenario 3): sin Bundle por fallo del detalle -> "marcar el MedicationRequestAddressing como desacoplado
+   para los tres campos de Organization", con los datos originales de SaludWeb.
+   Criterio (Escenario 2): la Organization no encontrada se construye "#codigoEAPB".
+   Preguntas:
+   a) ¿El micro toma ese id de la respuesta de la búsqueda?
+   b) ¿Es esperado dejar la EAPB acoplada cuando el detalle falla o el Bundle no trae la Organization de la EAPB?
+   c) Si es esperado, ¿se ajusta el criterio? Si no, ¿se ajusta el código?
+   Evidencia: log del mensaje 23701944560456392 (2026-12-04, 20:00 UTC) y body recibido por el mock en el envío
+   (requester.reference = Organization/67bdd41d-...; "#EPS010" no aparece). R/ = Confirmado que es un bug, deberia ir desacoplada la EAPB 
+
+2) ¿DOS O TRES ORGANIZATIONS?  (HT 1242641)
+   La descripción habla de tres Organizations (EAPB, IPS, gestor farmacéutico). Los escenarios 1 y 2 hablan de dos
+   (EAPB, IPS), y el gestor solo aparece en el formato desacoplado del Escenario 2.
+   Pregunta: ¿cuántas Organizations debe resolver el micro desde el Bundle y cuál es el caso del gestor? R/= pendiente REVISION DE Vicent
+
+3) LOG DE ID CON FORMATO INVÁLIDO  (HT 1281924; TC 1346375, Escenario 3: detalle HTTP 400)
+   El criterio pide: "registrar en logs el error de id con formado invalido incluyendo el Composition.id consultado".
+   Pregunta: ¿qué texto exacto del log se espera? Hoy se registra el error de la consulta de detalle con el compositionId,
+   pero no vimos una línea que diga explícitamente "formato inválido". R/=  ESTE CASO SE CUMPLE YA QUE MAPEA EL BODY RESPONSE CON LO QUE EL GOBIERNO RESPONDA + EL COMPOSITION.ID
+
+4) MAPEO DEL COMPOSITION  (HT 1281924; TC 1303655, Escenario 1: detalle 200)
+   El criterio pide mapear al MedicationRequestAddressing: id, identifier.value, status, date, subject, author y custodian,
+   y registrar el Composition.id y el código vida (identifier.value).
+   El log solo muestra status y date. Pregunta: ¿el mapeo completo se valida en el log o en el payload enviado al gobierno?
+   ¿Qué log se espera para el código vida? R/=  ES IMPOSIBLE ASEGURAR QUE EL GOBIERNO NOS VA A RESPONDER CON ESOS CAMPOS, EL ALCANCE DE NOSOTROS EL IMPRIMIRLO SI ENCONTRAMOS EL BUNDLE PERO DEL LADO DEL GOBIENRO NO, CONFIRMAR SI ESA RESPUESTA ES DEL GOBIERNO, Y SI ES NECESARIO PROBAR CON MOCK SIMULANDO QUE NOS DA LA RESPUESTA CON ESOS CAMPOS Y CONFIRMAR COMO SE COMPORTA EL SISTEMA(SE PUEDE SIN MOCK Y QUE EL ENCUENTRE UN COMPOSITION Y QUE FLUYA BIEN HASTA EL GOBIERNO Y SE VALIDA QUE ESTE EN LOS LOGS)
+
+5) PAYLOAD EN LOS LOGS  (apoyo a la validación del TC 1346386)
+   El micro imprime "[payload FHIR omitido en esta evidencia ...]" en lugar del body enviado.
+   Pregunta: ¿se puede activar el log del payload en QA o ver el body en la traza de Apigee del mensaje 23701944560456392? R/=  NO ES CRITERIO PERO SERIA BUENO TENERLO
+
+6) SEGURIDAD (informativo)
+   La apikey de Apigee del micro está en texto plano dentro del comando del contenedor en el Deployment rda-medications-ms
+   (variable MEDICATIONS_APIGEE_APIKEY). Cualquiera con acceso de lectura al cluster puede verla.
+   Pregunta: ¿se puede mover a un Secret y rotar la clave? R/= es un secreo en toerio no se ve

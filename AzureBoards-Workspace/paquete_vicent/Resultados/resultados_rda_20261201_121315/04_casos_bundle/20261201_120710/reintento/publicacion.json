@@ -1,0 +1,17 @@
+{
+  "messageId": "23667258210543116",
+  "publicado_utc": "2026-12-01T17:07:15Z",
+  "publicado_cot": "2026-12-01 12:07:15",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1796144835",
+    "lastUpdatedTime": "Tue, 01 Dec 2026 17:07:15 UTC",
+    "origen": "QA-casos bundle reintento"
+  },
+  "caso": "reintento",
+  "titulo": "SOLO con la falla transitoria activada: reintentos y cola de fallidos (TC 1258901 envio al Ministerio; TC 1303657 detalle del RDA)",
+  "datos": "paciente 1037600201; mensaje como lo manda SaludWeb; falla transitoria activada por desarrollo antes de publicar; validityPeriod.end 2026-09-30"
+}

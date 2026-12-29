@@ -1,0 +1,103 @@
+COMO PUBLICAR UN MEDICATIONREQUEST EN QA (RDA MEDICAMENTOS)
+=============================================================
+
+Para que sirve
+--------------
+Publicar en Pub/Sub el mismo mensaje que manda SaludWeb (un MedicationRequest
+suelto, sin Bundle) y ver como lo procesa el micro rda-medications-ms.
+
+Archivos de esta carpeta
+------------------------
+  medicationrequest.json   Cuerpo del mensaje (el MedicationRequest).
+  LEEME_publicar_medicationrequest.txt   Este archivo.
+
+Datos de destino
+----------------
+  Proyecto : gcp-relevant-ws1-interoper-qa
+  Topico   : rda-fhir-medication-routing
+  Micro    : rda-medications-ms (namespace interoperabilidad, contenedor
+             relevant-microservices)
+
+El archivo no trae apikeys ni tokens. El paciente (CC 1037600201) es de
+pruebas de QA; no sacar el archivo del equipo.
+
+
+PASO 1. Cambiar tres valores en medicationrequest.json
+------------------------------------------------------
+El micro y el Ministerio descartan mensajes repetidos. Si no se cambian,
+el mensaje se rechaza aunque lo demas este bien.
+
+  a) meta.versionId                      (hoy "QA-1797969915")
+  b) identifier[0].value                 (hoy "QA-BASE-LIMPIA-20261222150515")
+  c) dispenseRequest.validityPeriod.end  (hoy "2026-09-30")
+
+Usar valores que nadie haya usado antes. Ejemplo: versionId "QA-DEV-001",
+identifier "QA-DEV-0001" y una fecha distinta en validityPeriod.end.
+Si el Ministerio devuelve rechazo por duplicado, cambiar de nuevo la fecha.
+
+IMPORTANTE: el versionId del cuerpo y el atributo versionId del comando
+deben ser el mismo valor.
+
+
+PASO 2. Publicar
+----------------
+Primero tener sesion: gcloud auth login
+y el proyecto: gcloud config set project gcp-relevant-ws1-interoper-qa
+
+Git Bash / Linux / Mac:
+
+  gcloud pubsub topics publish rda-fhir-medication-routing \
+    --message="$(cat medicationrequest.json)" \
+    --attribute="^;^action=CreateResource;resourceType=MedicationRequest;payloadType=FullResource;versionId=QA-DEV-001;lastUpdatedTime=Tue, 22 Dec 2026 20:05:15 UTC;origen=DEV-prueba-manual"
+
+PowerShell:
+
+  $msg = Get-Content .\medicationrequest.json -Raw -Encoding UTF8
+  gcloud pubsub topics publish rda-fhir-medication-routing `
+    --message=$msg `
+    --attribute="^;^action=CreateResource;resourceType=MedicationRequest;payloadType=FullResource;versionId=QA-DEV-001;lastUpdatedTime=Tue, 22 Dec 2026 20:05:15 UTC;origen=DEV-prueba-manual"
+
+Notas sobre el comando:
+  - El "^;^" cambia el separador de atributos a ";" porque el valor de
+    lastUpdatedTime lleva una coma.
+  - lastUpdatedTime es la hora actual en UTC con este formato exacto:
+    "Tue, 22 Dec 2026 20:05:15 UTC".
+  - Los 5 atributos obligatorios son: action, resourceType, payloadType,
+    versionId y lastUpdatedTime. "origen" es opcional (sirve para
+    reconocer el mensaje).
+  - El comando devuelve un messageId. Guardarlo: sirve para buscar el
+    mensaje en los logs.
+
+
+PASO 3. Ver el resultado en los logs
+------------------------------------
+  kubectl logs deployment/rda-medications-ms -n interoperabilidad \
+    -c relevant-microservices --since=10m | grep "<messageId>"
+
+Los logs estan en UTC. Colombia = UTC menos 5 horas
+(20:05 UTC = 15:05 hora Colombia).
+
+Flujo normal esperado en el log:
+  1. Message received from Pub/Sub
+  2. Consulta del Composition (search + detalle) al gobierno
+  3. Envio del direccionamiento
+  4. SaludWeb publication confirmed (si el envio fue exitoso)
+
+
+ADVERTENCIA: BUCLE INFINITO (Bug 1362871)
+-----------------------------------------
+Si el envio falla (por ejemplo el gobierno responde 400 err-000), el
+mensaje cae al gestor de errores, que lanza:
+
+  IllegalArgumentException: A valid persisted FHIR Bundle id is required
+  Error reporting failed, NACK sent
+
+El micro hace NACK, Pub/Sub reentrega el mismo mensaje de inmediato y se
+repite sin parar (en QA se vieron 52 vueltas en ~75 segundos).
+
+Si ve en el log "NACK sent" una y otra vez con el mismo messageId:
+  - Avisar a QA para frenarlo.
+  - NO usar "gcloud pubsub subscriptions pull ... --auto-ack" sobre la
+    suscripcion rda-fhir-medication-routing-sub: es una suscripcion
+    compartida y eso confirma (borra) mensajes de otras personas.
+  - Solo se debe dar ack al messageId propio.

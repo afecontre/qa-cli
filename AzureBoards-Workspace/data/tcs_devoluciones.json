@@ -1,0 +1,172 @@
+{
+  "config": {
+    "rabbit": {
+      "base": "https://exotic-cobalt-camel.rmq2.cloudamqp.com/api",
+      "vhost": "siifa",
+      "user": "qa_usr"
+    },
+    "integrador": {
+      "url": "https://api.labsura.com/siifaintegrador/v1/integradores-facturas-devoluciones/facturas/proceso"
+    },
+    "bd": {
+      "engine": "postgres",
+      "host": "34.23.227.177",
+      "port": 5432,
+      "database": "db-siifa-integrador",
+      "user": "postgres",
+      "tabla": "sc_siifa_factura_integrador.tb_refund_billing"
+    },
+    "flujos": {
+      "refund": {
+        "in": "sura.siifa.devolution.refund.billing.queue",
+        "sent": "sura.siifa.devolution.refund.sent.queue"
+      },
+      "response": {
+        "in": "sura.siifa.devolution.response.billing.queue",
+        "sent": "sura.siifa.devolution.response.sent.queue"
+      },
+      "reiteration": {
+        "in": "sura.siifa.devolution.reiterate.billing.queue",
+        "sent": "sura.siifa.devolution.reiteration.sent.queue"
+      }
+    }
+  },
+  "tcs": [
+    {
+      "id": "TC-DEV-001",
+      "nombre": "Devolucion exitosa DE4402",
+      "process": "refund",
+      "payload": {
+        "billingNumber": "271478",
+        "nitContractor": "800088702",
+        "internalId": 1,
+        "nitContracting": "800225057",
+        "formulationDate": "auto-30",
+        "refundValue": 10835,
+        "observation": "DEVOLUCION duplicada htv",
+        "refundCode": "DE4402"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      },
+      "ado_tc": 1171857
+    },
+    {
+      "id": "TC-DEV-002",
+      "nombre": "Respuesta a devolucion DRE003",
+      "process": "response",
+      "payload": {
+        "billingNumber": "271478",
+        "nitContractor": "800088702",
+        "internalId": 1,
+        "nitContracting": "800225057",
+        "formulationDate": "auto-20",
+        "refundValue": 10835,
+        "observation": "RESPUESTA qa 281323862",
+        "refundCode": "DRE003"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      },
+      "ado_tc": 1171859
+    },
+    {
+      "id": "TC-DEV-003",
+      "nombre": "Reiteracion RE9601 fecha posterior a respuesta",
+      "process": "reiteration",
+      "payload": {
+        "billingNumber": "271478",
+        "nitContractor": "800088702",
+        "internalId": 3,
+        "nitContracting": "800225057",
+        "formulationDate": "auto-10",
+        "refundValue": 10835,
+        "observation": "REITERACION REITERADA 281323862",
+        "refundCode": "RE9601"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      },
+      "ado_tc": 1171867
+    },
+    {
+      "id": "TC-DEV-004",
+      "nombre": "NEGATIVO reiteracion con fecha anterior a la respuesta",
+      "process": "reiteration",
+      "payload": {
+        "billingNumber": "271478",
+        "nitContractor": "800088702",
+        "internalId": 3,
+        "nitContracting": "800225057",
+        "formulationDate": "auto-2880",
+        "refundValue": 10835,
+        "observation": "REITERACION fecha invalida qa-cli",
+        "refundCode": "RE9601"
+      },
+      "esperado": {
+        "resultado": "error",
+        "error_contiene": "debe ser posterior a la fecha de respuesta",
+        "bd_status": "FAILED"
+      }
+    },
+    {
+      "id": "TC-DEV-005",
+      "ado_tc": 1171861,
+      "nombre": "Integridad del payload publicado en RabbitMQ (response)",
+      "process": "response",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "2",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-20",
+        "refundValue": 915809686,
+        "observation": "RESPUESTA integridad payload 03/07/2026",
+        "refundCode": "RE9601"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      },
+      "e2e": {
+        "campos_requeridos": [
+          "billingNumber",
+          "internalId",
+          "response.idSeguimientoFacturaGlosa",
+          "request.observacion"
+        ]
+      }
+    },
+    {
+      "id": "TC-DEV-006",
+      "ado_tc": 1171869,
+      "nombre": "Integridad del payload publicado en RabbitMQ (reiteracion)",
+      "process": "reiteration",
+      "payload": {
+        "billingNumber": "281322571",
+        "nitContractor": "800088702",
+        "internalId": "3",
+        "nitContracting": "800225057",
+        "formulationDate": "auto-10",
+        "refundValue": 915809686,
+        "observation": "REITERACION integridad payload 03/07/2026",
+        "refundCode": "DRE003"
+      },
+      "esperado": {
+        "resultado": "exito",
+        "bd_status": "PROCESSED"
+      },
+      "e2e": {
+        "campos_requeridos": [
+          "billingNumber",
+          "internalId",
+          "request.fechaFormulacion",
+          "request.idSeguimientoTipoCodigoDevolucion"
+        ]
+      }
+    }
+  ]
+}

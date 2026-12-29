@@ -1,0 +1,12 @@
+{
+  "1078349": {
+    "ids": [1171857, 1171859, 1171867],
+    "fecha": "11/08/2026",
+    "nota": "Ejecutados via robot qa-cli (adaptador e2e_devolucion: publicacion RabbitMQ -> drenado integrador -> validacion BD) con evidencia JSON adjunta y resultado PASS / Cerrado en ADO."
+  },
+  "1124826": {
+    "ids": [1163442, 1218228, 1218229],
+    "fecha": "11/08/2026",
+    "nota": "Ejecutados via robot qa-cli: #1163442 (endpoint GET facturas, validacion nitAdquiriente en respuesta), #1218228 (prueba de backoff/rate-limit con polling adaptativo, ver hallazgo_apigee_rate_limit.md) y #1218229 (happy path ARIBA sin pausa). Evidencia JSON adjunta y resultado PASS / Cerrado en ADO."
+  }
+}

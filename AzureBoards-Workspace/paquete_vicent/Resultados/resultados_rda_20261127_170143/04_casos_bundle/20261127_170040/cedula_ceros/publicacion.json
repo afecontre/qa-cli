@@ -1,0 +1,17 @@
+{
+  "messageId": "23645087185636619",
+  "publicado_utc": "2026-11-27T22:00:45Z",
+  "publicado_cot": "2026-11-27 17:00:45",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795816845",
+    "lastUpdatedTime": "Fri, 27 Nov 2026 22:00:45 UTC",
+    "origen": "QA-casos bundle cedula_ceros"
+  },
+  "caso": "cedula_ceros",
+  "titulo": "Cedula 000000 (TC 1258900, rechazo del Ministerio)",
+  "datos": "paciente CC 000000 (TC 1258900); cero 'reference'; validityPeriod.end 2026-10-17"
+}

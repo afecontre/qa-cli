@@ -1,0 +1,2 @@
+MedicationRequest normalized, ready for reference resolution: resourceId=91cb2f1f-5132-4805-9b07-20b67ac92185
+2026-12-01T17:07:26.264281531Z 2026-12-01T17:07:26.180Z ERROR 1 --- [rda-medications] [oundedElastic-8] s.m.u.e.global.GlobalErrorHandler        : {"message":"Connection prematurely closed BEFORE response","issues":[{"type":"TECHNICAL","exception":{"techincalMessage":"\"Connection prematurely closed

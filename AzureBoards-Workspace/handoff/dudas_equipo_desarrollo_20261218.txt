@@ -1,0 +1,336 @@
+DUDAS PENDIENTES DE QA - RDA Medicamentos (microservicio rda-medications-ms) - 2026-12-18
+=========================================================================================
+
+Cómo leer este documento: cada duda dice (1) qué vimos, (2) qué necesitamos saber y (3) qué casos de prueba (TC) esperan la respuesta.
+Las dudas 1 a 3 son las que hoy bloquean pruebas. Las 4 y 5 son aclaraciones de alcance.
+
+RESUMEN (de más a menos urgente)
+---------------------------------
+  1. Bucle de reentregas cuando falla el envío al gestor de errores (Bug 1362871).
+  2. El Ministerio (servicio real) rechaza el envío con error err-000 por el Composition.
+  3. Dónde y cómo se guarda la cola de mensajes fallidos (DLQ) y cómo se configura.
+  4. Contrato del mensaje de respuesta a SaludWeb y cómo leer la cola de RabbitMQ.
+  5. Logs estructurados: qué etapas deben tener evento propio.
+  6. (Menor) En qué punto del Bundle real llega el gestor farmacéutico.
+  7. No Direccionamiento (HT 1242766): estado "enviado acoplado/desacoplado" en el mensaje a SaludWeb y persistencia en el Healthcare API.
+  8. Actualización 23-dic: pruebas del error de negocio (400) con el bucket y el reintento.
+  9. Actualización 28-dic: errores técnicos (503, 500, timeout) y reintentos; ¿un 5xx agotado va a la DLQ?; error err-000 del Ministerio.
+
+QUIÉN RESPONDE QUÉ (según quien tiene asignada la subtarea "Desarrollo e implementación" de cada HT en Azure DevOps)
+  - Jesús Daniel Diaz Tache:        dudas 1 (con interoperabilidad), 3 y 7
+  - Jose Johuar Mosquera Ramirez:   dudas 2 y 4 (y el TC 1258906 de la duda 1)
+  - Luis Rafael Vicent Echeverria:  dudas 5 y 6
+  - Equipo de interoperabilidad:    parte de la duda 1 (su ajuste) y las dudas 9 b, 9 c y 9 e (gestor de reintentos)
+  - Duda 9: a (DLQ) Jesús Daniel Diaz Tache y Jose Johuar Mosquera Ramirez; d y f, Jose Johuar Mosquera Ramirez; g, interoperabilidad
+
+
+-----------------------------------------------------------------------------------------
+1) BUCLE DE REENTREGAS CUANDO FALLA EL ENVÍO AL GESTOR DE ERRORES   (Bug 1362871)
+-----------------------------------------------------------------------------------------
+Quién responde: Jesús Daniel Diaz Tache (HT 1242767 y 1242647, y el Bug 1362871 está asignado a él) y el equipo de interoperabilidad.
+  Para el TC 1258906 (HT 1242648): Jose Johuar Mosquera Ramirez.
+
+Qué vimos
+  - QA publica en Pub/Sub un MedicationRequest suelto (sin Bundle id), igual que lo manda SaludWeb para este flujo.
+  - Cuando el procesamiento falla (el Ministerio responde 400, se agotan los reintentos por 503 o por timeout,
+    o la búsqueda responde 401), el micro intenta entregar el mensaje al gestor de errores y falla con:
+        "A valid persisted FHIR Bundle id is required"
+    Después registra "Error reporting failed, NACK sent" y Pub/Sub vuelve a entregar el mismo mensaje de inmediato.
+  - Resultado: el mismo mensaje se procesa una y otra vez, varias veces por segundo, hasta que alguien lo confirma a mano.
+    Hoy (2026-12-18) fueron 19 recepciones y 18 NACK del mismo mensaje en pocos segundos (messageId 23849942364313899).
+  - No se publica nada en el tópico de mensajes fallidos (rda-fhir-medication-routing-failed).
+  - La suscripción rda-fhir-medication-routing-sub no tiene deadLetterPolicy ni retryPolicy, así que no hay pausa entre reentregas.
+  - Cuando el envío se recupera tras los reintentos (por ejemplo 503 y luego OK) NO hay bucle.
+  - También se dispara con un mensaje inválido: un No Direccionamiento (doNotPerform = true) con statusReason sin codificar falla en la
+    normalización ("Se requiere una causa codificada del catálogo MipresCausasNoDireccionamiento") y entra al mismo bucle
+    (40 recepciones y 40 NACK del mismo mensaje, messageId 23849626152778615, 2026-12-18).
+
+Lo que entendimos de la reunión
+  - El gestor de errores debe aceptar el MedicationRequest, que es lo que enviamos.
+  - El equipo de desarrollo puede hacer su parte en el microservicio, pero hay una dependencia con el equipo de interoperabilidad,
+    que también debe hacer un ajuste.
+
+Qué necesitamos saber
+  a) ¿Cuándo estarán desplegados los dos ajustes (microservicio e interoperabilidad)?
+  b) ¿Nos pueden pasar el JSON de ejemplo de lo que recibirá el gestor (Bundle id y medication)?
+  c) ¿Está previsto que, mientras tanto, la suscripción tenga una pausa o un límite de reentregas? Hoy no lo tiene.
+
+TC que esperan esta respuesta (están en Impedimento)
+  - TC 1258906 - Enviar el mensaje al gestor de reintentos (DLQ) y registrar causa e intentos cuando se agotan los reintentos ante un error 5xx persistente
+  - TC 1258904 - Gestión de error de infraestructura (5xx o timeout) sin notificar a SaludWeb y envío al gestor de errores para su reprocesamiento
+  - TC 1259023 - Envío inmediato a la DLQ cuando el Ministerio responde con un error de negocio (4xx)
+  - TC 1259024 - Envío a la DLQ tras agotar los reintentos por error de infraestructura (5xx)
+  - TC 1363401 - Publicar en la cola de RabbitMQ de SaludWeb el resultado fallido con la descripción del error y el direccionamiento afectado
+  - TC 1363403 - Reintentar con backoff exponencial la publicación a RabbitMQ y enviar la respuesta al gestor de errores cuando la falla persiste
+  - TC 1259021 - Rechazo y registro en dead letter de un JSON FHIR de No Direccionamiento inválido (aún en New; lo pasamos a Impedimento si lo confirman)
+
+
+-----------------------------------------------------------------------------------------
+2) EL MINISTERIO (SERVICIO REAL) RECHAZA EL ENVÍO CON err-000 POR EL COMPOSITION
+-----------------------------------------------------------------------------------------
+Quién responde: Jose Johuar Mosquera Ramirez (HT 1281924, detalle del Composition).
+
+Qué vimos (corrida de hoy contra el servicio real, paciente CC 1037600201, EPS010)
+  - La búsqueda del Composition responde 200 (2 candidatos) y el detalle responde 200.
+  - El micro registra que el detalle quedó "parcialmente resuelto": falta Composition.identifier.value y el codeLife se toma
+    del mismo compositionId (e5f1ee9d-a39b-4b48-96bf-e9170dddcbae).
+  - El envío (POST /interoperability/v1/medication/addressing) responde 400, código err-000, con este texto:
+        "Los recursos: Composition/e5f1ee9d-... No tienen 'identifier' y/o 'display'."
+  - Con el simulador del Ministerio el mismo caso responde 201 y se publica bien a SaludWeb.
+
+Qué necesitamos saber
+  a) ¿El micro debe completar 'identifier' y 'display' del Composition al enviarlo, o eso lo debe traer el Ministerio en el detalle?
+  b) ¿Es un tema de datos de este Composition en particular o aplica a cualquier Composition sin identifier.value?
+  c) Si el micro lo completa, ¿con qué valor (por ejemplo, el código vida)?
+
+TC afectados
+  - TC 1363400 - Publicar en la cola de RabbitMQ de SaludWeb el resultado exitoso cuando el Ministerio acepta el MedicationRequestAddressing
+    (hoy solo lo podemos comprobar con el simulador; con el servicio real el Ministerio rechaza el envío)
+  - TC 1303655 - Extracción y mapeo del Composition al MedicationRequestAddressing (ya cerrado con otra corrida; lo revisamos si esto cambia algo)
+
+
+-----------------------------------------------------------------------------------------
+3) COLA DE MENSAJES FALLIDOS (DLQ): ALMACENAMIENTO Y CONFIGURACIÓN
+-----------------------------------------------------------------------------------------
+Quién responde: Jesús Daniel Diaz Tache (HT 1242767, ajuste al gestor de errores y DeadLetter).
+
+Qué vimos (solo lectura en GCP)
+  - Existe el tópico rda-fhir-medication-routing-failed y su suscripción rda-fhir-medication-routing-failed-sub
+    (pull, retención de 7 días, sin exportación a almacenamiento).
+  - Existe el bucket gcp-relevant-ws1-rda-failed-qa (vacío) y no está conectado a esa suscripción.
+  - En el Deployment del micro solo vemos las variables APP_ASYNC_ERROR_APP="gestor-errores" y APP_ASYNC_ERROR_COMMAND="errores.recuperables".
+    No vimos ninguna variable con el nombre del tópico o del bucket de fallidos.
+
+Qué necesitamos saber
+  a) ¿La DLQ del criterio es el tópico (con su suscripción) o el bucket?
+  b) ¿Dónde se configura el nombre del tópico/bucket de fallidos? (variable de entorno, archivo de configuración interno, otro)
+  c) ¿Cómo se cumple "almacenamiento duradero" y "mensajes en formato JSON"? Hoy la suscripción retiene 7 días y el bucket está vacío.
+  d) ¿Es esperado que APP_ASYNC_ERROR_APP sea "gestor-errores"? (en otra revisión anterior creímos ver "gestor-reintentos")
+
+TC que esperan esta respuesta
+  - TC 1259025 - Almacenamiento duradero y configuración parametrizable de la Dead Letter Queue
+
+
+-----------------------------------------------------------------------------------------
+4) MENSAJE DE RESPUESTA A SALUDWEB (HT 1309756 - Implementación de envío de respuesta a SaludWeb)
+-----------------------------------------------------------------------------------------
+Quién responde: Jose Johuar Mosquera Ramirez (HT 1309756, respuesta a SaludWeb).
+
+Qué vimos
+  - Con el simulador y envío exitoso, el micro registra:
+        "SaludWeb publication confirmed: eventId=..., addressingId=..., status=SUCCESS,
+         queue=gestorinteropfhir.notificacion_direccionamiento_respuesta.queue, publishedAt=..."
+    Es decir, el log confirma que publicó, pero no vemos el contenido del mensaje en la cola.
+  - Cuando el envío al Ministerio falla, hoy no llega a publicarse la respuesta de fallo (ver duda 1).
+
+Qué necesitamos saber
+  a) El contrato acordado con SaludWeb: campos, tipos y formato del mensaje de respuesta (éxito y fallo).
+  b) ¿Cómo puede QA ver el mensaje publicado en la cola de RabbitMQ (consola, cola espejo, herramienta)?
+  c) ¿Cómo se simula en QA que RabbitMQ no esté disponible o rechace el mensaje? Lo necesitamos para probar el backoff exponencial.
+  d) ¿Dónde está documentada y centralizada la estructura del mensaje? El criterio pide que quede así.
+
+TC que esperan esta respuesta
+  - TC 1363402 - Construir el mensaje de respuesta a SaludWeb conforme al contrato acordado, con la estructura centralizada y documentada
+  - TC 1363400 - Publicar en la cola de RabbitMQ de SaludWeb el resultado exitoso cuando el Ministerio acepta el MedicationRequestAddressing (parte "información acordada")
+  - TC 1363404 - Registrar en logs la trazabilidad de la respuesta publicada a SaludWeb sin exponer datos sensibles del paciente
+  - TC 1363403 - Reintentar con backoff exponencial la publicación a RabbitMQ y enviar la respuesta al gestor de errores cuando la falla persiste
+
+
+-----------------------------------------------------------------------------------------
+5) LOGS ESTRUCTURADOS: QUÉ ETAPAS DEBEN TENER EVENTO PROPIO   (HT 1242763 - Implementar un sistema de logging estructurado que permita la trazabilidad)
+-----------------------------------------------------------------------------------------
+Quién responde: Luis Rafael Vicent Echeverria (HT 1242763, logging estructurado).
+
+Qué vimos (corrida exitosa con el simulador, 39 líneas de log)
+  - Todas las líneas son JSON (formato ECS 8.11).
+  - Solo 4 eventos traen timestamp, correlation_id, event_type, status y resource_id:
+        PubSubMessageReceived, MedicationRequestAddressingReceived, ReferencesResolved,
+        MedicationRequestAddressingProcessingFinished.
+    Los 4 comparten el mismo correlation_id, así que se pueden seguir de principio a fin.
+  - El envío al Ministerio no tiene un evento estructurado propio (solo líneas de texto en JSON, sin event_type ni status).
+    El criterio cita como ejemplo "MedicationRequestAddressingSent".
+  - En el evento final, resource_id queda como "unknown".
+  - Los reintentos sí tienen evento estructurado (MinistrySendRetry, status RETRYING, con attempt, retry_delay_ms y retry_base_delay_ms),
+    pero ese evento no trae error_type. El evento final (MinistrySendFailed, status FAILED_RETRY_LIMIT) sí trae error_type TECHNICAL_ERROR.
+    El criterio del TC 1259013 pide "status RETRYING y error_type TECHNICAL_ERROR" en el log de reintento.
+  - El error de negocio (4xx del Ministerio) sí cumple: MinistrySendFailed con status FAILED y error_type BUSINESS_ERROR (TC 1259012, ya revisado).
+
+Qué necesitamos saber
+  a) ¿Qué etapas deben emitir un evento estructurado? El criterio dice "por ejemplo", y no tenemos claro si el envío exitoso al Ministerio es obligatorio.
+  b) ¿Por qué resource_id queda "unknown" al finalizar el proceso? ¿Es esperado?
+  c) ¿Tenemos acceso a la plataforma de observabilidad (Dynatrace) en QA para validar que los logs son consultables?
+  d) En cada reintento, ¿el evento MinistrySendRetry debe incluir error_type TECHNICAL_ERROR? Hoy solo lo trae el evento final.
+     ¿Basta con el evento final para cumplir el criterio, o hay que agregarlo al evento de reintento?
+
+TC que esperan esta respuesta
+  - TC 1259011 - Emitir logs estructurados y correlacionables ante operaciones exitosas del microservicio RDA-Medication
+  - TC 1359283 - Logs consultables en la plataforma de observabilidad, con correlación de eventos y datos suficientes para auditoría y monitoreo
+  - TC 1259012 - Registrar un log estructurado de error de negocio cuando el Ministerio rechaza el envío (depende también de la duda 1)
+  - TC 1259013 - Registrar logs de reintentos ante errores de infraestructura (5xx) y envío al gestor de errores (depende también de la duda 1)
+
+
+-----------------------------------------------------------------------------------------
+6) (MENOR) EN QUÉ PUNTO DEL BUNDLE REAL LLEGA EL GESTOR FARMACÉUTICO   (HT 1242641 - Resolver Referencias Organization desde el Bundle del RDA)
+-----------------------------------------------------------------------------------------
+Quién responde: Luis Rafael Vicent Echeverria (HT 1242641, Organizations desde el Bundle).
+
+Qué vimos
+  - Con el servicio real, el gestor farmacéutico sale siempre desacoplado (#GFA-860007336) porque el Bundle real no lo trae.
+  - Con un simulador cuyo Bundle sí lo enlaza, sale acoplado.
+
+Qué necesitamos saber
+  - ¿En qué parte del Bundle real llega el gestor farmacéutico (por ejemplo, dentro del recurso de la dispensación)?
+    No afecta a los casos de prueba actuales, solo queremos tenerlo claro.
+
+
+-----------------------------------------------------------------------------------------
+7) NO DIRECCIONAMIENTO: ESTADO EN EL MENSAJE A SALUDWEB Y PERSISTENCIA   (HT 1242766 - Flujo de Reporte de No Direccionamiento en el Store Intermedio FHIR)
+-----------------------------------------------------------------------------------------
+Quién responde: Jesús Daniel Diaz Tache (HT 1242766, No Direccionamiento).
+
+Qué vimos (simulador del Ministerio, paciente CC 1037600201, status stopped, doNotPerform = true, causa ND07)
+  - El micro procesa el No Direccionamiento por el mismo tópico de Pub/Sub y exige statusReason codificado
+    (sistema https://fhir.minsalud.gov.co/rda/CodeSystem/MipresCausasNoDireccionamiento).
+  - Con todas las referencias en el Bundle: mode=COUPLED, unresolvedReferences=[], el Ministerio responde 201 y se publica a SaludWeb
+    con "status=SUCCESS" (messageId 23851855935986250).
+  - Con referencias parciales (gestor y prescripción original sin resolver): mode=DECOUPLED, 201 y también "status=SUCCESS"
+    (messageId 23852168424245267).
+  - El cuerpo enviado al Ministerio trae doNotPerform: true, status: stopped y el código ND07.
+
+Qué necesitamos saber
+  a) El criterio pide que el mensaje a SaludWeb incluya el estado "enviado acoplado" o "enviado desacoplado". En el log solo vemos
+     "status=SUCCESS". ¿Ese texto va dentro del cuerpo del mensaje en la cola? ¿Con qué campo?
+  b) El criterio y la descripción de la HT dicen que el JSON se ingesta y se persiste en el Healthcare API. En el log no vemos ninguna línea
+     de persistencia. ¿Dónde se registra o cómo lo verificamos en QA?
+  c) El criterio ejemplifica la causa con "Paciente cambió de EPS". Solo hemos confirmado el código ND07 ("Prescripción anulada o sustituida").
+     ¿Cuál es el código del catálogo para "Paciente cambió de EPS"?
+  d) Para el escenario 3 (JSON inválido) el criterio habla de un error HTTP 4XX con un OperationOutcome. Nuestro flujo entra por Pub/Sub y no
+     recibe respuesta HTTP. ¿Cómo se envía un No Direccionamiento por la vía que devuelve el 4XX?
+
+TC que esperan esta respuesta
+  - TC 1259020 - Procesamiento exitoso de un evento de No Direccionamiento con referencias completas (envío acoplado)
+  - TC 1259022 - Procesamiento exitoso de un evento de No Direccionamiento con referencias parciales (envío desacoplado)
+  - TC 1259021 - Rechazo y registro en dead letter de un JSON FHIR de No Direccionamiento inválido
+
+
+-----------------------------------------------------------------------------------------
+8) ACTUALIZACIÓN 2026-12-23: PRUEBAS DEL ERROR DE NEGOCIO (400) CON EL BUCKET Y EL REINTENTO   (continúa la duda 1 y la duda 3)
+-----------------------------------------------------------------------------------------
+Quién responde: equipo de interoperabilidad (gestor de errores y bucket) y Jesús Daniel Diaz Tache (HT 1242767).
+
+Qué vimos hoy (servicio real, imagen del micro Beta-Estable-d9bbc87a..., pod único 2/2)
+  - Error de negocio (el Ministerio responde 400): el micro ya NO entra en bucle. 1 recepción, 0 NACK, 1 ACK.
+    Registra "Business rejection: report to error manager and notify SaludWeb" y envía el comando errores.recibidos a gestor-errores.
+    Corridas: MedicationRequest 3934eb09-73b7-4806-8de6-2319676057b9 (13:26:47 hora Colombia) y
+              MedicationRequest fe5dbe30-5a46-4db9-a737-dfafb1010cf4 (15:13:56 hora Colombia, messageId 23892452886772933).
+  - Primera corrida: interoperabilidad vio que el gestor intentó guardar el objeto 3934eb09-..._2026-12-23T18-26-47-866Z.json
+    en el bucket gcp-interoperabilidad-ws1-rda-medicamentos-deadletter y falló con "storage.objects.create denied".
+  - Segunda corrida: interoperabilidad indica que el componente no toma el nombre del bucket configurado en LAB (lo están revisando).
+  - Para el reintento: el proceso consulta el recurso en el store intermedio (gcp-relevant-ws1-RDAMedicamentos-R4) y luego lo envía al
+    Pub/Sub de reintentos. Los mensajes que QA publica directo al tópico NO pasan por el store, y según interoperabilidad
+    ese flujo no dispara el reintento.
+  - Del 22-dic (error técnico 503, imagen anterior): el gestor registró que no pudo interpretar errorPayload (CompleteErrorDto / entryPointInfo),
+    lo tomó como TECHNICAL por defecto y dejó step y component vacíos.
+
+Qué necesitamos saber
+  a) ¿Cuándo queda corregido el nombre del bucket y el permiso, para repetir el 400 y ver el objeto en el bucket?
+  b) Para probar el reintento ante errores 5xx, ¿cómo debe ingresar el MedicationRequest? ¿Hay que crearlo primero en el store intermedio
+     (para que el gestor lo encuentre) o existe otra forma de dispararlo en QA?
+  c) ¿Qué trae el cambio de la imagen d9bbc87a... respecto de cff47292...? Necesitamos saber contra qué versión validamos el Bug 1362871.
+  d) El gestor no pudo interpretar errorPayload (entryPointInfo) en la prueba del 503. ¿Es algo del micro o del gestor? ¿Ya está corregido?
+  e) El TC 1259023 y el criterio hablan de enviar a la DLQ y registrar en el log "el envío a la DLQ". El micro registra el envío al gestor de errores,
+     no una línea que diga DLQ. ¿Basta con la evidencia del gestor y el bucket para cerrar el caso?
+
+TC que esperan esta respuesta
+  - TC 1259023 - Envío inmediato a la DLQ cuando el Ministerio responde con un error de negocio (4xx)  (falta ver el objeto en el bucket)
+  - TC 1259024 - Envío a la DLQ tras agotar los reintentos por error de infraestructura (5xx)
+  - TC 1258906 - Enviar el mensaje al gestor de reintentos (DLQ) y registrar causa e intentos cuando se agotan los reintentos ante un error 5xx persistente
+  - Bug 1362871 (Reabierto) - falta validar el error técnico, el contenido del comando y el destino final
+    (resuelto el 28-dic: ver la duda 9)
+
+
+-----------------------------------------------------------------------------------------
+9) ACTUALIZACIÓN 2026-12-28: ERRORES TÉCNICOS (503, 500, TIMEOUT), REINTENTOS Y DESTINO FINAL   (continúa las dudas 1 y 3)
+-----------------------------------------------------------------------------------------
+Quién responde: Jesús Daniel Diaz Tache (HT 1242767), Jose Johuar Mosquera Ramirez (HT 1242648) y el equipo de interoperabilidad
+(gestor de errores y gestor de reintentos).
+
+Qué vimos hoy (imagen del micro Beta-Estable-d9bbc87a..., servicio del Ministerio simulado para los errores técnicos)
+  - Error de negocio (400): ya está resuelto. El objeto del 23-dic quedó en el bucket de deadletter
+    (34fa5edd-0666-467f-97bc-035ed31c5a06_2026-12-23T21-46-54-696Z.json). El TC 1259023 se cerró con esa evidencia.
+  - Errores técnicos (503 persistente, 500 persistente y timeout): el micro recibe el mensaje una sola vez, hace 4 envíos (el original y 3
+    reintentos), no hay NACK, no avisa a SaludWeb y deja en el log la causa y el número de intentos
+    ("Government retries exhausted ... reason=HTTP_503; attempts=4"). El gestor de errores lo recibe como TECHNICAL con el bundleId igual al id
+    del MedicationRequest y resourceType = MedicationRequest, y crea el registro en PENDING con retry_count 0. Step y component siguen vacíos.
+    El Bug 1362871 queda verificado con esto (comentado en Azure DevOps; el cambio de estado lo hace QA).
+  - Con la API del gestor de reintentos (POST .../scheduler-retries) disparamos la pasada sin esperar:
+      * Si el recurso NO está en el store (lo que QA publica directo al tópico): el store devuelve 404, el contador sube 1, 2 y 3 y el registro
+        queda en FAILED (visto con 503 y con 500; con timeout solo vimos la primera pasada).
+      * Si el recurso SÍ está en el store (MedicationRequest 594c3c72-a776-4fa0-97e2-b7d2bae7ca4e, que nos compartió interoperabilidad): el gestor
+        lo encuentra, lo republica, el micro lo reprocesa por la suscripción de reintentos, el Ministerio responde 201 y el registro queda en SENT.
+  - Un error técnico NO genera objeto en el bucket de deadletter. Solo el error de negocio lo genera.
+  - Las pasadas del gestor de reintentos no siempre fueron a :00 y :30. Hubo pasadas a las 19:46:58, 19:47:15 y 20:06:20 (UTC).
+  - Servicio real, sin cambios: el Ministerio sigue respondiendo 400 err-000 ("Los recursos: Composition/<id>. No tienen 'identifier' y/o 'display'").
+    Hoy el micro encontró el Composition (status=FOUND) y reportó compositionMissingFields=[Composition.identifier.value], y aun así envió en
+    modo DECOUPLED. Mensaje 24015594165283222, MedicationRequest fd0aac30-080c-4fa3-9dc2-70775cd7b2b0.
+
+Qué necesitamos saber
+  a) ¿Un error técnico (5xx o timeout) con los reintentos agotados debe terminar también en la DLQ (bucket) o es correcto que quede en FAILED en
+     la tabla de control de reintentos? El criterio de la HT 1242767 (escenario 2) dice DLQ. Si el diseño correcto es el segundo, ¿ajustamos el criterio?
+  b) ¿Qué pasa con un registro en FAILED? ¿Alguien lo atiende (alerta, reproceso manual, otra cola)? Hoy no vimos ningún destino posterior.
+  c) ¿Cada cuánto corre el gestor de reintentos y qué lo dispara? Nos dijeron cada 5 minutos y vimos pasadas cada 30 y otras fuera de ese ritmo.
+  d) El máximo de 3 reintentos, ¿es fijo o configurable, y cuenta también cada republicación (SENT que vuelve a PENDING)?
+  e) Para probar "falla dos pasadas del reintento y pasa a la tercera" necesitamos un recurso en el store con el contador en 0.
+     ¿Pueden cargar otro o reiniciar el registro de 594c3c72?
+  f) err-000 con el Composition sin identifier.value: ¿es lo esperado que el micro lo envíe así y en modo DECOUPLED, o hace falta otro ajuste
+     en el micro (o en el dato del Composition del sandbox)?
+  g) La apikey de la API de reintentos se compartió por chat. ¿Se puede rotar, o no importa en QA?
+
+TC y HT que esperan esta respuesta
+  - TC 1259024 - Envío a la DLQ tras agotar los reintentos por error de infraestructura (5xx)  (depende de a y b)
+  - HT 1242767 - Ajuste a envio de errores a Gestor de errores para DeadLetter  (criterio del escenario 2, depende de a)
+  - HT 1242648 - Implementar reenvío de datos para errores 5xx  (en Impedimento hasta definir a y b)
+
+
+10) ACTUALIZACIÓN 2026-12-29: CRITERIOS NUEVOS DE LA HT 1242767 Y CONTENIDO DEL OBJETO EN LA DLQ   (continúa las dudas 3 y 9)
+-----------------------------------------------------------------------------------------
+Quién responde: Jesús Daniel Diaz Tache (HT 1242767) y el equipo de interoperabilidad (gestor de errores).
+
+Qué cambió hoy
+  - Los criterios de la HT 1242767 - Ajuste a envio de errores a Gestor de errores para DeadLetter se ajustaron y quedaron con 2 escenarios
+    (error de negocio 4xx a la DLQ, y almacenamiento de la DLQ). El escenario de errores 5xx a la DLQ ya no está.
+    Con eso queda respondida la duda 9 a): un 5xx agotado NO va a la DLQ en esta HT.
+  - El escenario 2 ahora dice que la DLQ almacena "los mensajes de los errores con el id del recurso, según la configuración del gestor de reintentos".
+  - Con eso en QA: TC 1259024 cerrado como "no aplica", TC 1259025 refinado, ejecutado y cerrado (3 objetos en el bucket), la HT 1242767 pasó
+    a En pruebas con sus 3 TC cerrados.
+
+Qué vimos al abrir los objetos del bucket (gcp-interoperabilidad-ws1-rda-medicamentos-deadletter-qa, solo lectura)
+  - Hay 3 objetos, uno por cada error 400 de negocio que publicó QA: 34fa5edd-... (23-dic), 0530df57-... y fd0aac30-... (28-dic).
+  - Nombre "<id>_<fecha>.json". Claves del JSON: message, issues, metadata (con bundleId = id del MedicationRequest), origin, correlationId y dateTime.
+    issues viene con tipo BUSINESS. El message trae la respuesta del Ministerio.
+  - El objeto NO trae el MedicationRequestAddressing original (sin resourceType, paciente ni medicamento). Solo lo referencia por el bundleId.
+
+Qué necesitamos saber
+  a) El escenario 1 de la HT 1242767 sigue diciendo que "el MedicationRequestAddressing original debe ser enviado a la DLQ". Con el escenario 2 nuevo
+     (errores con el id del recurso), ¿es lo esperado que el objeto guarde solo el error y el id, y el original se recupere del store por ese id?
+     Si el original debe ir en el objeto, hace falta un ajuste y se reabre el TC 1259023.
+  b) ¿El bucket de la DLQ sale de la configuración del gestor de reintentos? QA no la puede ver; solo comprobó que el bucket existe y recibe objetos.
+  c) Siguen abiertas las dudas 9 b) a g) (destino de un registro en FAILED, frecuencia del gestor de reintentos, máximo de reintentos, recurso en el
+     store con contador en 0, err-000 con el Composition sin identifier.value, rotación de la apikey de la API de reintentos).
+
+
+-----------------------------------------------------------------------------------------
+ESTADO ACTUAL EN AZURE DEVOPS (para contexto, al 2026-12-29)
+-----------------------------------------------------------------------------------------
+  En pruebas, con todos sus TC cerrados (listas para el PO):
+    - HT 1242647 - Identificar y Procesar Mensajes de Error y Notificarlos Vía Rabbit
+    - HT 1242648 - Implementar reenvío de datos para errores 5xx
+    - HT 1242767 - Ajuste a envio de errores a Gestor de errores para DeadLetter
+  En Impedimento (esperan al equipo de desarrollo: contrato del mensaje, cola, acoplado/desacoplado):
+    - HT 1242766 - Flujo de Reporte de No Direccionamiento en el Store Intermedio FHIR
+    - HT 1309756 - Implementación de envío de respuesta a SaludWeb
+  TC de la HT 1242767:
+    - TC 1259023 - Envío inmediato a la DLQ cuando el Ministerio responde con un error de negocio (4xx)  (Cerrado; queda la duda 10 a)
+    - TC 1259024 - Envío a la DLQ tras agotar los reintentos por error de infraestructura (5xx)  (Cerrado, no aplica)
+    - TC 1259025 - Almacenamiento de los mensajes de error con el id del recurso en la Dead Letter Queue  (Cerrado)
+  Bug 1362871 - el mensaje se reentrega en bucle cuando falla el envío al gestor de errores: Cerrado.

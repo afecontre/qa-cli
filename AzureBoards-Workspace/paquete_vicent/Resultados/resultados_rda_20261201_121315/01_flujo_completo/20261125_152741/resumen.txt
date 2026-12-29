@@ -1,0 +1,23 @@
+
+=== messageId 23614722241916486 ===
+  [Flujo  ] recibido                 observado   suscripcion=rda-fhir-medication-routing-sub
+  [Flujo  ] normalizado              observado   
+  [1242639] consulta_composition     observado   eapb=EPS010, tipo=CC, valor=1037600201
+  [1242639] seleccion_composition    observado   candidatos=2, seleccionado=e5f1ee9d-a39b-4b48-96bf-e9170dddcbae
+  [1242639] composition_fallo        NO APARECE  
+  [1242639] composition_resuelto     observado   status=FOUND, composition=e5f1ee9d-a39b-4b48-96bf-e9170dddcbae
+  [1242639] detalle_composition      observado   composition=e5f1ee9d-a39b-4b48-96bf-e9170dddcbae, documento=true
+  [1242639] detalle_parcial          observado   
+  [1242640] patient                  observado   patient=8b3fe2ea-fc0f-798f-ba6e-267f029e973e
+  [1242641] organization             observado   EAPB=COUPLED Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687, CARE_DELIVERY_ORGANIZATION=DECOUPLED #0500104259, PHARMACY=DECOUPLED #GFA-860007336, bundleAvailable=true
+  [1242643] practitioner             observado   practitioner=edf0e204-c48a-439b-4af1-9450695e52d4
+  [Otro   ] encounter                observado   encounter=e5f1ee9d-a39b-4b48-96bf-e9170dddcbae
+  [Otro   ] prescripcion_original    observado   
+  [Flujo  ] construido               observado   modo=DECOUPLED
+  [Flujo  ] envio_gobierno           observado   modo=DECOUPLED, ruta=/interoperability/v1/medication/addressing
+  [Flujo  ] respuesta_gobierno       NO APARECE  
+  [Flujo  ] notifica_saludweb        observado   resultado=SENT
+  [Flujo  ] publicado_fallidos       NO APARECE  
+  [Flujo  ] ack                      observado   
+  [aviso ] da-medications] [sub-subscriber1] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #0500104259
+  [aviso ] medications] [sub-subscriber1] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #GFA-860007336

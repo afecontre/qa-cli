@@ -1,0 +1,656 @@
+
+======================================================================
+#935207 [Historia] HU - Carga de contrato nuevo en SIIFA
+======================================================================
+Como analista funcional 
+Realizar pruebas de un contrato nuevo  
+para entregar los datos solicitados por el ente
+
+======================================================================
+#935357 [Historia] HU - Carga de contrato modificación en SIIFA con información de Convenios EPS y ARIBA
+======================================================================
+Como analista funcional 
+Realizar pruebas de modificaciones para  un contrato existente, 
+para entregar los datos solciitados por el ente
+
+======================================================================
+#935633 [Historia técnica] HT - Creación del modelo de base de datos
+======================================================================
+Como analista de datos
+ 
+
+Quiero crear un modelo de base de datos
+
+Para estructurar adecuadamente la información del sistema y facilitar su consulta, análisis mantenimiento desde una perspectiva funcional y de cumplimiento SOX
+
+======================================================================
+#948449 [Historia técnica] Configuración de Cimientos - Diseño y Población de la Base de Datos de Homologación de Contratos
+======================================================================
+Como desarrollador del microservicio integrador-siifa,
+ 
+ 
+ 
+quiero disponer de una tabla relacional en Cloud SQL, poblada y mantenida por el Ingeniero de Datos, que contenga el mapeo de identificadores de contrato entre los sistemas de origen (ARIBA, Convenios, SIGAL) y el sistema destino (CUCON de SIIFA),
+para que el microservicio pueda realizar búsquedas eficientes y enriquecer los datos de un contrato con sus respectivos IDs en otros sistemas, asegurando la correcta vinculación de la información a lo largo de todo el flujo de integración. 
+Tareas Sugeridas: 
+- Análisis y Diseño del Modelo:- Recibir y analizar la estructura del archivo Excel/CSV proporcionado por el área de Negocio. 
+- Diseñar el esquema de la tabla contract_homologation. Se sugiere la siguiente estructura mínima:
+- id_siifa (VARCHAR, Indexed, NULL por defecto hasta ser actualizado por el microservicio del integrador) 
+- id_ariba (VARCHAR, Indexed, puede ser NULL) 
+- id_convenios (VARCHAR, Indexed, puede ser NULL) 
+- created_at (TIMESTAMP) 
+- updated_at (TIMESTAMP) 
+  
+- Definir e implementar un modelo similar para las demás tablas de homologación necesarias (ej. municipios, agrupadores, etc.). 
+  
+- Creación del Schema:- Escribir el script DDL (Data Definition Language) en SQL para crear la tabla contract_homologation y otras tablas de homologación en la instancia de Cloud SQL. 
+- Aplicar restricciones (constraints) como UNIQUE en las combinaciones de IDs relevantes para garantizar la integridad de los datos. 
+  
+- Desarrollo del Script de Ingesta:- Crear un script (ej. en Python usando Pandas y SQLAlchemy) que sea capaz de:
+- Leer el archivo Excel/CSV. 
+- Limpiar y transformar los datos (ej. quitar espacios, manejar valores nulos). 
+- Conectarse a la instancia de Cloud SQL. 
+- Poblar la tabla contract_homologation con la información del archivo. 
+  
+  
+- Ejecución y Verificación:- Ejecutar el script DDL en la base de datos db_siifa_integrator del entorno DEV. 
+- Ejecutar el script de ingesta pa
+
+======================================================================
+#948452 [Historia técnica] MVP - Flujo Principal - Creación del Endpoint de Inicio para el Proceso Semanal de Integración
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar y exponer un endpoint REST seguro (ej. POST /jobs/start-process) en el microservicio,
+para que GCP Scheduler pueda invocarlo a través de Apigee y así disparar de forma controlada y asíncrona el inicio del proceso semanal de consulta de contratos modificados. 
+Tareas Sugeridas: 
+- Creación del Controlador:- Crear un @RestController en Spring Boot (ej. JobController.java) para gestionar las operaciones relacionadas con los trabajos de integración. 
+  
+- Implementación del Endpoint:- Dentro del controlador, implementar un método que escuche en la ruta POST /jobs/start-process. 
+- Este método debe ser ligero y su única responsabilidad es delegar la ejecución a una capa de servicio. 
+  
+- Creación del Servicio de Orquestación:- Crear un @Service (ej. JobOrchestrationService.java). 
+- Crear un método público en este servicio (ej. startWeeklyProcess()) que será llamado por el controlador. 
+  
+- Implementación de Asincronía:- Anotar el método startWeeklyProcess() con @Async para que se ejecute en un hilo separado. Esto permitirá que el endpoint del controlador devuelva una respuesta inmediata (202 Accepted) sin esperar a que todo el proceso de consulta finalice. 
+- Asegurar que la configuración @EnableAsync esté presente en la aplicación principal de Spring Boot. 
+  
+- Lógica de Inicio del Proceso (Stub Inicial):- Dentro del método asíncrono, inyectar y llamar a los servicios (aún por crear) que se encargarán de consultar las APIs de ARIBA y Convenios. En esta fase inicial, pueden ser simplemente stubs que registren un log: "Iniciando consulta de ARIBA..." y "Iniciando consulta de Convenios...". 
+  
+- Seguridad del Endpoint:- Implementar un mecanismo de seguridad simple pero efectivo, como la validación de un API Key (token estático) en la cabecera de la petición (ej. X-API-KEY). Esto se puede lograr con un HandlerInterceptorAdapter de Spring. Si la clave no es válida, se debe rechazar la petición. 
+  
+- Pruebas Un
+
+======================================================================
+#948453 [Historia técnica] MVP - Flujo Principal - Implementación del Conector a ARIBA y Publicación de Contratos Modificados
+======================================================================
+Como desarrollador del microservicio integrador-siifa,
+ 
+quiero implementar un cliente robusto que consulte la API de ARIBA para obtener los contratos modificados en los últimos 7 días (variable de entorno) y publicar el payload completo de cada contrato como un mensaje individual en RabbitMQ,
+para desacoplar la extracción de datos del procesamiento, crear una cola de trabajo resiliente y establecer la base de nuestro pipeline de integración de datos event-driven. 
+Tareas Sugeridas: 
+- Configuración del Módulo:- En application-dev.yml, añadir las propiedades para la API de ARIBA (URL base, credenciales/API key) y la configuración del exchange y routing key para RabbitMQ (ej. exchange: siifa.exchange, routing-key: ariba.contract.modified). 
+  
+- Creación del Cliente ARIBA:- Crear un nuevo @Service en Spring Boot, AribaApiClient.java. 
+- Utilizar WebClient para construir el cliente HTTP no bloqueante. 
+- Implementar un método getModifiedContracts() que calcule la fecha (hoy - 7 días) y la formatee correctamente para el filtro de la API de ARIBA. 
+- Implementar la lógica de paginación: El cliente debe ser capaz de detectar si la respuesta de ARIBA contiene más páginas y realizar llamadas subsecuentes hasta obtener todos los registros. 
+  
+- Creación del Servicio de Publicación:- Crear un nuevo @Service, RabbitMqPublisherService.java. 
+- Inyectar el RabbitTemplate de Spring AMQP. 
+- Crear un método publishContract(String contractPayload) que reciba el JSON del contrato y lo envíe al exchange configurado con el routing key apropiado. 
+  
+- Orquestación en el Job:- Modificar el JobOrchestrationService (creado en HT 2.1). 
+- Dentro del método @Async, invocar aribaApiClient.getModifiedContracts(). 
+- Iterar sobre la lista de contratos recibidos y, por cada uno, invocar rabbitMqPublisherService.publishContract(). 
+  
+- Manejo de Errores y Logging:- Implementar un manejo de excepciones robusto alrededor de la llamada a la API de ARIBA. Si la API falla (errores 5xx, timeouts),
+
+======================================================================
+#948454 [Historia técnica] MVP - Flujo Principal - Implementación del Consumidor de Contratos para Enriquecimiento y Transformación a Modelo Canónico
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar un consumidor que procese activamente (modo PULL) los mensajes de la cola de contratos de ARIBA, enriquezca la información con datos de Convenios utilizando la tabla de homologación y transforme el resultado en un objeto de dominio unificado (Canónico),
+para centralizar la lógica de negocio, crear una representación completa y estandarizada del contrato y prepararlo de forma fiable para la siguiente fase del pipeline (comparación y envío a SIIFA). 
+Tareas Sugeridas: 
+- Creación de los DTOs y el Modelo Canónico:- Crear los POJOs (Plain Old Java Objects) para deserializar los payloads: AribaContractDto.java y ConveniosContractDto.java. 
+- Crear el POJO de destino: CanonicalContract.java. Este objeto representará la fusión de los datos de ARIBA y Convenios, y será el modelo de dominio interno. 
+  
+- Implementación del Consumidor PULL:- Crear un @Service, AribaContractConsumerService.java, que no sea un listener pasivo. 
+- Implementar un método (ej. processNextBatch()) que use RabbitTemplate.receive() o una abstracción de Reactive Commons en un bucle para consumir activamente un lote de mensajes de la cola contratos.modificados.ariba. 
+- Este servicio será invocado periódicamente por un @Scheduled de Spring o por un trigger interno. 
+  
+- Implementación del Cliente de Convenios:- Crear un nuevo @Service, ConveniosApiClient.java, que utilice WebClient para consumir la API de Convenios. 
+- Implementar un método getContractDetailsById(String convenioId). 
+  
+- Lógica de Orquestación y Enriquecimiento:- Dentro del AribaContractConsumerService, para cada mensaje consumido:
+- Deserializar el payload JSON a un objeto AribaContractDto. 
+- Extraer el ariba_id. 
+- Utilizar el ContractHomologationRepository (creado en HT 1.4) para buscar el convenios_id correspondiente: repository.findByAribaId(ariba_id). 
+- Manejo de Errores #1: Si no se encuentra el homólogo, registrar un error de negocio [BUSINESS] y mover el mensaje a
+
+======================================================================
+#948455 [Historia técnica] MVP - Flujo Principal - Implementación del Servicio de Detección de Cambios (Diffing) contra Firestore
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar un servicio que reciba un objeto de contrato canónico y lo compare con la última versión registrada en Firestore,
+para determinar de manera precisa si el contrato es nuevo o si existen cambios en alguno de sus módulos principales (detalle, medicamentos, procedimientos, etc.), generando un objeto de "diferencias" que guiará la lógica de envío a SIIFA. 
+Tareas Sugeridas: 
+- Creación del Servicio y Clases de Soporte:- Crear un nuevo @Service, SifaDiffingService.java. 
+- Implementar un método principal, detectChanges(CanonicalContract currentContract). 
+- Crear un POJO (Plain Old Java Object) ChangeDetectionResult.java para encapsular el resultado. Este objeto debe tener un estado (ej. NEW, CHANGED, UNCHANGED) y un mapa de booleanos para los módulos: Map<String, Boolean> changedModules. 
+  
+- Lógica de Consulta a Firestore:- Dentro del servicio, utilizar el SDK de Google Cloud para Java para consultar la colección de Firestore donde se almacenan los contratos. 
+- La consulta debe basarse en un identificador único del contrato (ej. ariba_id o convenios_id). 
+- Caso 1 (Contrato Nuevo): Si la consulta no devuelve ningún documento, el método debe retornar inmediatamente un ChangeDetectionResult con estado NEW. 
+  
+- Implementación de la Lógica de Comparación (Diffing):- Caso 2 (Contrato Existente): Si se encuentra un documento en Firestore:
+- Deserializar el JSON almacenado en un objeto CanonicalContract que represente la versión "anterior". 
+- Implementar una lógica de comparación módulo por módulo. Se recomienda usar una librería como JaVers o Java-Object-Diff para simplificar esta tarea y hacerla más mantenible. 
+- Comparar currentContract.getDetalle() con previousContract.getDetalle(). Si hay diferencias, establecer changedModules.put("detalleContrato", true). 
+- Comparar la lista de medicamentos, procedimientos, etc. Si hay diferencias, establecer los flags correspondientes. 
+  
+  
+- Generación del Resultado:-
+
+======================================================================
+#948456 [Historia técnica] MVP - Flujo Principal - Implementación del Servicio de Reporte y Persistencia de Contratos en SIIFA [API - Contrato]
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero implementar un servicio que, basado en el resultado de la detección de cambios, orqueste las llamadas a las APIs de SIIFA para crear o actualizar un contrato, y posteriormente, persista de forma transaccional el estado final en Firestore y Cloud SQL,
+para asegurar que la información en SIIFA esté siempre sincronizada, mantener un registro de auditoría fiable de lo que se ha enviado y actualizar nuestro sistema de homologación con el identificador único del contrato (CUCON). 
+
+ 
+APIs a Intervenir de SIIFA: 
+- Contrato. 
+- Población. 
+- Cambio de estado para validación del prestador. 
+  
+Tareas Sugeridas: 
+- Creación del Servicio de Reporte:- Crear un nuevo @Service, SifaReportingService.java. 
+- Implementar un método principal reportContract(CanonicalContract contract, ChangeDetectionResult changes). 
+  
+- Implementación del Cliente API de SIIFA:- Crear un @Service, SifaApiClient.java, que utilice WebClient para interactuar con las APIs de SIIFA. 
+- Implementar un método createContract(SifaContractPayload payload) que llame al endpoint POST /contratos. 
+- Implementar métodos para las actualizaciones, ej. updateContractDetails(String cucon, SifaDetailPayload payload) que llame a PUT /contratos/{cucon}/detalle. 
+- Implementar métodos para los demás módulos (updateMedicamentos, updateProcedimientos, etc.). 
+  
+- Lógica de Orquestación (Flujo Principal):- Dentro de reportContract:
+- Caso NEW: Invocar sifaApiClient.createContract(). Si tiene éxito, obtener el CUCON de la respuesta. 
+- Caso CHANGED: Iterar sobre el mapa changes.getChangedModules(). Si detalleContrato es true, invocar sifaApiClient.updateContractDetails(). Si medicamentos es true, invocar sifaApiClient.updateMedicamentos(), y así sucesivamente. 
+- Caso UNCHANGED: No realizar ninguna acción y registrar un log de negocio. 
+  
+  
+- Implementación de la Persistencia Post-Reporte:- Crear un @Service, PersistenceService.java. 
+- Implementar un método @Transactiona
+
+======================================================================
+#948458 [Historia técnica] MVP - Flujo Principal - Implementación del Módulo de Homologación de Datos Maestros
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+ 
+ 
+quiero implementar un flujo de datos de homologación centralizado que traduzca los códigos de datos maestros de los sistemas de origen (ARIBA, Convenios, TERADATA) a los códigos estandarizados que requiere la API de SIIFA,
+para asegurar que los datos enviados cumplan con el formato esperado, prevenir errores de negocio por "valor no válido" y mantener la lógica de mapeo desacoplada, escalable y fácil de actualizar. 
+Tareas Sugeridas: 
+- Diseño de las Tablas de Homologación (Responsabilidad del Ingeniero de Datos):- Diseñar y crear en Cloud SQL las tablas necesarias para los mapeos. Ejemplo:
+- tb_municipios: id, source_code, siifa_code, description. 
+- mapping_groupers: id, source_system, source_code, siifa_code, description. 
+  
+- Trabajar con el área de Negocio y el Ingeniero de Datos para poblar estas tablas con los valores iniciales conocidos. 
+  
+- Creación de Entidades y Repositorios JPA:- En el microservicio Java, crear las entidades JPA (@Entity) para cada tabla de mapeo (ej. MunicipalityMapping.java, GrouperMapping.java). 
+- Implementar los JpaRepository correspondientes para poder consultar estas tablas de forma eficiente. 
+  
+- Implementación del Servicio de Homologación:- Crear un nuevo @Service, HomologationService.java. 
+- Implementar métodos específicos para cada tipo de dato, por ejemplo:
+- getSiifaMunicipalityCode(String sourceSystem, String sourceCode) 
+- getSiifaGrouperCode(String sourceSystem, String sourceCode) 
+  
+  
+- Implementación de Estrategia de Caché:- Para optimizar el rendimiento y no sobrecargar la base de datos, implementar una caché en el HomologationService. 
+- Anotar los métodos de consulta con @Cacheable("nombreDeCache") de Spring Cache. 
+- Configurar un proveedor de caché como Caffeine (en memoria, ideal para empezar) en el pom.xml y habilitar @EnableCaching en la aplicación. 
+  
+- Manejo de Homologaciones No Encontradas:- Dentro de cada método del servicio, si una consulta a la base 
+
+======================================================================
+#948460 [Historia técnica] MVP - Flujo Principal - Implementación de Logging Estructurado para Trazabilidad y Diagnóstico de Errores
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar una estrategia de logging estructurado y semántico a lo largo de todo el microservicio, utilizando las utilidades del arquetipo COCO para diferenciar entre logs de negocio (Business) y técnicos (Technical),
+para proveer una trazabilidad completa del ciclo de vida de cada contrato, facilitar el diagnóstico rápido de fallos y generar alertas claras que permitan tanto al equipo técnico como al área funcional actuar de manera oportuna. 
+Tareas Sugeridas: 
+- Revisión y Configuración del Arquetipo (COCO):- Identificar la clase de utilidad proporcionada por COCO para el logging (ej. SuraLogger.java). 
+- Confirmar que la configuración de logback-spring.xml esté preparada para emitir JSON estructurado, lo cual es nativamente interpretado por Cloud Logging. 
+  
+- Instrumentación de Logs en el Flujo Principal:- Inicio del Job: Registrar un log [INFO] [BUSINESS] al inicio del proceso semanal, incluyendo un jobId. 
+- Consulta a Fuentes: Registrar un log [INFO] [BUSINESS] antes de consultar ARIBA y Convenios, y otro al finalizar, indicando la cantidad de contratos encontrados. 
+- Publicación en Cola: Por cada contrato publicado en RabbitMQ, registrar un log [DEBUG] [TECHNICAL] con el ID del contrato. 
+- Consumo de Cola: Al consumir un mensaje, registrar un log [INFO] [TECHNICAL] con el messageId de RabbitMQ y el ID del contrato, creando una traza clara. 
+  
+- Implementación de Logs para Errores de Negocio (BUSINESS):- Fallo de Homologación: En el HomologationService, al no encontrar un mapeo, registrar un log [WARN] [BUSINESS] con detalles: HomologationNotFound: Type='municipality', SourceSystem='ARIBA', SourceCode='10'. 
+- Dato Faltante: Si en la transformación se detecta que falta un campo obligatorio (ej. NIT del contratista), registrar un log [WARN] [BUSINESS] con DataValidationFailed: ContractId='AR-123', MissingField='nit_contratista'. 
+- Rechazo de SIIFA: Si la API de SIIFA devuelve un error 4xx, capturar la respu
+
+======================================================================
+#948462 [Historia técnica] Flujos Adicionales y Carga Inicial - Habilitación del Flujo de Integración para Contratos Originados en Convenios
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero extender el proceso de inicio semanal para que, además de ARIBA, consulte la API de Convenios en busca de contratos modificados y los publique en una cola dedicada de RabbitMQ, implementando un consumidor que enriquezca esta información con datos de ARIBA,
+para asegurar que el microservicio procese de manera integral los contratos originados en ambas plataformas, manteniendo los flujos desacoplados y permitiendo un manejo diferenciado pero consistente. 
+Tareas Sugeridas: 
+- Configuración del Módulo:- En application-dev.yml, añadir un nuevo routing key para los contratos de Convenios (ej. convenios.contract.modified). 
+  
+- Extensión del Servicio de Orquestación (JobOrchestrationService):- Modificar el método @Async startWeeklyProcess() para que, después de invocar al cliente de ARIBA, invoque al ConveniosApiClient.getModifiedContracts(). 
+- Por cada contrato de Convenios, publicarlo en RabbitMQ usando el nuevo routing key (convenios.contract.modified). 
+  
+- Creación del Consumidor Específico para Convenios:- Crear un nuevo servicio consumidor, ConveniosContractConsumerService.java. 
+- Implementar un listener (@RabbitListener) que escuche en una nueva cola asociada al routing key convenios.contract.modified. 
+  
+- Implementación de la Lógica de Enriquecimiento Inverso:- Dentro del ConveniosContractConsumerService, para cada mensaje consumido:
+- Deserializar el payload a un objeto ConveniosContractDto. 
+- Extraer el convenios_id. 
+- Utilizar el ContractHomologationRepository para buscar el ariba_id correspondiente: repository.findByConveniosId(convenios_id). 
+- Manejo de Errores: Si no se encuentra el homólogo o el ariba_id es nulo, registrar un error [BUSINESS] y mover el mensaje a la DLQ de Convenios. 
+- Si se encuentra, invocar al AribaApiClient para obtener los detalles del contrato de ARIBA usando el ariba_id. 
+  
+  
+- Reutilización de la Lógica de Transformación:- Una vez obtenidos el ConveniosContractDto (del men
+
+======================================================================
+#948467 [Historia técnica] Flujos Adicionales y Carga Inicial - Implementación del Endpoint para la Carga Masiva y Asíncrona de Contratos
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar un endpoint REST asíncrono (POST /jobs/start-bulk-load) que reciba una lista de identificadores de contrato (tanto de ARIBA como de Convenios) y orqueste su procesamiento,
+para habilitar la carga masiva inicial del negocio de forma controlada, trazable y sin bloquear al sistema cliente, reutilizando de manera eficiente el pipeline de procesamiento individual ya existente. 
+Tareas Sugeridas: 
+- Diseño de la Entidad y Repositorio de Trabajos:- Crear una nueva tabla en Cloud SQL bulk_load_jobs con campos como job_id (UUID, PK), status ('PENDING', 'IN_PROGRESS', 'COMPLETED', 'FAILED'), total_contracts, processed_count, success_count, failure_count, created_at, completed_at. 
+- Implementar la entidad JPA correspondiente (BulkLoadJob.java) y su JpaRepository. 
+  
+- Definición del Contrato de la API:- Crear los DTOs para la solicitud y la respuesta. BulkLoadRequest.java podría contener una lista de ContractIdentifier objects, donde cada objeto tiene String idType ('ARIBA' o 'CONVENIOS') y String idValue. BulkLoadResponse.java contendrá el jobId generado. 
+  
+- Implementación del Endpoint del Controlador:- Crear un método en JobController.java que escuche en POST /jobs/start-bulk-load y valide el cuerpo de la solicitud. 
+- El controlador debe delegar inmediatamente la lógica a un servicio asíncrono y retornar un 202 Accepted con el jobId. 
+  
+- Desarrollo del Servicio de Orquestación de Carga Masiva:- Crear un @Service, BulkLoadService.java. 
+- Implementar un método @Async processBulkLoad(List<ContractIdentifier> identifiers, UUID jobId). 
+- Dentro de este método:
+- Actualizar el estado del BulkLoadJob en la BD a 'IN_PROGRESS'. 
+- Iterar sobre la lista de ContractIdentifier. 
+- Para cada identificador, determinar si es de 'ARIBA' o 'CONVENIOS' y publicar el payload (con el ID del contrato y el jobId padre en las cabeceras del mensaje) a la cola de RabbitMQ correspondiente (ariba.contract.modified o convenios.contra
+
+======================================================================
+#948491 [Historia técnica] Descartada - Flujos Adicionales y Carga Inicial - Implementación de un Patrón de Reintentos Desacoplado para Fallos Técnicos Transitorios
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero implementar una estrategia de reintentos resiliente y desacoplada utilizando la topología de RabbitMQ (colas de reintento y Dead Letter Exchanges),
+para manejar fallos técnicos transitorios (ej. errores 5xx de la API de SIIFA) sin perder mensajes, evitando bloqueos en el procesamiento y asegurando que un contrato eventualmente se procese o se escale para intervención manual tras fallos persistentes. 
+Tareas Sugeridas: 
+- Diseño de la Topología en RabbitMQ (Revisión Técnica):- Definir la topología en un diagrama. Incluirá:
+- siifa.exchange (Exchange principal). 
+- process.contract.queue (Cola principal de procesamiento). 
+- retry.exchange (Un DLX para los mensajes fallidos). 
+- retry.1m.queue (Cola de reintento con TTL de 1 minuto, que re-enruta a la cola principal). 
+- retry.5m.queue (Cola de reintento con TTL de 5 minutos, que re-enruta a la cola principal). 
+- error.exchange (Un DLX para errores finales). 
+- error.queue (Cola final para mensajes que agotaron sus reintentos o tuvieron errores de negocio). 
+  
+  
+- Diferenciación de Excepciones:- En el SifaApiClient, modificar la lógica de manejo de errores para que, en lugar de una excepción genérica, lance una excepción personalizada SifaTransientException cuando se recibe un código de estado 5xx. Esto es crucial para que el consumidor sepa cuándo debe reintentar. 
+  
+- Modificación de los Consumidores (Ariba/ConveniosContractConsumerService):- Envolver la lógica de procesamiento principal en un bloque try-catch. 
+- En el catch, si la excepción es SifaTransientException:
+- Leer una cabecera personalizada del mensaje, ej. x-retry-count. 
+- Si no existe, establecerla a 1. Si existe, incrementarla. 
+- Comparar el retry-count con un máximo configurable (ej. 3). 
+- Si retry-count < maxRetries, publicar el mensaje en retry.exchange con un routing key que lo dirija a la cola de reintento adecuada (ej. retry.1m para el primer intento, retry.5m para el segundo). 
+- Si retry
+
+======================================================================
+#948495 [Historia técnica] Descartada - Flujos Adicionales y Carga Inicial - Establecimiento y Cumplimiento de Cobertura de Pruebas Unitarias del 80%
+======================================================================
+Como desarrollador del equipo integrador-siifa,
+quiero instrumentar el proyecto con un conjunto exhaustivo de pruebas unitarias y configurar la herramienta de Jacoco para medir y exigir una cobertura de código de al menos el 80% en cada módulo,
+para garantizar la calidad, estabilidad y mantenibilidad del código, prevenir la introducción de regresiones y facilitar futuras modificaciones y refactorizaciones con un alto grado de confianza. 
+Tareas Sugeridas: 
+- Configuración de Jacoco en Maven:- Modificar el archivo pom.xml para añadir el plugin de Jacoco (jacoco-maven-plugin). 
+- Configurar el goal check del plugin para que se ejecute durante la fase verify del ciclo de vida de Maven. 
+- Establecer las reglas de cobertura: configurar el plugin para que falle el build si la cobertura de líneas (LINE) o de ramas (BRANCH) es inferior a 0.80 (80%). 
+  
+- Desarrollo de Pruebas Unitarias para la Capa de Servicios:- Para cada @Service (ej. SifaReportingService, HomologationService), crear su clase de prueba correspondiente. 
+- Utilizar Mockito para mockear las dependencias externas (otros servicios, repositorios, API clients) y así aislar la lógica de negocio del servicio que se está probando. 
+- Crear casos de prueba para cada método público, cubriendo tanto los caminos felices como los casos de error (excepciones, valores nulos, etc.). 
+  
+- Desarrollo de Pruebas para la Capa de Controladores:- Para cada @RestController, crear su clase de prueba. 
+- Utilizar MockMvc para realizar peticiones HTTP simuladas a los endpoints. 
+- Verificar los códigos de estado de respuesta (200, 202, 400, 401), las cabeceras y el cuerpo de la respuesta JSON. 
+- Mockear los servicios de la capa de negocio para aislar la lógica del controlador. 
+  
+- Desarrollo de Pruebas para la Capa de Mapeo/Transformación:- Para los componentes de mapeo (ej. ContractMapper), crear pruebas unitarias que validen la correcta transformación de los objetos de origen (DTOs) al objeto de destino (Canónico/Payload). 
+
+======================================================================
+#948496 [Historia técnica] Descartada - Flujos Adicionales y Carga Inicial - Desarrollo de un Conjunto de Pruebas de Integración para Flujos Críticos del integrador-siifa
+======================================================================
+Como miembro del equipo de calidad (QA),
+quiero diseñar y desarrollar un conjunto de pruebas de integración automatizadas que validen la colaboración entre el microservicio y sus dependencias (Cloud SQL, RabbitMQ, Firestore) y que simulen las APIs externas (ARIBA, Convenios, SIIFA),
+para asegurar que los flujos de negocio principales funcionen correctamente de principio a fin, detectar regresiones en las interacciones entre componentes y certificar la calidad de cada despliegue en el ambiente de QA antes de su promoción. 
+Tareas Sugeridas: 
+- Configuración del Framework de Pruebas:- En el pom.xml, configurar un perfil de Maven (<profile>) llamado integration-tests para separar la ejecución de estas pruebas de las unitarias. 
+- Añadir las dependencias necesarias: Testcontainers (para levantar la BD y RabbitMQ), WireMock (para simular APIs externas) y Rest-Assured (para realizar llamadas HTTP al microservicio). 
+  
+- Desarrollo del Flujo de Prueba E2E (ARIBA a SIIFA):- Crear una clase de prueba de integración (ej. AribaFlowIntegrationTest.java) anotada con @SpringBootTest y @ActiveProfiles("test"). 
+- Setup (@BeforeAll): Usar Testcontainers para iniciar contenedores de PostgreSQL y RabbitMQ. Configurar WireMock para simular las APIs. 
+- Prueba:- GIVEN: Configurar WireMock para que la API de ARIBA devuelva un contrato específico. Configurar la base de datos de Testcontainers con los datos de homologación necesarios. Configurar WireMock para que la API de Convenios devuelva datos complementarios. 
+- WHEN: Usar Rest-Assured para invocar el endpoint POST /jobs/start-process. 
+- THEN: Realizar aserciones:
+- Verificar con el cliente de RabbitMQ que un mensaje fue publicado en la cola correcta. 
+- Esperar (usando una librería como Awaitility) a que el consumidor procese el mensaje. 
+- Verificar que WireMock recibió las llamadas esperadas (a Convenios para enriquecer y a SIIFA para reportar). 
+- Verificar con un cliente JDBC que el cucon_siifa fue actualizado en la base de da
+
+======================================================================
+#949564 [Historia técnica] Descartada - MVP - Flujo Principal - Implementación del Servicio de Reporte y Persistencia de Contratos en SIIFA [API - Liquidación]
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+ 
+quiero implementar un servicio que, basado en el resultado de la detección de cambios, orqueste las llamadas a las APIs de SIIFA para crear o actualizar un contrato, y posteriormente, persista de forma transaccional el estado final en Firestore y Cloud SQL,
+para asegurar que la información en SIIFA esté siempre sincronizada, mantener un registro de auditoría fiable de lo que se ha enviado y actualizar nuestro sistema de homologación con el identificador único del contrato (CUCON). 
+
+ 
+APIs a Intervenir de SIIFA: 
+ 
+- Liquidación
+
+======================================================================
+#949571 [Historia técnica] MVP - Flujo Principal - Implementación del Servicio de Reporte y Persistencia de Contratos en SIIFA [API - Otro Si]
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero implementar un servicio que, basado en el resultado de la detección de cambios, orqueste las llamadas a las APIs de SIIFA para crear o actualizar un contrato, y posteriormente, persista de forma transaccional el estado final en Firestore y Cloud SQL,
+para asegurar que la información en SIIFA esté siempre sincronizada, mantener un registro de auditoría fiable de lo que se ha enviado y actualizar nuestro sistema de homologación con el identificador único del contrato (CUCON). 
+
+ 
+APIs a Intervenir de SIIFA: 
+ 
+- Otro Si. 
+ Tareas Sugeridas: 
+- Creación del Servicio de Reporte:- Crear un nuevo @Service, SifaReportingService.java. 
+- Implementar un método principal reportContract(CanonicalContract contract, ChangeDetectionResult changes). 
+  
+- Implementación del Cliente API de SIIFA:- Crear un @Service, SifaApiClient.java, que utilice WebClient para interactuar con las APIs de SIIFA. 
+- Implementar un método createContract(SifaContractPayload payload) que llame al endpoint POST /contratos. 
+- Implementar métodos para las actualizaciones, ej. updateContractDetails(String cucon, SifaDetailPayload payload) que llame a PUT /contratos/{cucon}/detalle. 
+- Implementar métodos para los demás módulos (updateMedicamentos, updateProcedimientos, etc.). 
+  
+- Lógica de Orquestación (Flujo Principal):- Dentro de reportContract:
+- Caso NEW: Invocar sifaApiClient.createContract(). Si tiene éxito, obtener el CUCON de la respuesta. 
+- Caso CHANGED: Iterar sobre el mapa changes.getChangedModules(). Si detalleContrato es true, invocar sifaApiClient.updateContractDetails(). Si medicamentos es true, invocar sifaApiClient.updateMedicamentos(), y así sucesivamente. 
+- Caso UNCHANGED: No realizar ninguna acción y registrar un log de negocio. 
+  
+  
+- Implementación de la Persistencia Post-Reporte:- Crear un @Service, PersistenceService.java. 
+- Implementar un método @Transactional saveSuccessfulReport(String cucon, CanonicalContract contract). 
+
+======================================================================
+#949574 [Historia técnica] Descartada - MVP - Flujo Principal - Implementación del Servicio de Reporte y Persistencia de Contratos en SIIFA [API - Anticipo]
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero implementar un servicio que, basado en el resultado de la detección de cambios, orqueste las llamadas a las APIs de SIIFA para crear o actualizar un contrato, y posteriormente, persista de forma transaccional el estado final en Firestore y Cloud SQL,
+para asegurar que la información en SIIFA esté siempre sincronizada, mantener un registro de auditoría fiable de lo que se ha enviado y actualizar nuestro sistema de homologación con el identificador único del contrato (CUCON). 
+
+ 
+APIs a Intervenir de SIIFA: 
+ 
+- Anticipo. 
+ Tareas Sugeridas: 
+- Creación del Servicio de Reporte:- Crear un nuevo @Service, SifaReportingService.java. 
+- Implementar un método principal reportContract(CanonicalContract contract, ChangeDetectionResult changes). 
+  
+- Implementación del Cliente API de SIIFA:- Crear un @Service, SifaApiClient.java, que utilice WebClient para interactuar con las APIs de SIIFA. 
+- Implementar un método createContract(SifaContractPayload payload) que llame al endpoint POST /contratos. 
+- Implementar métodos para las actualizaciones, ej. updateContractDetails(String cucon, SifaDetailPayload payload) que llame a PUT /contratos/{cucon}/detalle. 
+- Implementar métodos para los demás módulos (updateMedicamentos, updateProcedimientos, etc.). 
+  
+- Lógica de Orquestación (Flujo Principal):- Dentro de reportContract:
+- Caso NEW: Invocar sifaApiClient.createContract(). Si tiene éxito, obtener el CUCON de la respuesta. 
+- Caso CHANGED: Iterar sobre el mapa changes.getChangedModules(). Si detalleContrato es true, invocar sifaApiClient.updateContractDetails(). Si medicamentos es true, invocar sifaApiClient.updateMedicamentos(), y así sucesivamente. 
+- Caso UNCHANGED: No realizar ninguna acción y registrar un log de negocio. 
+  
+  
+- Implementación de la Persistencia Post-Reporte:- Crear un @Service, PersistenceService.java. 
+- Implementar un método @Transactional saveSuccessfulReport(String cucon, CanonicalContract contract).
+
+======================================================================
+#966601 [Historia técnica] Enriquecimiento del Modelo Canónico y Generación del Payload para ContratoOperacion
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero extender la lógica de transformación para que, además de los datos contractuales, se enriquezca el objeto canónico con la información de población (municipio y cantidad) obtenida de Teradata, se compare con la versión previa en Firestore y se prepare el payload específico para la API ContratoOperacion de SIIFA,
+para poder registrar o actualizar la cobertura geográfica y poblacional del contrato, cumpliendo con todos los requisitos del Módulo de Operación de SIIFA.
+
+======================================================================
+#983571 [Historia técnica] *** Ajuste de Lógica para Comparación de Contratos a Crear y Actualizar (Firestore) (tener en cuenta el valor Contrato Convenio)
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero refactorizar el servicio de Diffing para que compare el objeto de contrato canónico (que ahora contiene listas de modalidades y regímenes) con la versión previa almacenada en Firestore,
+para alinear la lógica de comparación con el nuevo contrato de datos, asegurar que las diferencias se detecten a nivel de contrato completo y evitar falsos positivos o negativos al determinar si un contrato debe ser creado o actualizado en SIIFA.
+
+======================================================================
+#983575 [Historia técnica] *** Ajustes de Lógica para el Reporte del Contrato a SIIFA Persistiendo Información en Modelo de Datos
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero refactorizar el servicio de reporte a SIIFA y los objetos de payload para que se pueda enviar un único contrato con una lista de modalidades de pago y regímenes en una sola llamada a la API CrearContrato o ActualizarDetalleContrato,
+para alinear la capa de comunicación con el nuevo contrato de la API de SIIFA, asegurar que los datos se envíen en el formato correcto y persistir la nueva estructura en Firestore para futuras comparaciones.
+
+======================================================================
+#983578 [Historia técnica] *** Ajuste de Lógica para el Envío Masivo de Contratos por Primera Vez
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+quiero refactorizar el servicio de carga masiva para que, al recibir una lista de IDs de contrato, publique un único mensaje en RabbitMQ por cada contrato, independientemente del número de modalidades de pago que tenga,
+para alinear el proceso de carga inicial con el nuevo contrato de la API de SIIFA, optimizar drásticamente el número de mensajes generados y asegurar que el pipeline de procesamiento masivo reutilice la lógica de negocio ya actualizada.
+
+======================================================================
+#985361 [Historia técnica] *** Ajuste Lógica de Búsqueda de Información PAR en CONVERNIOS basado en API ARIBA
+======================================================================
+.
+
+======================================================================
+#1001391 [Historia técnica] *** Implementación de un Paso de Reconciliación con la API GET de SIIFA
+======================================================================
+fecha fin 19 de enero  
+
+ 
+Como desarrollador del integrador-siifa,
+ 
+ 
+quiero que, antes de intentar crear o actualizar cualquier contrato, el sistema consulte primero la API GET de contratos de SIIFA para verificar si el contrato ya existe en el sistema del gobierno,
+para evitar la creación de registros duplicados, sincronizar nuestro sistema con los contratos creados manualmente por contingencia y asegurar que siempre operemos sobre la versión más actualizada de la verdad (SIIFA).
+ 
+
+ 
+API Búsqueda por nombre:
+
+ 
+
+ 
+curl --location 'https://siifa.sispropreprod.gov.co/siifacon/api/Contrato?nombre=CW2236817' \
+--header 'Content-Type: application/json' \
+--header 'Accept: text/plain' \
+--header 'Cookie: cookiesession1=678A3E9663DE1F8ADD7D191A1F3E1FB8; cookiesession1=678A3FA89BD64435AAFC06643D817BEC' \
+--header 'Authorization: ••••••'
+
+======================================================================
+#1001408 [Historia técnica] *** Implementación del Paso de Reconciliación para el Módulo ContratoOperacion
+======================================================================
+Fecha fin 21 de enero  
+Como desarrollador del integrador-siifa, 
+ 
+quiero que, antes de intentar crear o actualizar los datos de población de un contrato, el sistema consulte primero la API GET de ContratoOperacion de SIIFA para verificar . para ese contrato,
+para sincronizar nuestro sistema con las operaciones de población creadas manualmente por contingencia, evitar la creación de datos duplicados y asegurar que cualquier actualización se realice sobre la base de la información ya existente en el sistema del gobierno. 
+
+ 
+
+ 
+curl --location 'https://siifa.sispropreprod.gov.co/siifacon/api/ContratoOperacion/ByIdContrato?IdContrato=311754&am… \
+--header 'Accept: application/json, text/plain, */*' \
+--header 'Accept-Language: es-ES,es;q=0.9,en-ES;q=0.8,en;q=0.7' \
+--header 'Authorization:****
+
+======================================================================
+#1001414 [Historia técnica] *** Implementación del Paso de Reconciliación para el Módulo ContratoEstado
+======================================================================
+Como desarrollador del integrador-siifa, 
+quiero que, antes de intentar modificar el estado de un contrato, el sistema consulte primero la API GET de ContratoEstado de SIIFA para obtener el estado actual y real del contrato en el sistema del gobierno,
+para sincronizar nuestro sistema con los estados de los contratos creados manualmente por contingencia, evitar transiciones de estado inválidas y asegurar que cualquier acción se base en el estado más reciente del contrato.
+ 
+
+ 
+fecha fin 26 de enero (Medio dia) 
+ 
+fecha fin 5 febrero  (Medio dia) 
+Mejora
+
+======================================================================
+#1001426 [Historia técnica] *** Implementación del Paso de Reconciliación para el Módulo ContratoOtroSi
+======================================================================
+Como desarrollador del integrador-siifa, 
+ 
+ 
+ 
+quiero que, antes de intentar crear o actualizar un Otrosí, el sistema consulte primero la API GET de ContratoOtroSi de SIIFA para verificar si ya existen anexos para ese contrato,para sincronizar nuestro sistema con los Otrosí creados manualmente por contingencia, asegurar que las actualizaciones se apliquen correctamente y evitar la creación de anexos duplicados en el sistema del gobierno.
+ 
+
+ 
+Inicio 22 de enero 
+Fin 4 de febrero
+
+======================================================================
+#1001496 [Historia técnica] *** Implementación del Flujo de Corrección y Re-envío para Contratos Rechazados
+======================================================================
+Como desarrollador del integrador-siifa,
+ 
+ 
+ 
+ 
+ 
+quiero implementar una lógica específica para que, cuando se procese un contrato cuyo estado actual en nuestro sistema es "Rechazado", se ejecute un flujo de actualización completa (PUT a todos los módulos) y se restablezca su estado a "En Verificación",
+para automatizar el proceso de corrección de contratos, permitiendo que las modificaciones hechas en los sistemas de origen (ARIBA/CONVENIOS) activen un nuevo ciclo de aprobación en SIIFA.
+ 
+
+ 
+Fecha inicio 5 febrero 
+Fecha fin 9 de febrero
+ 
+Mejora
+
+======================================================================
+#1001565 [Historia técnica] Descartada -  Refactorización e Instrumentación del Logging Estructurado en todo el integrador-siifa
+======================================================================
+Como equipo de soporte, operaciones y desarrollo,
+ 
+quiero que se refactorice toda la capa de logging del integrador-siifa para que cada evento de error o de negocio importante se registre como un JSON estructurado, siguiendo el formato estandarizado definido, y que contenga contexto transaccional completo,
+para habilitar una trazabilidad end-to-end, facilitar el diagnóstico rápido de fallos sin necesidad de depuración en vivo, y crear una base sólida para la configuración de alertas y dashboards automatizados. 
+
+ 
+Fecha Fin: 22 de enero
+
+======================================================================
+#1001618 [Historia técnica] *** Diagnóstico y Corrección del Fallo de Conexión a Firestore en la Primera Escritura
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero investigar y resolver la causa raíz por la cual la primera operación de escritura en Firestore falla esporádicamente (aparentemente cerrando la conexión),
+para garantizar que cada contrato reportado exitosamente a SIIFA sea persistido de forma fiable en nuestra base de datos documental (Firestore) y relacional (Cloud SQL), eliminando el riesgo de inconsistencias de datos.
+
+======================================================================
+#1001624 [Historia técnica] *** Implementación de la Regla de Ajuste Automático para Fechas de Suscripción
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero implementar una regla de negocio en la capa de transformación que, si la fecha de suscripción de un contrato es posterior a su fecha de inicio, ajuste automáticamente la fecha de suscripción para que sea igual a la fecha de inicio,
+para prevenir el error funcional "La fecha de inicio debe ser igual o posterior a la fecha de suscripción" devuelto por la API de SIIFA, garantizar el registro exitoso del contrato y mantener la consistencia de los datos en todos los sistemas.
+
+======================================================================
+#1001831 [Historia técnica] (Apigee) Habilitación de Logging para Proxies de API del Ecosistema integrador-siifa
+======================================================================
+Como equipo de proyecto y soporte del integrador-siifa,
+quiero que el equipo de Analistas de Integración habilite y configure políticas de logging en todos los proxies de Apigee relacionados con nuestro flujo (ARIBA, Convenios, SIIFA y el proxy del propio integrador),
+para obtener una visibilidad completa del tráfico de APIs, facilitar la trazabilidad de las peticiones a través de la capa de integración y poder diagnosticar rápidamente problemas de conectividad, autenticación o formato de mensajes directamente desde Apigee.
+
+======================================================================
+#1001912 [Historia técnica] Descartada - (Apigee) Implementación de Validación de Cabecera Host en Apigee para Mitigar Vulnerabilidad A5:2021
+======================================================================
+Como equipo de seguridad y proyecto del integrador-siifa,
+quiero que el equipo de Analistas de Integración de Apigee configure el proxy de exposición del microservicio para que valide estrictamente la cabecera Host de todas las peticiones entrantes contra una lista blanca de dominios permitidos,
+para mitigar la vulnerabilidad de suplantación de host y redirección abierta ([A5:2021] Security Misconfiguration), asegurando que el proxy rechace cualquier solicitud con una cabecera Host no autorizada y protegiendo así la plataforma contra ataques de phishing o exfiltración de datos.
+
+======================================================================
+#1002084 [Historia técnica] (Teradata) Ajuste del Query de Extracción Semanal - Valores de Contrato en Teradata
+======================================================================
+Como equipo de proyecto del integrador-siifa,
+ 
+ 
+ 
+quiero que el equipo de Teradata modifique y valide el query de extracción semanal de valores de contrato,
+para alinear el cálculo con la nueva lógica definida por el negocio, asegurando que el archivo depositado semanalmente en el SFTP contenga los datos financieros correctos y precisos para su posterior ingesta y reporte a SIIFA. 
+
+ 
+Nota: La lógica a implementar será la misma que la usada en la extracción masiva (1 año atrás), basada en la siguiente tarea: Tarea 992723: Valor contrato 
+Fecha fin 14 de enero
+
+======================================================================
+#1007583 [Historia técnica] (Apigee) Habilitación del Método GET en el Proxy Contrato para Reconciliación
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero que el equipo de Analistas de Integración de Apigee extienda el proxy existente para la API Contrato de SIIFA, añadiendo soporte para el método HTTP GET,
+para poder consultar si un contrato ya existe en el sistema del gobierno antes de intentar una operación de creación, permitiendo así la implementación del flujo de reconciliación.
+
+======================================================================
+#1007601 [Historia técnica] (Apigee) Habilitación del Método GET en el Proxy ContratoOperacion para Reconciliación
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero que el equipo de Analistas de Integración de Apigee extienda el proxy existente para la API ContratoOperacion de SIIFA, añadiendo soporte para el método HTTP GET,
+para poder consultar las operaciones de población existentes de un contrato antes de intentar registrar o actualizar nuevas coberturas.
+
+======================================================================
+#1007602 [Historia técnica] (Apigee) Habilitación del Método GET en el Proxy ContratoEstado para Reconciliación
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero que el equipo de Analistas de Integración de Apigee extienda el proxy existente para la API ContratoEstado de SIIFA, añadiendo soporte para el método HTTP GET,
+para poder obtener el estado real y actual de un contrato en SIIFA antes de decidir si una transición de estado es válida.
+
+======================================================================
+#1007603 [Historia técnica] (Apigee) Habilitación del Método GET en el Proxy ContratoOtroSi para Reconciliación
+======================================================================
+Como desarrollador del integrador-siifa,
+quiero que el equipo de Analistas de Integración de Apigee extienda el proxy existente para la API ContratoOtroSi de SIIFA, añadiendo soporte para el método HTTP GET,
+para poder consultar si existen Otrosí (anexos) para un contrato antes de intentar registrar uno nuevo, evitando duplicados.
+
+======================================================================
+#1008195 [Historia] (Convenios EPS) CARGA DE CAMPO VALOR
+======================================================================
+Quien: Analista Gestión de
+red 
+Que:  Cargar el valor contrato 
+Para: Complementar el valor
+contrato estimado para los que no fueron encontrados en TERA 
+Fecha fin 16 de enero
+
+======================================================================
+#1008250 [Historia técnica] (Convienios EPS) Vulnerabilidades
+======================================================================
+Como analiste de desarrollo quiero que de solucion a la brecha de seguridad 7243129 para la cual se presenta por falta de validaciones en los microservicos de consuta de contratos por numero de contrato y nit del contratista y la consulta por fecha. 
+
+ 
+Fecha fin 14 de enero
+
+======================================================================
+#1008651 [Historia] *** Sincronización y Corrección Automática de Contratos para Garantizar la Integridad de los Datos
+======================================================================
+Como Analista de Contratación y Product Owner,
+quiero que el integrador-siifa sea lo suficientemente inteligente para verificar automáticamente el estado de un contrato en la plataforma de SIIFA antes de actuar, y que pueda manejar la corrección y el re-envío de contratos que fueron rechazados,
+para asegurar la integridad total de la información entre nuestros sistemas y la plataforma del gobierno, adaptándonos a los contratos creados por contingencia y automatizando el ciclo de vida completo del contrato sin intervención manual.

@@ -1,0 +1,178 @@
+{
+  "tc": 1258875,
+  "titulo": "Normalizar exitosamente los elementos no referenciales",
+  "publicacion": {
+    "messageId": "23282671300651955",
+    "publicado_utc": "2026-11-05T21:26:01Z",
+    "publicado_cot": "2026-11-05 16:26:01",
+    "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+    "atributos": {
+      "action": "CreateResource",
+      "resourceType": "MedicationRequest",
+      "payloadType": "FullResource",
+      "versionId": "QA-1793913961",
+      "lastUpdatedTime": "Thu, 05 Nov 2026 21:26:01 UTC",
+      "origen": "QA-e2e_normalizacion_rda HT1242638"
+    },
+    "data": "{\"authoredOn\": \"2026-11-05\", \"basedOn\": [{\"identifier\": {\"system\": \"https://ipsa.com\", \"value\": \"0001234\"}, \"type\": \"MedicationRequest\"}], \"category\": [{\"coding\": [{\"system\": \"http://fhir.sura.com.co/CodeSystem/categoria-saludweb\", \"code\": \"02\"}]}], \"dispenseRequest\": {\"extension\": [{\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\", \"valueQuantity\": {\"code\": \"66\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\", \"unit\": \"TABLETA\", \"value\": 30}}, {\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\", \"valuePositiveInt\": 5}, {\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\", \"valueAddress\": {\"_city\": {\"extension\": [{\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\", \"valueCoding\": {\"code\": \"11001\", \"display\": \"BOGOTÁ, D.C.\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\"}}]}, \"_country\": {\"extension\": [{\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\", \"valueCoding\": {\"code\": \"170\", \"display\": \"Colombia\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\"}}]}, \"_state\": {\"extension\": [{\"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\", \"valueCoding\": {\"code\": \"11\", \"display\": \"BOGOTÁ, D.C.\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\"}}]}, \"city\": \"Bogotá D.C.\", \"country\": \"Colombia\", \"state\": \"Cundinamarca\"}}], \"numberOfRepeatsAllowed\": 6, \"performer\": {\"display\": \"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\", \"identifier\": {\"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\", \"use\": \"official\", \"value\": \"860007336\"}, \"type\": \"Organization\"}, \"validityPeriod\": {\"end\": \"2026-11-07\"}}, \"groupIdentifier\": {\"system\": \"https://ipsa.com\", \"value\": \"0001234\"}, \"id\": \"743945e2-49be-4199-a239-9b5a42461176\", \"identifier\": [{\"system\": \"https://saludweb.com\", \"value\": \"QA-NORM-20261105162556-OK\"}], \"intent\": \"plan\", \"medicationCodeableConcept\": {\"coding\": [{\"code\": \"1L102552\", \"display\": \"LEVOTIROXINA 75-µg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\"}]}, \"meta\": {\"profile\": [\"http://fhir.sura.com.co/rda/StructureDefinition/MedicationRequestAddressingRDA\"], \"versionId\": \"QA-1793913961\"}, \"reasonCode\": [{\"coding\": [{\"code\": \"16\", \"display\": \"TRATAMIENTO\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\"}]}], \"reportedBoolean\": false, \"requester\": {\"display\": \"EPS Y MEDICINA PREPAGADA SURAMERICANA S.A.\", \"identifier\": {\"id\": \"OrganizationIdentifier\", \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\", \"use\": \"official\", \"value\": \"EPS010\"}, \"type\": \"Organization\"}, \"resourceType\": \"MedicationRequest\", \"status\": \"draft\", \"subject\": {\"display\": \"Diana Marcela Gutierrez Pareja\", \"identifier\": {\"id\": \"NationalPersonIdentifier-0\", \"type\": {\"coding\": [{\"code\": \"PN\", \"display\": \"Person number\", \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"}, {\"code\": \"CC\", \"display\": \"Cédula ciudadanía\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\"}]}, \"use\": \"official\", \"value\": \"1037600201\"}, \"type\": \"Patient\"}, \"supportingInformation\": [{\"display\": \"BAYRON DAVID CANO SALAZAR\", \"id\": \"PrescriberPractitioner\", \"identifier\": {\"id\": \"PrescriberIdentifier\", \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\", \"type\": {\"coding\": [{\"code\": \"PN\", \"display\": \"Person number\", \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"}, {\"code\": \"CC\", \"display\": \"Cédula ciudadanía\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\"}]}, \"use\": \"official\", \"value\": \"71391945\"}, \"type\": \"Practitioner\"}, {\"display\": \"Servicios de Salud IPS Suramericana S.A.S\", \"id\": \"CareDeliveryOrganization\", \"identifier\": {\"id\": \"OrganizationIdentifier\", \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\", \"type\": {\"coding\": [{\"code\": \"PRN\", \"display\": \"Provider number\", \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\"}, {\"code\": \"CodigoPrestador\", \"display\": \"Código de habilitación de prestador de servicios de salud\", \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\"}]}, \"use\": \"official\", \"value\": \"0500104259\"}, \"type\": \"Organization\"}]}"
+  },
+  "extra": {
+    "identifier": "QA-NORM-20261105162556-OK",
+    "cambios": "intent=plan, status=draft, reportedBoolean=false, category 02 con sistema local de SaludWeb"
+  },
+  "ventana_utc": [
+    "2026-11-05T21:26:01Z",
+    "2026-11-05T21:29:02Z"
+  ],
+  "metricas": {
+    "ACK de la suscripcion": {
+      "metrica": "ACK de la suscripcion",
+      "tipo": "pubsub.googleapis.com/subscription/ack_message_count",
+      "agregado": "suma",
+      "valor": 1,
+      "puntos": [
+        [
+          "2026-11-05T21:27:00Z",
+          1
+        ],
+        [
+          "2026-11-05T21:28:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:29:00Z",
+          0
+        ]
+      ]
+    },
+    "Mensajes sin entregar (backlog)": {
+      "metrica": "Mensajes sin entregar (backlog)",
+      "tipo": "pubsub.googleapis.com/subscription/num_undelivered_messages",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T21:26:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:27:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:28:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:29:00Z",
+          0
+        ]
+      ]
+    },
+    "Antiguedad mensaje sin ACK (s)": {
+      "metrica": "Antiguedad mensaje sin ACK (s)",
+      "tipo": "pubsub.googleapis.com/subscription/oldest_unacked_message_age",
+      "agregado": "ultimo",
+      "valor": 0,
+      "puntos": [
+        [
+          "2026-11-05T21:26:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:27:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:28:00Z",
+          0
+        ],
+        [
+          "2026-11-05T21:29:00Z",
+          0
+        ]
+      ]
+    },
+    "Publicaciones en topico -failed": {
+      "metrica": "Publicaciones en topico -failed",
+      "tipo": "pubsub.googleapis.com/topic/send_message_operation_count",
+      "agregado": "suma",
+      "valor": 0,
+      "puntos": []
+    }
+  },
+  "resultado": [
+    [
+      "El microservicio desencola y confirma (ACK)",
+      ">= 1 ACK",
+      "1 ACK",
+      "PASA",
+      "Cloud Monitoring"
+    ],
+    [
+      "intent queda en valor fijo 'order'",
+      "warning path=MedicationRequest.intent, original=plan",
+      "Normalization warning (optional): path=MedicationRequest.intent, rule=valor fijo 'order' aplicado, originalValue=plan, messageId=23282671300651955",
+      "PASA",
+      ""
+    ],
+    [
+      "status queda en 'active' por defecto",
+      "warning path=MedicationRequest.status, original=draft",
+      "Normalization warning (optional): path=MedicationRequest.status, rule=status normalizado a 'active' (sin statusReason válida de MipresCausasNoDireccionamiento), originalValue=draft, messageId=23282671300651955",
+      "PASA",
+      ""
+    ],
+    [
+      "reportedBoolean queda en true",
+      "warning path=MedicationRequest.reported[x], original=false",
+      "Normalization warning (optional): path=MedicationRequest.reported[x], rule=sobrescrito a true por defecto, originalValue=false, messageId=23282671300651955",
+      "PASA",
+      ""
+    ],
+    [
+      "category homologada a ColombianHealthTechnologyCategory",
+      "sin error mandatory de category",
+      "no aparece en el log",
+      "PASA",
+      "La homologacion exitosa no genera log; se evidencia por ausencia de error y por continuar el flujo"
+    ],
+    [
+      "Sin errores obligatorios de normalizacion",
+      "0 lineas 'Normalization error (mandatory)'",
+      "no aparece en el log",
+      "PASA",
+      ""
+    ],
+    [
+      "Recurso coherente y listo para resolucion de referencias",
+      "MedicationRequest normalized, ready for reference resolution",
+      "MedicationRequest normalized, ready for reference resolution: resourceId=743945e2-49be-4199-a239-9b5a42461176",
+      "PASA",
+      ""
+    ],
+    [
+      "Publicaciones en topico rda-fhir-medication-routing-failed",
+      "informativo",
+      "0",
+      "INFO",
+      "Puede incluir fallas posteriores a la normalizacion (ej. Composition)"
+    ]
+  ],
+  "log_microservicio": [
+    "2026-11-05T21:26:02.872094901Z 2026-11-05T21:26:02.867Z  INFO 1 --- [rda-medications] [sub-subscriber1] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message received from Pub/Sub: subscriptionId=rda-fhir-medication-routing-sub, messageId=23282671300651955",
+    "2026-11-05T21:26:02.971602844Z 2026-11-05T21:26:02.970Z  INFO 1 --- [rda-medications] [sub-subscriber1] ProcessMedicationRequestEventUseCaseImpl : [MEDICATIONS] MedicationRequestAddressing received: messageId=23282671300651955, action=CreateResource, versionId=QA-1793913961, resourceId=743945e2-49be-4199-a239-9b5a42461176, identifier=https://saludweb.com|QA-NORM-20261105162556-OK, groupIdentifier=https://ipsa.com|0001234",
+    "2026-11-05T21:26:02.980851753Z 2026-11-05T21:26:02.980Z  WARN 1 --- [rda-medications] [sub-subscriber1] .i.NormalizeMedicationRequestUseCaseImpl : [MEDICATIONS] Normalization warning (optional): path=MedicationRequest.meta.profile, rule=perfil fijo MinSalud MedicationRequestAddressing aplicado, originalValue=[http://fhir.sura.com.co/rda/StructureDefinition/MedicationRequestAddressingRDA], messageId=23282671300651955",
+    "2026-11-05T21:26:03.073177337Z 2026-11-05T21:26:03.071Z  WARN 1 --- [rda-medications] [sub-subscriber1] .i.NormalizeMedicationRequestUseCaseImpl : [MEDICATIONS] Normalization warning (optional): path=MedicationRequest.status, rule=status normalizado a 'active' (sin statusReason válida de MipresCausasNoDireccionamiento), originalValue=draft, messageId=23282671300651955",
+    "2026-11-05T21:26:03.073295267Z 2026-11-05T21:26:03.072Z  WARN 1 --- [rda-medications] [sub-subscriber1] .i.NormalizeMedicationRequestUseCaseImpl : [MEDICATIONS] Normalization warning (optional): path=MedicationRequest.intent, rule=valor fijo 'order' aplicado, originalValue=plan, messageId=23282671300651955",
+    "2026-11-05T21:26:03.076200947Z 2026-11-05T21:26:03.074Z  WARN 1 --- [rda-medications] [sub-subscriber1] .i.NormalizeMedicationRequestUseCaseImpl : [MEDICATIONS] Normalization warning (optional): path=MedicationRequest.reported[x], rule=sobrescrito a true por defecto, originalValue=false, messageId=23282671300651955",
+    "2026-11-05T21:26:03.079784416Z 2026-11-05T21:26:03.079Z  INFO 1 --- [rda-medications] [sub-subscriber1] .i.NormalizeMedicationRequestUseCaseImpl : [MEDICATIONS] MedicationRequest normalized, ready for reference resolution: resourceId=743945e2-49be-4199-a239-9b5a42461176",
+    "2026-11-05T21:26:03.080686146Z 2026-11-05T21:26:03.080Z  INFO 1 --- [rda-medications] [sub-subscriber1] ProcessMedicationRequestEventUseCaseImpl : [MEDICATIONS] MedicationRequest addressing data extracted: patientType=CC, patientIdentifier=1037600201, eapb=EPS010, authoredOnStart=2026-11-05, authoredOnEnd=2026-11-07",
+    "2026-11-05T21:26:03.084512986Z 2026-11-05T21:26:03.083Z  INFO 1 --- [rda-medications] [sub-subscriber1] s.m.r.a.HealthcareFhirGatewayTransform   : [MEDICATIONS] Consulting prescription composition: eapb=EPS010, identifierType=CC, identifierValue=1037600201",
+    "2026-11-05T21:26:03.477319999Z 2026-11-05T21:26:03.476Z ERROR 1 --- [rda-medications] [ctor-http-nio-4] s.m.r.a.HealthcareFhirGatewayTransform   : [MEDICATIONS] Composition request failed: status=400, body=",
+    "2026-11-05T21:26:03.477412389Z     {\"errors\":[{\"id\":\"TECH-001\",\"type\":\"Error Tecnico\",\"message\":\"Error en la solicitud\",\"detail\":\"Error de validación en la solicitud\",\"fields\":{}}]}",
+    "2026-11-05T21:26:03.477420789Z     ",
+    "2026-11-05T21:26:03.577859382Z 2026-11-05T21:26:03.576Z ERROR 1 --- [rda-medications] [oundedElastic-8] s.m.u.e.global.GlobalErrorHandler        : {\"message\":\"Error consulting prescription composition: status=400, body=\\n    {\\\"errors\\\":[{\\\"id\\\":\\\"TECH-001\\\",\\\"type\\\":\\\"Error Tecnico\\\",\\\"message\\\":\\\"Error en la solicitud\\\",\\\"detail\\\":\\\"Error de validación en la solicitud\\\",\\\"fields\\\":{}}]}\\n    \",\"issues\":[{\"type\":\"TECHNICAL\",\"exception\":{\"techincalMessage\":\"\\\"Error consulting prescription composition: status=400, body=\\\\n    {\\\\\\\"errors\\\\\\\":[{\\\\\\\"id\\\\\\\":\\\\\\\"TECH-001\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Error Tecnico\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"Error en la solicitud\\\\\\\",\\\\\\\"detail\\\\\\\":\\\\\\\"Error de validación en la solicitud\\\\\\\",\\\\\\\"fields\\\\\\\":{}}]}\\\\n    \\\"\",\"className\":\"WebInvokingException\",\"stacktrace\":\"\\\"WebInvokingException(webInfo={\\\\\\\"type\\\\\\\":\\\\\\\"WEB\\\\\\\",\\\\\\\"status\\\\\\\":400,\\\\\\\"url\\\\\\\":\\\\\\\"/interoperability/v1/composition/prescripcion\\\\\\\",\\\\\\\"method\\\\\\\":\\\\\\\"POST\\\\\\\"}, message=Error consulting prescription composition: status=400, body=\\\\n    {\\\\\\\"errors\\\\\\\":[{\\\\\\\"id\\\\\\\":\\\\\\\"TECH-001\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Error Tecnico\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"Error en la solicitud\\\\\\\",\\\\\\\"detail\\\\\\\":\\\\\\\"Error de validación en la solicitud\\\\\\\",\\\\\\\"fields\\\\\\\":{}}]}\\\\n    )\\\\n\\\\tat sura.medications.rest.adapter.HealthcareFhirGatewayTransform.lambda$consultPrescriptionComposition$4(HealthcareFhirGatewayTransform.java:180)\\\\n\\\\tSuppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: \\\\nError has been observed at the following site(s):\\\\n\\\\t*__checkpoint ⇢ 400 BAD_REQUEST from POST https://api.labsura.com/interoperability/v1/composition/prescripcion [DefaultWebClient]\\\\nOriginal Stack Trace:\\\\n\\\\t\\\\tat sura.medications.rest.adapter.HealthcareFhirGatewayTransform.lambda$consultPrescriptionComposition$4(HealthcareFhirGatewayTransform.java:180)\\\\n\\\\t\\\\tat reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:132)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.onNext(FluxDefaultIfEmpty.java:122)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:129)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onNext(FluxContextWrite.java:107)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxMapFuseable$MapFuseableConditionalSubscriber.onNext(FluxMapFuseable.java:299)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxFilterFuseable$FilterFuseableConditionalSubscriber.onNext(FluxFilterFuseable.java:337)\\\\n\\\\t\\\\tat reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2096)\\\\n\\\\t\\\\tat reactor.core.publisher.MonoCollect$CollectSubscriber.onComplete(MonoCollect.java:145)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)\\\\n\\\\t\\\\tat reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:260)...\\\"\"},\"issueContextInfo\":{\"type\":\"WEB\",\"status\":400,\"url\":\"/interoperability/v1/composition/prescripcion\",\"method\":\"POST\"}}],\"entryPointInfo\":{\"type\":\"SUBSCRIBER\",\"queue\":\"rda-fhir-medication-routing-sub\",\"data\":\"{\\\"authoredOn\\\": \\\"2026-11-05\\\", \\\"basedOn\\\": [{\\\"identifier\\\": {\\\"system\\\": \\\"https://ipsa.com\\\", \\\"value\\\": \\\"0001234\\\"}, \\\"type\\\": \\\"MedicationRequest\\\"}], \\\"category\\\": [{\\\"coding\\\": [{\\\"system\\\": \\\"http://fhir.sura.com.co/CodeSystem/categoria-saludweb\\\", \\\"code\\\": \\\"02\\\"}]}], \\\"dispenseRequest\\\": {\\\"extension\\\": [{\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\\\", \\\"valueQuantity\\\": {\\\"code\\\": \\\"66\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\\\", \\\"unit\\\": \\\"TABLETA\\\", \\\"value\\\": 30}}, {\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\\\", \\\"valuePositiveInt\\\": 5}, {\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\\\", \\\"valueAddress\\\": {\\\"_city\\\": {\\\"extension\\\": [{\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\\\", \\\"valueCoding\\\": {\\\"code\\\": \\\"11001\\\", \\\"display\\\": \\\"BOGOTÁ, D.C.\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\\\"}}]}, \\\"_country\\\": {\\\"extension\\\": [{\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\\\", \\\"valueCoding\\\": {\\\"code\\\": \\\"170\\\", \\\"display\\\": \\\"Colombia\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\\\"}}]}, \\\"_state\\\": {\\\"extension\\\": [{\\\"url\\\": \\\"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\\\", \\\"valueCoding\\\": {\\\"code\\\": \\\"11\\\", \\\"display\\\": \\\"BOGOTÁ, D.C.\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\\\"}}]}, \\\"city\\\": \\\"Bogotá D.C.\\\", \\\"country\\\": \\\"Colombia\\\", \\\"state\\\": \\\"Cundinamarca\\\"}}], \\\"numberOfRepeatsAllowed\\\": 6, \\\"performer\\\": {\\\"display\\\": \\\"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\\\", \\\"identifier\\\": {\\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\\\", \\\"use\\\": \\\"official\\\", \\\"value\\\": \\\"860007336\\\"}, \\\"type\\\": \\\"Organization\\\"}, \\\"validityPeriod\\\": {\\\"end\\\": \\\"2026-11-07\\\"}}, \\\"groupIdentifier\\\": {\\\"system\\\": \\\"https://ipsa.com\\\", \\\"value\\\": \\\"0001234\\\"}, \\\"id\\\": \\\"743945e2-49be-4199-a239-9b5a42461176\\\", \\\"identifier\\\": [{\\\"system\\\": \\\"https://saludweb.com\\\", \\\"value\\\": \\\"QA-NORM-20261105162556-OK\\\"}], \\\"intent\\\": \\\"plan\\\", \\\"medicationCodeableConcept\\\": {\\\"coding\\\": [{\\\"code\\\": \\\"1L102552\\\", \\\"display\\\": \\\"LEVOTIROXINA 75-µg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\\\"}]}, \\\"meta\\\": {\\\"profile\\\": [\\\"http://fhir.sura.com.co/rda/StructureDefinition/MedicationRequestAddressingRDA\\\"], \\\"versionId\\\": \\\"QA-1793913961\\\"}, \\\"reasonCode\\\": [{\\\"coding\\\": [{\\\"code\\\": \\\"16\\\", \\\"display\\\": \\\"TRATAMIENTO\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\\\"}]}], \\\"reportedBoolean\\\": false, \\\"requester\\\": {\\\"display\\\": \\\"EPS Y MEDICINA PREPAGADA SURAMERICANA S.A.\\\", \\\"identifier\\\": {\\\"id\\\": \\\"OrganizationIdentifier\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\\\", \\\"use\\\": \\\"official\\\", \\\"value\\\": \\\"EPS010\\\"}, \\\"type\\\": \\\"Organization\\\"}, \\\"resourceType\\\": \\\"MedicationRequest\\\", \\\"status\\\": \\\"draft\\\", \\\"subject\\\": {\\\"display\\\": \\\"Diana Marcela Gutierrez Pareja\\\", \\\"identifier\\\": {\\\"id\\\": \\\"NationalPersonIdentifier-0\\\", \\\"type\\\": {\\\"coding\\\": [{\\\"code\\\": \\\"PN\\\", \\\"display\\\": \\\"Person number\\\", \\\"system\\\": \\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}, {\\\"code\\\": \\\"CC\\\", \\\"display\\\": \\\"Cédula ciudadanía\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\\\"}]}, \\\"use\\\": \\\"official\\\", \\\"value\\\": \\\"1037600201\\\"}, \\\"type\\\": \\\"Patient\\\"}, \\\"supportingInformation\\\": [{\\\"display\\\": \\\"BAYRON DAVID CANO SALAZAR\\\", \\\"id\\\": \\\"PrescriberPractitioner\\\", \\\"identifier\\\": {\\\"id\\\": \\\"PrescriberIdentifier\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\\\", \\\"type\\\": {\\\"coding\\\": [{\\\"code\\\": \\\"PN\\\", \\\"display\\\": \\\"Person number\\\", \\\"system\\\": \\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}, {\\\"code\\\": \\\"CC\\\", \\\"display\\\": \\\"Cédula ciudadanía\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\\\"}]}, \\\"use\\\": \\\"official\\\", \\\"value\\\": \\\"71391945\\\"}, \\\"type\\\": \\\"Practitioner\\\"}, {\\\"display\\\": \\\"Servicios de Salud IPS Suramericana S.A.S\\\", \\\"id\\\": \\\"CareDeliveryOrganization\\\", \\\"identifier\\\": {\\\"id\\\": \\\"OrganizationIdentifier\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\\\", \\\"type\\\": {\\\"coding\\\": [{\\\"code\\\": \\\"PRN\\\", \\\"display\\\": \\\"Provider number\\\", \\\"system\\\": \\\"http://terminology.hl7.org/CodeSystem/v2-0203\\\"}, {\\\"code\\\": \\\"CodigoPrestador\\\", \\\"display\\\": \\\"Código de habilitación de prestador de servicios de salud\\\", \\\"system\\\": \\\"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\\\"}]}, \\\"use\\\": \\\"official\\\", \\\"value\\\": \\\"0500104259\\\"}, \\\"type\\\": \\\"Organization\\\"}]}\"},\"origin\":\"rda-medications\",\"correlationId\":\"750c6ffb-7687-476d-93e7-46af3cf82977\",\"dateTime\":\"Thu Nov 05 21:26:03 UTC 2026\"}",
+    "2026-11-05T21:26:03.579100141Z 2026-11-05T21:26:03.578Z  INFO 1 --- [rda-medications] [oundedElastic-8] s.m.pubsub.AbstractPubSubEventHandler    : [MEDICATIONS] Message processed and ACK sent: subscriptionId=rda-fhir-medication-routing-sub, messageId=23282671300651955"
+  ]
+}

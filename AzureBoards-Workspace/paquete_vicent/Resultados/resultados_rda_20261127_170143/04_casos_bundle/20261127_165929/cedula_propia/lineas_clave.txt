@@ -1,0 +1,14 @@
+MedicationRequest normalized, ready for reference resolution: resourceId=a03e47e4-3d4d-47a1-870a-8e27b59125fa
+No Composition found, continuing decoupled: eapb=EPS010, identifierType=CC, identifierValue=1040046069, payload={resourceType=Parameters, parameter=[{valueString=EPS010, name=eapb}, {name=authoredOn, part=[{valueString=2026-07-22, name=start}, {valueString=2026-10-19, name=end}]}, {name=identifier, 
+Subject decoupled: RDA Bundle not available in memory; reference=#CC-1040046069
+Organization references resolved: [ReferenceResolution[slice=EAPB, status=DECOUPLED, reference=#EPS010, identifierValue=null, missingFields=[]], ReferenceResolution[slice=CARE_DELIVERY_ORGANIZATION, status=DECOUPLED, reference=#0500104259, identifierValue=null, missingFields=[]], ReferenceResolution
+PrescriberPractitioner decoupled: RDA Bundle not available in memory; reference=#CC-71391945
+Encounter resolution skipped, RDA Bundle not available; encounter decoupled
+MedicationRequestAddressing built: messageId=23645307365450343, correlationId=d8ffd375-4816-401a-8ffe-3c2f588328b9, mode=DECOUPLED, compositionId=null, unresolvedReferences=[PATIENT, EAPB, CARE_DELIVERY_ORGANIZATION, PHARMACY, PRESCRIBER, RDA, ENCOUNTER, ORIGINAL_PRESCRIPTION], references=[Reference
+Sending MedicationRequestAddressing to government: mode=DECOUPLED, path=/interoperability/v1/medication/addressing
+MedicationRequestAddressing rejected by government: status=404, operationOutcome={
+2026-11-27T21:59:37.903079865Z                                                     "Patient.identifier"
+MedicationRequestAddressing rejected by government: mode=DECOUPLED, messageId=23645307365450343, operationOutcome={
+2026-11-27T21:59:37.903214665Z                                                     "Patient.identifier"
+Notifying SaludWeb: app=saludweb, command=direccionamiento.resultado, outcome=REJECTED, messageId=23645307365450343, governmentId=null
+Failed message published: topic=rda-fhir-medication-routing-failed, messageId=23645307365450343, publishedId=23645249211603332

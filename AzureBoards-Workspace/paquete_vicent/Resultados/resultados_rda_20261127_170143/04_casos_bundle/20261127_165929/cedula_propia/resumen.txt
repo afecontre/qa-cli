@@ -1,0 +1,21 @@
+
+=== messageId 23645307365450343 ===
+  [Flujo  ] recibido                 observado   suscripcion=rda-fhir-medication-routing-sub
+  [Flujo  ] normalizado              observado   
+  [1242639] consulta_composition     observado   eapb=EPS010, tipo=CC, valor=1040046069
+  [1242639] seleccion_composition    NO APARECE  
+  [1242639] composition_fallo        NO APARECE  
+  [1242639] composition_resuelto     observado   status=DECOUPLED, composition=null
+  [1242639] detalle_composition      NO APARECE  
+  [1242639] detalle_parcial          NO APARECE  
+  [1242640] patient                  NO APARECE  
+  [1242641] organization             observado   EAPB=DECOUPLED #EPS010, CARE_DELIVERY_ORGANIZATION=DECOUPLED #0500104259, PHARMACY=DECOUPLED #GFA-860007336, bundleAvailable=false
+  [1242643] practitioner             NO APARECE  
+  [Otro   ] encounter                NO APARECE  
+  [Otro   ] prescripcion_original    NO APARECE  
+  [Flujo  ] construido               observado   modo=DECOUPLED
+  [Flujo  ] envio_gobierno           observado   modo=DECOUPLED, ruta=/interoperability/v1/medication/addressing
+  [Flujo  ] respuesta_gobierno       observado   veredicto=rejected, status=404
+  [Flujo  ] notifica_saludweb        observado   resultado=REJECTED
+  [Flujo  ] publicado_fallidos       observado   topico=rda-fhir-medication-routing-failed
+  [Flujo  ] ack                      observado   

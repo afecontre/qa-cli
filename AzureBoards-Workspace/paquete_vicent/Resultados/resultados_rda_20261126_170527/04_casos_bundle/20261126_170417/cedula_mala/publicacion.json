@@ -1,0 +1,17 @@
+{
+  "messageId": "23630268644637956",
+  "publicado_utc": "2026-11-26T22:04:22Z",
+  "publicado_cot": "2026-11-26 17:04:22",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795730662",
+    "lastUpdatedTime": "Thu, 26 Nov 2026 22:04:22 UTC",
+    "origen": "QA-casos bundle cedula_mala"
+  },
+  "caso": "cedula_mala",
+  "titulo": "Cedula inexistente: sin Bundle, todo desacoplado (TC 1303660, 1337761/62, 1324031, 1258882/85, 1258892, 1303659, 1258900)",
+  "datos": "paciente CC 9999000111 (no existe en el store); sin referencias gubernamentales; validityPeriod.end 2026-10-18"
+}

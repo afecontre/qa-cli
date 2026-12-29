@@ -1,0 +1,1274 @@
+{
+  "info": {
+    "_postman_id": "916d3d65-de1a-4986-95fd-c56b3060c226",
+    "name": "InteropAPI Minsalud Sandbox | Gestores Copy",
+    "description": "Subconjunto público para clientes: operaciones de la gestión farmacéutica (direccionamiento, programación, dispensación y consultas asociadas). Headers internos (x-functions-key y x-ms-azurefhir-audit-*) removidos. Datos personales e identificadores externos reemplazados por variables de entorno.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14650135",
+    "_collection_link": "https://go.postman.co/collection/14650135-916d3d65-de1a-4986-95fd-c56b3060c226?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"bearerToken\", pm.response.json().access_token);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "Client_Credentials",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{clientid}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{clientsecret}}",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "{{scope}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://login.microsoftonline.com/{{tenantid}}/oauth2/v2.0/token",
+          "protocol": "https",
+          "host": [
+            "login",
+            "microsoftonline",
+            "com"
+          ],
+          "path": [
+            "{{tenantid}}",
+            "oauth2",
+            "v2.0",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-prescripciones-eapb",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"{{CodigoEAPB}}\"\n        },\n        {\n            \"name\": \"authoredOn\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },     \n        {\n            \"name\": \"lastUpdated\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$consultar-prescripciones-eapb",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$consultar-prescripciones-eapb"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-rda-con-prescripcion-eapb",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"EPS010\"\n        },\n        {\n            \"name\": \"authoredOn\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2026-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-03-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"\"\n                }\n            ]\n        }, \n        {\n            \"name\": \"author\",\n            \"valueString\": \"{{CodigoPrestador}}\"\n        },\n        {\n            \"name\": \"lastUpdated\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/Composition/$consultar-rda-con-prescripcion-eapb",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "Composition",
+            "$consultar-rda-con-prescripcion-eapb"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Composition/document",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-functions-key",
+            "value": "{{APIkey}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/Composition/{{CompositionAmbulatoryRDA_Id}}/$document",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "Composition",
+            "{{CompositionAmbulatoryRDA_Id}}",
+            "$document"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Composition/document Copy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-functions-key",
+            "value": "{{APIkey}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/Composition/{{CompositionAmbulatoryRDA_Id}}/$document",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "Composition",
+            "{{CompositionAmbulatoryRDA_Id}}",
+            "$document"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-direccionamiento",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();",
+              "if ((pm.response.code === 200 || pm.response.code === 201) && response.id) {",
+              "    let MedicationRequestAddressing_ID = response.id;",
+              "    console.log('ID extraído:', MedicationRequestAddressing_ID);",
+              "    pm.collectionVariables.set('MedicationRequestAddressing_ID', MedicationRequestAddressing_ID);",
+              "} else {",
+              "    console.log('No se encontró un MedicationRequestAddressing en la respuesta.');",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"MedicationRequest\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n    ]\n  },\n  \"identifier\": {\n    \"system\": \"https://example.org/NamingSystem/NumeroDireccionamiento\",\n    \"value\": \"{{NumeroDireccionamiento}}\"\n  },\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n          \"code\": \"02\",\n          \"display\": \"Medicamento con registro sanitario\"\n        }\n      ]\n    }\n  ],\n  \"reportedBoolean\": true,\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n        \"code\": \"1M100526\",\n        \"display\": \"MEBEVERINA 200-mg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL \"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{PacienteCC}}\",\n    \"type\": \"Patient\",\n    \"identifier\": [\n      {\n        \"id\": \"NationalPersonIdentifier-0\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"value\": \"{{PacienteCC}}\"\n      }\n    ],\n    \"display\": \"{{NombreCompleto}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"ReferenceRDA\",\n      \"reference\": \"Composition/{{CompositionAmbulatoryRDA_Id}}\",\n      \"type\": \"Composition\"\n    },\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{PrescriptorCC}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": [\n        {\n          \"id\": \"PrescriberIdentifier\",\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PN\",\n                \"display\": \"Person number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                \"code\": \"CC\",\n                \"display\": \"Cédula ciudadanía\"\n              }\n            ]\n          },\n          \"value\": \"{{PrescriptorCC}}\"\n        }\n      ],\n      \"display\": \"{{NombreCompleto}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{CodigoPrestador}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"id\": \"OrganizationIdentifier\",\n          \"use\": \"official\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PRN\",\n                \"display\": \"Provider number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                \"code\": \"CodigoPrestador\",\n                \"display\": \"Código de habilitación de prestador de servicios de salud\"\n              }\n            ]\n          },\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n          \"value\": \"{{CodigoPrestador}}\",\n          \"period\": {\n            \"start\": \"2022-07-13\"\n          }\n        }\n      ],\n      \"display\": \"{{NombrePrestador}}\"\n    }\n  ],\n  \"authoredOn\": \"2026-08-05T14:00:00-05:00\",\n  \"requester\": {\n    \"reference\": \"#{{CodigoEAPB}}\",\n    \"type\": \"Organization\",\n    \"identifier\": [\n      {\n        \"id\": \"OrganizationIdentifier\",\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n        \"value\": \"{{CodigoEAPB}}\"\n      }\n    ],\n    \"display\": \"{{NombreEAPB}}\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n          \"code\": \"14\",\n          \"display\": \"PROTECCION ESPECIFICA\"\n        }\n      ]\n    }\n  ],\n  \"reasonReference\": {\n    \"reference\": \"Condition/{{ConditionRDA_Id}}\",\n    \"type\": \"Condition\"\n  },\n  \"basedOn\": {\n    \"reference\": \"MedicationRequest/{{medicationRequestRDA_Id}}\",\n    \"type\": \"MedicationRequest\",\n    \"identifier\": [\n      {\n        \"system\": \"https://example.org/NamingSystem/NumeroPrescripcion\",\n        \"value\": \"{{NumeroPrescripcion}}\"\n      }\n    ]\n  },\n  \"groupIdentifier\": {\n    \"system\": \"https://example.org/NamingSystem/NumeroDireccionamiento\",\n    \"value\": \"{{NumeroDireccionamientoBase}}\"\n  },\n  \"dosageInstruction\": [\n    {\n      \"text\": \"Una tableta cada 8 horas por 5 dias\"\n    }\n  ],\n  \"dispenseRequest\": {\n    \"extension\": [\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n        \"valueQuantity\": {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n          \"code\": \"66\",\n          \"value\": 150,\n          \"unit\": \"TABLETA\"\n        }\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n        \"valueAddress\": {\n          \"text\": \"{{DireccionEntrega}}\",\n          \"city\": \"Bogotá D.C.\",\n          \"_city\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11001\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"state\": \"Cundinamarca\",\n          \"_state\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"country\": \"Colombia\",\n          \"_country\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                  \"code\": \"170\",\n                  \"display\": \"Colombia\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    ],\n    \"validityPeriod\": {\n      \"end\": \"2026-11-05\"\n    },\n    \"numberOfRepeatsAllowed\": 2,\n    \"quantity\": {\n      \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n      \"code\": \"66\",\n      \"value\": 15,\n      \"unit\": \"TABLETA\"\n    },\n    \"performer\": {\n      \"reference\": \"#GFA-{{NITGestorFarmaceutico}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n          \"value\": \"{{NITGestorFarmaceutico}}\"\n        }\n      ],\n      \"display\": \"{{NombreGestorFarmaceutico}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$enviar-direccionamiento",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$enviar-direccionamiento"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-direccionamiento SURA DESACOPLADO",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let response = pm.response.json();\nif ((pm.response.code === 200 || pm.response.code === 201) && response.id) {\n    let MedicationRequestAddressing_ID = response.id;\n    console.log('ID extraído:', MedicationRequestAddressing_ID);\n    pm.collectionVariables.set('MedicationRequestAddressing_ID', MedicationRequestAddressing_ID);\n} else {\n    console.log('No se encontró un MedicationRequestAddressing en la respuesta.');\n}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"MedicationRequest\",\n    \"meta\": {\n        \"profile\": [\n            \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n        ]\n    },\n    \"identifier\": [\n        {\n            \"system\": \"https://saludweb.com\",\n            \"value\": \"34-318338612-281226\" //Numero de la orden - codigo de medicamento (POR DEFINIR TERMINOLOGIA)\n        }\n    ],\n    \"status\": \"active\",\n    \"intent\": \"order\",\n    \"category\": [\n        {\n            \"coding\": [\n                {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n                    \"code\": \"02\",\n                    \"display\": \"Medicamento con registro sanitario\"\n                }\n            ]\n        }\n    ],\n    \"reportedBoolean\": true,\n    \"medicationCodeableConcept\": {\n        \"coding\": [\n            {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n                \"code\": \"1L102552\",\n                \"display\": \"LEVOTIROXINA 75-µg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL\"\n            }\n        ]\n    },\n    \"subject\": {\n        \"reference\": \"#CC-1037600201\",\n        \"type\": \"Patient\",\n        \"identifier\": {\n            \"id\": \"NationalPersonIdentifier-0\",\n            \"use\": \"official\",\n            \"type\": {\n                \"coding\": [\n                    {\n                        \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                        \"code\": \"PN\",\n                        \"display\": \"Person number\"\n                    },\n                    {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                        \"code\": \"CC\",\n                        \"display\": \"Cédula ciudadanía\"\n                    }\n                ]\n            },\n            \"value\": \"1037600201\"\n        },\n        \"display\": \"Diana Marcela Gutierrez Pareja\"\n    },\n    \"supportingInformation\": [\n        {\n            \"id\": \"PrescriberPractitioner\",\n            \"reference\": \"#CC-71391945\",\n            \"type\": \"Practitioner\",\n            \"identifier\": {\n                \"id\": \"PrescriberIdentifier\",\n                \"use\": \"official\",\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n                \"type\": {\n                    \"coding\": [\n                        {\n                            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                            \"code\": \"PN\",\n                            \"display\": \"Person number\"\n                        },\n                        {\n                            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                            \"code\": \"CC\",\n                            \"display\": \"Cédula ciudadanía\"\n                        }\n                    ]\n                },\n                \"value\": \"71391945\"\n            },\n            \"display\": \"BAYRON DAVID CANO SALAZAR\"\n        },\n        {\n            \"id\": \"CareDeliveryOrganization\",\n            \"reference\": \"#0500104259\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n                \"id\": \"OrganizationIdentifier\",\n                \"use\": \"official\",\n                \"type\": {\n                    \"coding\": [\n                        {\n                            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                            \"code\": \"PRN\",\n                            \"display\": \"Provider number\"\n                        },\n                        {\n                            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                            \"code\": \"CodigoPrestador\",\n                            \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                        }\n                    ]\n                },\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n                \"value\": \"0500104259\"\n            },\n            \"display\": \"Servicios de Salud IPS Suramericana S.A.S\"\n        }\n    ],\n    \"authoredOn\": \"2026-06-21\",\n    \"requester\": {\n        \"reference\": \"#EPS010\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n            \"id\": \"OrganizationIdentifier\",\n            \"use\": \"official\",\n            \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n            \"value\": \"EPS010\"\n        },\n        \"display\": \"EPS Y MEDICINA PREPAGADA SURAMERICANA S.A.\"\n    },\n    \"reasonCode\": [\n        {\n            \"coding\": [\n                {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n                    \"code\": \"16\",\n                    \"display\": \"TRATAMIENTO\"\n                }\n            ]\n        }\n    ],\n    \"basedOn\": [\n        {\n            \"type\": \"MedicationRequest\",\n            \"identifier\": {\n                \"system\": \"https://ipsa.com\", \n                \"value\": \"0001234\" //Numero de la orden\n            }\n        }\n    ],\n    \"groupIdentifier\": {\n        \"system\": \"https://ipsa.com\", \n        \"value\": \"0001234\" //Numero de la orden\n    },\n    \"dispenseRequest\": {\n        \"extension\": [\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n                \"valueQuantity\": {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n                    \"code\": \"66\",\n                    \"value\": 30,\n                    \"unit\": \"TABLETA\"\n                }\n            },\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n                \"valuePositiveInt\": 5\n            },\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n                \"valueAddress\": {\n                    \"city\": \"Bogotá D.C.\",\n                    \"_city\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                                    \"code\": \"11001\",\n                                    \"display\": \"BOGOTÁ, D.C.\"\n                                }\n                            }\n                        ]\n                    },\n                    \"state\": \"Cundinamarca\",\n                    \"_state\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                                    \"code\": \"11\",\n                                    \"display\": \"BOGOTÁ, D.C.\"\n                                }\n                            }\n                        ]\n                    },\n                    \"country\": \"Colombia\",\n                    \"_country\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                                    \"code\": \"170\",\n                                    \"display\": \"Colombia\"\n                                }\n                            }\n                        ]\n                    }\n                }\n            }\n        ],\n        \"validityPeriod\": {\n            \"end\": \"2026-09-29\"\n        },\n        \"numberOfRepeatsAllowed\": 6,\n        \"performer\": {\n            \"reference\": \"#GFA-860007336\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n                \"use\": \"official\",\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n                \"value\": \"860007336\"\n            },\n            \"display\": \"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\"\n        }\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$enviar-direccionamiento",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$enviar-direccionamiento"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-direccionamiento SURA ACOPLADO",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let response = pm.response.json();\nif ((pm.response.code === 200 || pm.response.code === 201) && response.id) {\n    let MedicationRequestAddressing_ID = response.id;\n    console.log('ID extraído:', MedicationRequestAddressing_ID);\n    pm.collectionVariables.set('MedicationRequestAddressing_ID', MedicationRequestAddressing_ID);\n} else {\n    console.log('No se encontró un MedicationRequestAddressing en la respuesta.');\n}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"MedicationRequest\",\n    \"meta\": {\n        \"profile\": [\n            \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n        ]\n    },\n    \"identifier\": [\n        {\n            \"system\": \"https://saludweb.com\",\n            \"value\": \"34-318338612-281226\" //Numero de la orden - codigo de medicamento (POR DEFINIR TERMINOLOGIA)\n        }\n    ],\n    \"status\": \"active\",\n    \"intent\": \"order\",\n    \"category\": [\n        {\n            \"coding\": [\n                {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n                    \"code\": \"02\",\n                    \"display\": \"Medicamento con registro sanitario\"\n                }\n            ]\n        }\n    ],\n    \"reportedBoolean\": true,\n    \"medicationCodeableConcept\": {\n        \"coding\": [\n            {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n                \"code\": \"1L102552\",\n                \"display\": \"LEVOTIROXINA 75-µg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL\"\n            }\n        ]\n    },\n    \"subject\": {\n        \"reference\": \"Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e\",\n        \"type\": \"Patient\",\n        \"identifier\": {\n            \"id\": \"NationalPersonIdentifier-0\",\n            \"use\": \"official\",\n            \"type\": {\n                \"coding\": [\n                    {\n                        \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                        \"code\": \"PN\",\n                        \"display\": \"Person number\"\n                    },\n                    {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                        \"code\": \"CC\",\n                        \"display\": \"Cédula ciudadanía\"\n                    }\n                ]\n            },\n            \"value\": \"1037600201\"\n        },\n        \"display\": \"Diana Marcela Gutierrez Pareja\"\n    },\n    \"encounter\":{\n        \"reference\": \"Encounter/e5f1ee9d-a39b-4b48-96bf-e9170dddcbae\"\n    },\n    \"supportingInformation\": [\n        {\n            \"id\": \"ReferenceRDA\",\n            \"reference\":\"Composition/35761e99-3134-4f1d-9c82-de8440518040\",\n            \"type\": \"Composition\"\n        },\n        {\n            \"id\": \"PrescriberPractitioner\",\n            \"reference\":\"Practitioner/edf0e204-c48a-439b-4af1-9450695e52d4\",\n            \"type\": \"Practitioner\",\n            \"identifier\": {\n                \"id\": \"PrescriberIdentifier\",\n                \"use\": \"official\",\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n                \"type\": {\n                    \"coding\": [\n                        {\n                            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                            \"code\": \"PN\",\n                            \"display\": \"Person number\"\n                        },\n                        {\n                            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                            \"code\": \"CC\",\n                            \"display\": \"Cédula ciudadanía\"\n                        }\n                    ]\n                },\n                \"value\": \"71391945\"\n            },\n            \"display\": \"BAYRON DAVID CANO SALAZAR\"\n        },\n        {\n            \"id\": \"CareDeliveryOrganization\",\n            \"reference\": \"#0500104259\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n                \"id\": \"OrganizationIdentifier\",\n                \"use\": \"official\",\n                \"type\": {\n                    \"coding\": [\n                        {\n                            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                            \"code\": \"PRN\",\n                            \"display\": \"Provider number\"\n                        },\n                        {\n                            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                            \"code\": \"CodigoPrestador\",\n                            \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                        }\n                    ]\n                },\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n                \"value\": \"0500104259\"\n            },\n            \"display\": \"Servicios de Salud IPS Suramericana S.A.S\"\n        }\n    ],\n    \"authoredOn\": \"2026-07-22\",\n    \"requester\": {\n        \"reference\": \"Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n            \"id\": \"OrganizationIdentifier\",\n            \"use\": \"official\",\n            \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n            \"value\": \"EPS010\"\n        },\n        \"display\": \"EPS Y MEDICINA PREPAGADA SURAMERICANA S.A.\"\n    },\n    \"reasonCode\": [\n        {\n            \"coding\": [\n                {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n                    \"code\": \"16\",\n                    \"display\": \"TRATAMIENTO\"\n                }\n            ]\n        }\n    ],\n    \"basedOn\": [\n        {\n            \"reference\": \"MedicationRequest/5ae29d2d-e54c-4d3e-b6b6-7669344e32f0\",\n            \"type\": \"MedicationRequest\",\n            \"identifier\": {\n                \"system\": \"https://ipsa.com\", \n                \"value\": \"0001234\" //Numero de la orden\n            }\n        }\n    ],\n    \"groupIdentifier\": {\n        \"system\": \"https://ipsa.com\", \n        \"value\": \"0001234\" //Numero de la orden\n    },\n    \"dispenseRequest\": {\n        \"extension\": [\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n                \"valueQuantity\": {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n                    \"code\": \"66\",\n                    \"value\": 30,\n                    \"unit\": \"TABLETA\"\n                }\n            },\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n                \"valuePositiveInt\": 5\n            },\n            {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n                \"valueAddress\": {\n                    \"city\": \"Bogotá D.C.\",\n                    \"_city\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                                    \"code\": \"11001\",\n                                    \"display\": \"BOGOTÁ, D.C.\"\n                                }\n                            }\n                        ]\n                    },\n                    \"state\": \"Cundinamarca\",\n                    \"_state\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                                    \"code\": \"11\",\n                                    \"display\": \"BOGOTÁ, D.C.\"\n                                }\n                            }\n                        ]\n                    },\n                    \"country\": \"Colombia\",\n                    \"_country\": {\n                        \"extension\": [\n                            {\n                                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                                \"valueCoding\": {\n                                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                                    \"code\": \"170\",\n                                    \"display\": \"Colombia\"\n                                }\n                            }\n                        ]\n                    }\n                }\n            }\n        ],\n        \"validityPeriod\": {\n            \"end\": \"2026-09-29\"\n        },\n        \"numberOfRepeatsAllowed\": 6,\n        \"performer\": {\n            \"reference\": \"#GFA-860007336\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n                \"use\": \"official\",\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n                \"value\": \"860007336\"\n            },\n            \"display\": \"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\"\n        }\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$enviar-direccionamiento",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$enviar-direccionamiento"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-direccionamiento-gf",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"gestorFarmaceutico\",\n            \"valueString\": \"GFA-{{NITGestorFarmaceutico}}\"\n        },\n        {\n            \"name\": \"authoredOn\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"{{CodigoEAPB}}\"\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de direccionamientos por gestor farmaceutico\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$consultar-direccionamiento-gf",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$consultar-direccionamiento-gf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-programacion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();",
+              "if ((pm.response.code === 200 || pm.response.code === 201) && response.id) {",
+              "    let MedicationRequestScheduling_ID = response.id;",
+              "    console.log('ID extraído:', MedicationRequestScheduling_ID);",
+              "    pm.collectionVariables.set('MedicationRequestScheduling_ID', MedicationRequestScheduling_ID);",
+              "} else {",
+              "    console.log('No se encontró un MedicationRequestScheduling en la respuesta.');",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"MedicationRequest\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestScheduling\"\n    ]\n  },\n  \"extension\": [\n    {\n      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n      \"valuePositiveInt\": 3\n    }\n  ],\n  \"identifier\": {\n    \"system\": \"https://example.org/NamingSystem/NumeroProgramacion\",\n    \"value\": \"{{NumeroProgramacion}}\"\n  },\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n          \"code\": \"02\",\n          \"display\": \"Medicamento con registro sanitario\"\n        }\n      ]\n    }\n  ],\n  \"reportedBoolean\": true,\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n        \"code\": \"1M100526\",\n        \"display\": \"MEBEVERINA 200-mg/1- U TABLETAS DE LIBERACION NO MODIFICADA ORAL \"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{PacienteCC}}\",\n    \"type\": \"Patient\",\n    \"identifier\": [\n      {\n        \"id\": \"NationalPersonIdentifier-0\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"value\": \"{{PacienteCC}}\"\n      }\n    ],\n    \"display\": \"{{NombreCompleto}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"ReferenceRDA\",\n      \"reference\": \"Composition/{{CompositionAmbulatoryRDA_Id}}\",\n      \"type\": \"Composition\"\n    },\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{PrescriptorCC}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": [\n        {\n          \"id\": \"PrescriberIdentifier\",\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PN\",\n                \"display\": \"Person number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                \"code\": \"CC\",\n                \"display\": \"Cédula ciudadanía\"\n              }\n            ]\n          },\n          \"value\": \"{{PrescriptorCC}}\"\n        }\n      ],\n      \"display\": \"{{NombreCompleto}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{CodigoPrestador}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"id\": \"OrganizationIdentifier\",\n          \"use\": \"official\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PRN\",\n                \"display\": \"Provider number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                \"code\": \"CodigoPrestador\",\n                \"display\": \"Código de habilitación de prestador de servicios de salud\"\n              }\n            ]\n          },\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n          \"value\": \"{{CodigoPrestador}}\",\n          \"period\": {\n            \"start\": \"2022-07-13\"\n          }\n        }\n      ],\n      \"display\": \"{{NombrePrestador}}\"\n    }\n  ],\n  \"authoredOn\": \"2026-08-05T14:00:00-05:00\",\n  \"requester\": {\n    \"reference\": \"#{{CodigoEAPB}}\",\n    \"type\": \"Organization\",\n    \"identifier\": [\n      {\n        \"id\": \"OrganizationIdentifier\",\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n        \"value\": \"{{CodigoEAPB}}\"\n      }\n    ],\n    \"display\": \"{{NombreEAPB}}\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n          \"code\": \"14\",\n          \"display\": \"PROTECCION ESPECIFICA\"\n        }\n      ]\n    }\n  ],\n  \"reasonReference\": {\n    \"reference\": \"Condition/{{ConditionRDA_Id}}\",\n    \"type\": \"Condition\"\n  },\n  \"basedOn\": [\n    {\n      \"id\": \"MedicationRequestRDA\",\n      \"type\": \"MedicationRequest\",\n      \"reference\": \"MedicationRequest/{{medicationRequestRDA_Id}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroPrescripcion\",\n        \"value\": \"{{NumeroPrescripcion}}\",\n        \"use\": \"official\"\n      }\n    },\n    {\n      \"id\": \"MedicationRequestAddressing\",\n      \"type\": \"MedicationRequest\",\n      \"reference\": \"MedicationRequest/{{MedicationRequestAddressing_ID}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroDireccionamiento\",\n        \"value\": \"{{NumeroDireccionamiento}}\",\n        \"use\": \"official\"\n      }\n    }\n  ],\n  \"groupIdentifier\": {\n    \"system\": \"https://example.org/NamingSystem/NumeroProgramacion\",\n    \"value\": \"{{NumeroProgramacionBase}}\"\n  },\n  \"dosageInstruction\": [\n    {\n      \"text\": \"Una tableta cada 8 horas por 5 dias\"\n    }\n  ],\n  \"dispenseRequest\": {\n    \"extension\": [\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n        \"valueQuantity\": {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n          \"code\": \"66\",\n          \"value\": 150,\n          \"unit\": \"TABLETA\"\n        }\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n        \"valueAddress\": {\n          \"text\": \"{{DireccionEntrega}}\",\n          \"city\": \"Bogotá D.C.\",\n          \"_city\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11001\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"state\": \"Cundinamarca\",\n          \"_state\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"country\": \"Colombia\",\n          \"_country\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                  \"code\": \"170\",\n                  \"display\": \"Colombia\"\n                }\n              }\n            ]\n          }\n        }\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionPharmacyLocation\",\n        \"valueReference\": {\n          \"reference\": \"#{{CodigoSedeGestor}}\",\n          \"type\": \"Location\",\n          \"identifier\": [\n            {\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EntidadesNoREPS\",\n              \"value\": \"{{CodigoSedeGestor}}\"\n            }\n          ],\n          \"display\": \"{{NombreSedeGestor}}\"\n        }\n      }\n    ],\n    \"validityPeriod\": {\n      \"end\": \"2026-11-05\"\n    },\n    \"numberOfRepeatsAllowed\": 2,\n    \"quantity\": {\n      \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n      \"code\": \"66\",\n      \"value\": 15,\n      \"unit\": \"TABLETA\"\n    },\n    \"performer\": {\n      \"reference\": \"#GFA-{{NITGestorFarmaceutico}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n          \"value\": \"{{NITGestorFarmaceutico}}\"\n        }\n      ],\n      \"display\": \"{{NombreGestorFarmaceutico}}\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$enviar-programacion",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$enviar-programacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-programacion-gf",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"gestorFarmaceutico\",\n            \"valueString\": \"GFA-{{NITGestorFarmaceutico}}\"\n        },\n        {\n            \"name\": \"authoredOn\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"{{CodigoEAPB}}\"\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de programaciones por gestor farmaceutico\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/$consultar-programacion-gf",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "$consultar-programacion-gf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-dispensacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"MedicationDispense\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationDispenseRDA\"\n    ]\n  },\n  \"extension\": [\n    {\n      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n      \"valuePositiveInt\": 3\n    }\n  ],\n  \"identifier\": [\n    {\n      \"id\": \"DispenseIdentifier\",\n      \"system\": \"https://example.org/NamingSystem/NumeroDispensacion\",\n      \"value\": \"{{NumeroDispensacion}}\"\n    }\n  ],\n  \"status\": \"completed\",\n  \"category\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n        \"code\": \"02\",\n        \"display\": \"Medicamento con registro sanitario\"\n      }\n    ]\n  },\n  \"type\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/PharmacySupplyType\",\n        \"code\": \"ENTREGA_COMPLETA\",\n        \"display\": \"Entrega Completa\"\n      }\n    ]\n  },\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUM\",\n        \"code\": \"1D1043691000100\",\n        \"display\": \"DEXTROSA 0.0500g/1 ml OTRAS SOLUCIONES INTRAVENOSA (BAXTER) BOLSA 250 ml/BOLSA X 1\"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{PacienteCC}}\",\n    \"type\": \"Patient\",\n    \"identifier\": [\n      {\n        \"id\": \"NationalPersonIdentifier-0\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RNEC\",\n        \"value\": \"{{PacienteCC}}\"\n      }\n    ],\n    \"display\": \"{{NombreCompleto}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{PrescriptorCC}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": [\n        {\n          \"id\": \"PrescriberIdentifier\",\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PN\",\n                \"display\": \"Person number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                \"code\": \"CC\",\n                \"display\": \"Cédula ciudadanía\"\n              }\n            ]\n          },\n          \"value\": \"{{PrescriptorCC}}\"\n        }\n      ],\n      \"display\": \"{{NombreCompleto}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{CodigoPrestador}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"id\": \"OrganizationIdentifier\",\n          \"use\": \"official\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PRN\",\n                \"display\": \"Provider number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                \"code\": \"CodigoPrestador\",\n                \"display\": \"Código de habilitación de prestador de servicios de salud\"\n              }\n            ]\n          },\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n          \"value\": \"{{CodigoPrestador}}\",\n          \"period\": {\n            \"start\": \"2022-07-13\"\n          }\n        }\n      ],\n      \"display\": \"{{NombrePrestador}}\"\n    }\n  ],\n  \"performer\": [\n    {\n      \"function\": {\n        \"coding\": [\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationDispensePerformerFunction\",\n            \"code\": \"dispenser\"\n          }\n        ]\n      },\n      \"actor\": {\n        \"reference\": \"#GFA-{{NITGestorFarmaceutico}}\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n          \"value\": \"{{NITGestorFarmaceutico}}\"\n        },\n        \"display\": \"{{NombreGestorFarmaceutico}}\"\n      }\n    },\n    {\n      \"function\": {\n        \"coding\": [\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationDispensePerformerFunction\",\n            \"code\": \"payer\"\n          }\n        ]\n      },\n      \"actor\": {\n        \"reference\": \"#{{CodigoEAPB}}\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPB\",\n          \"value\": \"{{CodigoEAPB}}\"\n        },\n        \"display\": \"{{NombreEAPB}}\"\n      }\n    }\n  ],\n  \"location\": {\n    \"reference\": \"#{{CodigoSedeGestor}}\",\n    \"type\": \"Location\",\n    \"identifier\": {\n      \"use\": \"official\",\n      \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EntidadesNoREPS\",\n      \"value\": \"{{CodigoSedeGestor}}\"\n    },\n    \"display\": \"{{NombreSedeGestor}}\"\n  },\n  \"authorizingPrescription\": [\n    {\n      \"id\": \"MedicationRequestRDA\",\n      \"reference\": \"MedicationRequest/{{medicationRequestRDA_Id}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroPrescripcion\",\n        \"value\": \"{{NumeroPrescripcion}}\"\n      }\n    },\n    {\n      \"id\": \"MedicationRequestAddressing\",\n      \"reference\": \"MedicationRequest/{{MedicationRequestAddressing_ID}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroDireccionamiento\",\n        \"value\": \"{{NumeroDireccionamiento}}\"\n      }\n    },\n    {\n      \"id\": \"MedicationRequestScheduling\",\n      \"reference\": \"MedicationRequest/{{MedicationRequestScheduling_ID}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroProgramacion\",\n        \"value\": \"{{NumeroProgramacion}}\"\n      }\n    }\n  ],\n  \"quantity\": {\n    \"extension\": {\n      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n      \"valueQuantity\": {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n        \"code\": \"66\",\n        \"value\": 150,\n        \"unit\": \"TABLETA\"\n      }\n    },\n    \"value\": 21,\n    \"unit\": \"CAPSULA\",\n    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n    \"code\": \"14\"\n  },\n  \"whenHandedOver\": \"2026-08-05T14:30:00-05:00\",\n  \"receiver\": [\n    {\n      \"identifier\": {\n        \"id\": \"NationalPersonIdentifier-0\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/ColombianNationalPersonIdentifier\",\n        \"value\": \"{{PacienteCC}}\"\n      },\n      \"display\": \"{{NombreCompleto}}\"\n    }\n  ],\n  \"note\": [\n    {\n      \"text\": \"Medicamento dispensado sin inconvenientes. Paciente informado sobre posología y efectos secundarios.\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/$enviar-dispensacion",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "$enviar-dispensacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "enviar-dispensacion (pendiente)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();",
+              "if ((pm.response.code === 200 || pm.response.code === 201) && response.id) {",
+              "    let MedicationDispense_ID = response.id;",
+              "    console.log('ID extraído:', MedicationDispense_ID);",
+              "    pm.collectionVariables.set('MedicationDispense_ID', MedicationDispense_ID);",
+              "} else {",
+              "    console.log('No se encontró un MedicationDispense en la respuesta.');",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"MedicationDispense\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationDispenseRDA\"\n    ]\n  },\n  \"extension\": [\n    {\n      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n      \"valuePositiveInt\": 3\n    }\n  ],\n  \"identifier\": [\n    {\n      \"id\": \"PendingIdentifier\",\n      \"system\": \"https://example.org/NamingSystem/NumeroDispensacion\",\n      \"value\": \"{{NumeroDispensacionPendiente}}\"\n    }\n  ],\n  \"status\": \"completed\",\n  \"category\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n        \"code\": \"02\",\n        \"display\": \"Medicamento con registro sanitario\"\n      }\n    ]\n  },\n  \"type\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/PharmacySupplyType\",\n        \"code\": \"PENDIENTE\",\n        \"display\": \"Pendiente\"\n      }\n    ]\n  },\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUM\",\n        \"code\": \"1D1043691000100\",\n        \"display\": \"DEXTROSA 0.0500g/1 ml OTRAS SOLUCIONES INTRAVENOSA (BAXTER) BOLSA 250 ml/BOLSA X 1\"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{PacienteCC}}\",\n    \"type\": \"Patient\",\n    \"identifier\": [\n      {\n        \"id\": \"NationalPersonIdentifier-0\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RNEC\",\n        \"value\": \"{{PacienteCC}}\"\n      }\n    ],\n    \"display\": \"{{NombreCompleto}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{PrescriptorCC}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": [\n        {\n          \"id\": \"PrescriberIdentifier\",\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PN\",\n                \"display\": \"Person number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                \"code\": \"CC\",\n                \"display\": \"Cédula ciudadanía\"\n              }\n            ]\n          },\n          \"value\": \"{{PrescriptorCC}}\"\n        }\n      ],\n      \"display\": \"{{NombreCompleto}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{CodigoPrestador}}\",\n      \"type\": \"Organization\",\n      \"identifier\": [\n        {\n          \"id\": \"OrganizationIdentifier\",\n          \"use\": \"official\",\n          \"type\": {\n            \"coding\": [\n              {\n                \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                \"code\": \"PRN\",\n                \"display\": \"Provider number\"\n              },\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                \"code\": \"CodigoPrestador\",\n                \"display\": \"Código de habilitación de prestador de servicios de salud\"\n              }\n            ]\n          },\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n          \"value\": \"{{CodigoPrestador}}\",\n          \"period\": {\n            \"start\": \"2022-07-13\"\n          }\n        }\n      ],\n      \"display\": \"{{NombrePrestador}}\"\n    }\n  ],\n  \"performer\": [\n    {\n      \"function\": {\n        \"coding\": [\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationDispensePerformerFunction\",\n            \"code\": \"dispenser\"\n          }\n        ]\n      },\n      \"actor\": {\n        \"reference\": \"#GFA-{{NITGestorFarmaceutico}}\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n          \"value\": \"{{NITGestorFarmaceutico}}\"\n        },\n        \"display\": \"{{NombreGestorFarmaceutico}}\"\n      }\n    },\n    {\n      \"function\": {\n        \"coding\": [\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MedicationDispensePerformerFunction\",\n            \"code\": \"payer\"\n          }\n        ]\n      },\n      \"actor\": {\n        \"reference\": \"#{{CodigoEAPB}}\",\n        \"type\": \"Organization\",\n        \"identifier\": {\n          \"use\": \"official\",\n          \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPB\",\n          \"value\": \"{{CodigoEAPB}}\"\n        },\n        \"display\": \"{{NombreEAPB}}\"\n      }\n    }\n  ],\n  \"location\": {\n    \"reference\": \"#{{CodigoSedeGestor}}\",\n    \"type\": \"Location\",\n    \"identifier\": {\n      \"use\": \"official\",\n      \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EntidadesNoREPS\",\n      \"value\": \"{{CodigoSedeGestor}}\"\n    },\n    \"display\": \"{{NombreSedeGestor}}\"\n  },\n  \"authorizingPrescription\": [\n    {\n      \"id\": \"MedicationRequestRDA\",\n      \"reference\": \"MedicationRequest/{{medicationRequestRDA_Id}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroPrescripcion\",\n        \"value\": \"{{NumeroPrescripcion}}\"\n      }\n    },\n    {\n      \"id\": \"MedicationRequestAddressing\",\n      \"reference\": \"MedicationRequest/{{MedicationRequestAddressing_ID}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroDireccionamiento\",\n        \"value\": \"{{NumeroDireccionamiento}}\"\n      }\n    },\n    {\n      \"id\": \"MedicationRequestScheduling\",\n      \"reference\": \"MedicationRequest/{{MedicationRequestScheduling_ID}}\",\n      \"identifier\": {\n        \"system\": \"https://example.org/NamingSystem/NumeroProgramacion\",\n        \"value\": \"{{NumeroProgramacion}}\"\n      }\n    }\n  ],\n  \"quantity\": {\n    \"extension\": {\n      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n      \"valueQuantity\": {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n        \"code\": \"66\",\n        \"value\": 150,\n        \"unit\": \"TABLETA\"\n      }\n    },\n    \"value\": 21,\n    \"unit\": \"CAPSULA\",\n    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n    \"code\": \"14\"\n  },\n  \"whenHandedOver\": \"2026-08-05T14:30:00-05:00\",\n  \"note\": [\n    {\n      \"text\": \"Medicamento no entregado por existencias.\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/$enviar-dispensacion",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "$enviar-dispensacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-dispensacion-gf",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"gestorFarmaceutico\",\n            \"valueString\": \"GFA-{{NITGestorFarmaceutico}}\"\n        },\n        {\n            \"name\": \"whenHandedOver\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"{{CodigoEAPB}}\"\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de dispensaciones por gestor farmaceutico\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/$consultar-dispensacion-gf",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "$consultar-dispensacion-gf"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-dispensacion-paciente",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"whenHandedOver\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de dispensaciones por paciente\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/$consultar-dispensacion-paciente",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "$consultar-dispensacion-paciente"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar-dispensacion-eapb",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json",
+            "type": "text"
+          },
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"eapb\",\n            \"valueString\": \"{{CodigoEAPB}}\"\n        },\n        {\n            \"name\": \"whenHandedOver\",\n            \"part\": [\n                {\n                    \"name\": \"start\",\n                    \"valueString\": \"2024-01-01\"\n                },\n                {\n                    \"name\": \"end\",\n                    \"valueString\": \"2026-12-31\"\n                }\n            ]\n        },\n        {\n            \"name\": \"identifier\",\n            \"part\": [\n                {\n                    \"name\": \"type\",\n                    \"valueString\": \"CC\"\n                },\n                {\n                    \"name\": \"value\",\n                    \"valueString\": \"{{PacienteCC}}\"\n                }\n            ]\n        },\n        {\n            \"name\": \"humanuser\",\n            \"valueString\": \"{{HumanUser}}\"\n        },\n        {\n            \"name\": \"reason\",\n            \"valueString\": \"Consulta de dispensaciones por EAPB\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/$consultar-dispensacion-eapb",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "$consultar-dispensacion-eapb"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resource/{id}/revinclude",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/{{medicationRequestRDA_Id}}/$revinclude",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "{{medicationRequestRDA_Id}}",
+            "$revinclude"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resource/{id}/everything",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/{{MedicationDispense_ID}}/$everything",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "{{MedicationDispense_ID}}",
+            "$everything"
+          ],
+          "query": [
+            {
+              "key": "code",
+              "value": "{{code}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "anular-direccionamiento",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/{{MedicationRequestAddressing_ID}}/$anular-direccionamiento",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "{{MedicationRequestAddressing_ID}}",
+            "$anular-direccionamiento"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "anular-programacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/MedicationRequest/{{MedicationRequestScheduling_ID}}/$anular-programacion",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationRequest",
+            "{{MedicationRequestScheduling_ID}}",
+            "$anular-programacion"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "anular-dispensacion",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{bearerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Ocp-Apim-Subscription-Key",
+            "value": "{{APIMsubsKey}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{APIurl}}/MedicationDispense/{{MedicationDispense_ID}}/$anular-dispensacion",
+          "host": [
+            "{{APIurl}}"
+          ],
+          "path": [
+            "MedicationDispense",
+            "{{MedicationDispense_ID}}",
+            "$anular-dispensacion"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearerToken",
+      "value": "<PEDIR AL EQUIPO DE INTEROPERABILIDAD>"
+    },
+    {
+      "key": "APIurl",
+      "value": "https://sandbox.ihcecol.gov.co/ihce"
+    },
+    {
+      "key": "APIMsubsKey",
+      "value": "<PEDIR AL EQUIPO DE INTEROPERABILIDAD>"
+    },
+    {
+      "key": "PacienteCC",
+      "value": ""
+    },
+    {
+      "key": "PrescriptorCC",
+      "value": ""
+    },
+    {
+      "key": "NombreCompleto",
+      "value": ""
+    },
+    {
+      "key": "DireccionEntrega",
+      "value": ""
+    },
+    {
+      "key": "CodigoPrestador",
+      "value": ""
+    },
+    {
+      "key": "NombrePrestador",
+      "value": ""
+    },
+    {
+      "key": "NITGestorFarmaceutico",
+      "value": ""
+    },
+    {
+      "key": "CodigoGestorFarmaceutico",
+      "value": ""
+    },
+    {
+      "key": "NombreGestorFarmaceutico",
+      "value": ""
+    },
+    {
+      "key": "CodigoSedeGestor",
+      "value": ""
+    },
+    {
+      "key": "NombreSedeGestor",
+      "value": ""
+    },
+    {
+      "key": "CodigoEAPB",
+      "value": ""
+    },
+    {
+      "key": "NombreEAPB",
+      "value": ""
+    },
+    {
+      "key": "NumeroDispensacion",
+      "value": ""
+    },
+    {
+      "key": "NumeroDispensacionPendiente",
+      "value": ""
+    },
+    {
+      "key": "IdOrdenExterna",
+      "value": ""
+    },
+    {
+      "key": "NumeroPrescripcion",
+      "value": ""
+    },
+    {
+      "key": "NumeroDireccionamientoBase",
+      "value": ""
+    },
+    {
+      "key": "NumeroDireccionamiento",
+      "value": ""
+    },
+    {
+      "key": "NumeroProgramacionBase",
+      "value": ""
+    },
+    {
+      "key": "NumeroProgramacion",
+      "value": ""
+    },
+    {
+      "key": "HumanUser",
+      "value": ""
+    },
+    {
+      "key": "ConditionRDA_Id",
+      "value": ""
+    },
+    {
+      "key": "medicationRequestRDA_Id",
+      "value": ""
+    },
+    {
+      "key": "CompositionAmbulatoryRDA_Id",
+      "value": ""
+    },
+    {
+      "key": "clientid",
+      "value": "<PEDIR AL EQUIPO DE INTEROPERABILIDAD>"
+    },
+    {
+      "key": "clientsecret",
+      "value": "<PEDIR AL EQUIPO DE INTEROPERABILIDAD>"
+    },
+    {
+      "key": "tenantid",
+      "value": "{{tenantid}}"
+    },
+    {
+      "key": "scope",
+      "value": "api://ca9a5155-3135-4e44-a644-b92175eb4d21/.default"
+    },
+    {
+      "key": "MedicationRequestAddressing_ID",
+      "value": ""
+    }
+  ]
+}

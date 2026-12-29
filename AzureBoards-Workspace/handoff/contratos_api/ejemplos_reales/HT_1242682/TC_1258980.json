@@ -1,0 +1,146 @@
+{
+  "tc": 1258980,
+  "titulo": "Retransmisión de errores de negocio e infraestructura del Ministerio de Salud a través del proxy",
+  "llamadas": [
+    {
+      "metodo": "POST",
+      "url": "https://api.labsura.com/interoperability/v1/composition/prescripcion",
+      "x_apikey": "válido (desarrollo)",
+      "request_body": {
+        "resourceType": "Parameters",
+        "parameter": [
+          {
+            "name": "eapb",
+            "valueString": "EPS010"
+          },
+          {
+            "name": "authoredOn",
+            "part": [
+              {
+                "name": "start",
+                "valueString": "2026-13-45"
+              },
+              {
+                "name": "end",
+                "valueString": "fecha-invalida"
+              }
+            ]
+          },
+          {
+            "name": "identifier",
+            "part": [
+              {
+                "name": "type",
+                "valueString": "CC"
+              },
+              {
+                "name": "value",
+                "valueString": ""
+              }
+            ]
+          },
+          {
+            "name": "lastUpdated",
+            "part": [
+              {
+                "name": "start",
+                "valueString": "2024-01-01"
+              },
+              {
+                "name": "end",
+                "valueString": "2026-12-31"
+              }
+            ]
+          },
+          {
+            "name": "reason",
+            "valueString": "Consulta de prescripciones RDA por EAPB"
+          }
+        ]
+      },
+      "hora_cot": "2026-11-10 11:14:47",
+      "status": 400,
+      "ms": 4356,
+      "response": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "severity": "error",
+            "code": "invalid",
+            "details": {
+              "coding": [
+                {
+                  "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ErrorsRDA",
+                  "code": "err-000"
+                }
+              ],
+              "text": "The parameter 'authoredOn' has an invalid date format."
+            },
+            "expression": [
+              "Undefined"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metodo": "POST",
+      "url": "https://api.labsura.com/interoperability/v1/composition/prescripcion",
+      "x_apikey": "válido (desarrollo)",
+      "request_body": {
+        "resourceType": "Parameters",
+        "parameter": []
+      },
+      "hora_cot": "2026-11-10 11:14:51",
+      "status": 400,
+      "ms": 732,
+      "response": {
+        "resourceType": "OperationOutcome",
+        "issue": [
+          {
+            "severity": "error",
+            "code": "invalid",
+            "details": {
+              "coding": [
+                {
+                  "system": "https://fhir.minsalud.gov.co/rda/CodeSystem/ErrorsRDA",
+                  "code": "err-000"
+                }
+              ],
+              "text": "There are missing or empty parameters: eapb"
+            },
+            "expression": [
+              "Undefined"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "resultado": [
+    [
+      "Fechas inválidas: retransmite 4xx",
+      "4xx",
+      400,
+      "PASA"
+    ],
+    [
+      "Parameters sin parámetros: retransmite 4xx",
+      "4xx",
+      400,
+      "PASA"
+    ],
+    [
+      "Cuerpo del error retransmitido",
+      "Detalle del error",
+      "{\"resourceType\": \"OperationOutcome\", \"issue\": [{\"severity\": \"error\", \"code\": \"invalid\", \"details\": {\"coding\": [{\"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ErrorsRDA\", \"code\": \"err-000\"}], \"text\": \"The parameter 'authoredOn' has an invalid date format.\"}, \"expression\": [\"Undefined\"]}]}",
+      "PASA"
+    ],
+    [
+      "Error 5xx del Ministerio",
+      "Retransmitir 5xx",
+      "No simulable desde QA: requiere apoyo de desarrollo",
+      "PENDIENTE"
+    ]
+  ]
+}

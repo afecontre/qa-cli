@@ -1,0 +1,14 @@
+{
+  "messageId": "23614722241916486",
+  "publicado_utc": "2026-11-25T20:27:47Z",
+  "publicado_cot": "2026-11-25 15:27:47",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795638461",
+    "lastUpdatedTime": "Wed, 25 Nov 2026 20:27:47 UTC",
+    "origen": "QA-flujo completo RDA"
+  }
+}

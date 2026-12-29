@@ -1,0 +1,20 @@
+[
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "Manual",
+    "id_hus": "1167220, 1167221, 1167222, 1167223, 1167224, 1167225, 1167226, 1167229, 1167230, 1167231, 1167232, 1167233, 1167234, 1167235, 1167236, 1167237, 1167239, 1167240, 1167241, 1167243, 1167244, 1167245, 1167246, 1167247, 1167248, 1167251, 1167252, 1167253, 1167255, 1167256, 1167257, 1167263, 1167264, 1167265, 1167266, 1167269, 1167270, 1167271, 1167272, 1167273, 1167274, 1167275, 1167276, 1167277, 1167278, 1167279, 1167280, 1167281",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Manual. (48 Casos de prueba)",
+    "roles": ""
+  },
+  {
+    "tipo_prueba": [
+      "Integración"
+    ],
+    "tipo_ejecucion": "",
+    "id_hus": "1223293",
+    "actividades": "Clasificacion oficial ADO: Nivel de prueba=Integración, Tipo de ejecucion=Híbrido. (1 Casos de prueba) NOTA: el valor real de ADO no corresponde a ninguna de las 2 casillas de la plantilla (Manual/Automatizada); se deja sin marcar para no falsear el dato.",
+    "roles": ""
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "messageId": "23616292540067774",
+  "publicado_utc": "2026-11-25T22:30:10Z",
+  "publicado_cot": "2026-11-25 17:30:10",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795645810",
+    "lastUpdatedTime": "Wed, 25 Nov 2026 22:30:10 UTC",
+    "origen": "QA-casos bundle sin_practitioner"
+  },
+  "caso": "sin_practitioner",
+  "titulo": "TC 1258891 - Bundle sin Practitioner",
+  "datos": "paciente CC 1037594346; authoredOn 2026-01-02 a 2026-02-11; IPS 0500111628; prescriptor CC 71391945 sin referencia; sin referencias gubernamentales"
+}

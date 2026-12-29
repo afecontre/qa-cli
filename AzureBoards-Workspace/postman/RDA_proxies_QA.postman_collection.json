@@ -1,0 +1,869 @@
+{
+  "info": {
+    "name": "RDA Medicamentos - API madre (QA)",
+    "description": "API madre de RDA Medicamentos (QA). 1-4: proxies Apigee (HT 1242680/81/82/83). 5: inspeccion de referencias del Bundle (HT 1242640/41/43). 6: contrato de errores. 7: Google Cloud (Pub/Sub y FHIR store; requiere GCP). El sandbox del Ministerio esta en handoff/contratos_api/minsalud_sandbox.postman_collection.json. Sin credenciales: ponerlas en el environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "uid",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Recepción (HT 1242680)",
+      "item": [
+        {
+          "name": "POST addressing/medications - Bundle válido (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_recepcion}}"
+              }
+            ],
+            "description": "Espera un Bundle collection con el MedicationRequestAddressing. Un MedicationRequest suelto da 400.",
+            "url": {
+              "raw": "{{base_url}}/addressing/medications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addressing",
+                "medications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationRequest\",\n        \"meta\": {\n          \"profile\": [\n            \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n          ]\n        },\n        \"identifier\": [\n          {\n            \"system\": \"https://saludweb.com\",\n            \"value\": \"QA-{{uid}}\"\n          }\n        ],\n        \"status\": \"active\",\n        \"intent\": \"order\",\n        \"category\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n                \"code\": \"02\",\n                \"display\": \"Medicamento con registro sanitario\"\n              }\n            ]\n          }\n        ],\n        \"reportedBoolean\": true,\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n              \"code\": \"{{med_codigo}}\",\n              \"display\": \"{{med_nombre}}\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"#CC-{{pac_doc}}\",\n          \"type\": \"Patient\",\n          \"identifier\": {\n            \"id\": \"NationalPersonIdentifier-0\",\n            \"use\": \"official\",\n            \"type\": {\n              \"coding\": [\n                {\n                  \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                  \"code\": \"PN\",\n                  \"display\": \"Person number\"\n                },\n                {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                  \"code\": \"CC\",\n                  \"display\": \"Cédula ciudadanía\"\n                }\n              ]\n            },\n            \"value\": \"{{pac_doc}}\"\n          },\n          \"display\": \"{{pac_nombre}}\"\n        },\n        \"supportingInformation\": [\n          {\n            \"id\": \"PrescriberPractitioner\",\n            \"reference\": \"#CC-{{pres_doc}}\",\n            \"type\": \"Practitioner\",\n            \"identifier\": {\n              \"id\": \"PrescriberIdentifier\",\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PN\",\n                    \"display\": \"Person number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                    \"code\": \"CC\",\n                    \"display\": \"Cédula ciudadanía\"\n                  }\n                ]\n              },\n              \"value\": \"{{pres_doc}}\"\n            },\n            \"display\": \"{{pres_nombre}}\"\n          },\n          {\n            \"id\": \"CareDeliveryOrganization\",\n            \"reference\": \"#{{ips_reps}}\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"id\": \"OrganizationIdentifier\",\n              \"use\": \"official\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PRN\",\n                    \"display\": \"Provider number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                    \"code\": \"CodigoPrestador\",\n                    \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                  }\n                ]\n              },\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n              \"value\": \"{{ips_reps}}\"\n            },\n            \"display\": \"{{ips_nombre}}\"\n          }\n        ],\n        \"authoredOn\": \"{{authored_on}}\",\n        \"requester\": {\n          \"reference\": \"#{{eapb_codigo}}\",\n          \"type\": \"Organization\",\n          \"identifier\": {\n            \"id\": \"OrganizationIdentifier\",\n            \"use\": \"official\",\n            \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n            \"value\": \"{{eapb_codigo}}\"\n          },\n          \"display\": \"{{eapb_nombre}}\"\n        },\n        \"reasonCode\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n                \"code\": \"16\",\n                \"display\": \"TRATAMIENTO\"\n              }\n            ]\n          }\n        ],\n        \"basedOn\": [\n          {\n            \"type\": \"MedicationRequest\",\n            \"identifier\": {\n              \"system\": \"https://ipsa.com\",\n              \"value\": \"{{uid}}\"\n            }\n          }\n        ],\n        \"groupIdentifier\": {\n          \"system\": \"https://ipsa.com\",\n          \"value\": \"{{uid}}\"\n        },\n        \"dispenseRequest\": {\n          \"extension\": [\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n              \"valueQuantity\": {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n                \"code\": \"66\",\n                \"value\": 30,\n                \"unit\": \"TABLETA\"\n              }\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n              \"valuePositiveInt\": 5\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n              \"valueAddress\": {\n                \"city\": \"Bogotá D.C.\",\n                \"_city\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11001\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"state\": \"Cundinamarca\",\n                \"_state\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"country\": \"Colombia\",\n                \"_country\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                        \"code\": \"170\",\n                        \"display\": \"Colombia\"\n                      }\n                    }\n                  ]\n                }\n              }\n            }\n          ],\n          \"validityPeriod\": {\n            \"end\": \"{{validity_end}}\"\n          },\n          \"numberOfRepeatsAllowed\": 6,\n          \"performer\": {\n            \"reference\": \"#GFA-{{gest_nit}}\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n              \"value\": \"{{gest_nit}}\"\n            },\n            \"display\": \"{{gest_nombre}}\"\n          }\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Datos nuevos en cada envio (dedup del micro y del Ministerio: medicamento+paciente+farmacia+EAPB+authoredOn+validityPeriod.end)",
+                  "const uid = Date.now().toString();",
+                  "const d = new Date(); d.setDate(d.getDate() - Math.floor(Math.random() * 300));",
+                  "const e = new Date(); e.setDate(e.getDate() + 30 + Math.floor(Math.random() * 300));",
+                  "pm.collectionVariables.set('uid', uid);",
+                  "pm.variables.set('uid', uid);",
+                  "pm.variables.set('authored_on', d.toISOString().slice(0, 10));",
+                  "pm.variables.set('validity_end', e.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST addressing/medications - Bundle con body de Vicent (acoplado, con contained)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_recepcion}}"
+              }
+            ],
+            "description": "Body que paso Vicent (MedicationRequest acoplado con Patient/, Practitioner/, Encounter/, Composition/ y requester Organization/), envuelto en un Bundle collection porque el proxy de recepcion lo exige. Perfil MedicationRequestAddressingRDA. Se agrego el arreglo contained con las Organization #0500104259 y #GFA-860007336: sin el, el Healthcare API responde 'contained reference target doesn't exist'. Con este body la recepcion respondio OK el 2026-11-24.",
+            "url": {
+              "raw": "{{base_url}}/addressing/medications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addressing",
+                "medications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationRequest\",\n        \"meta\": {\n          \"profile\": [\n            \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressingRDA\"\n          ]\n        },\n        \"identifier\": [\n          {\n            \"system\": \"https://saludweb.com\",\n            \"value\": \"34-318338612-281226\"\n          }\n        ],\n        \"status\": \"active\",\n        \"intent\": \"order\",\n        \"category\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n                \"code\": \"02\",\n                \"display\": \"Medicamento con registro sanitario\"\n              }\n            ]\n          }\n        ],\n        \"reportedBoolean\": true,\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n              \"code\": \"1L102552\",\n              \"display\": \"LEVOTIROXINA 75-µg/1- U TABLETAS DE LIBERACIÓN NO MODIFICADA ORAL\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"Patient/8b3fe2ea-fc0f-798f-ba6e-267f029e973e\",\n          \"type\": \"Patient\",\n          \"identifier\": {\n            \"id\": \"NationalPersonIdentifier-0\",\n            \"use\": \"official\",\n            \"type\": {\n              \"coding\": [\n                {\n                  \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                  \"code\": \"PN\",\n                  \"display\": \"Person number\"\n                },\n                {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                  \"code\": \"CC\",\n                  \"display\": \"Cédula ciudadanía\"\n                }\n              ]\n            },\n            \"value\": \"1037600201\"\n          },\n          \"display\": \"Diana Marcela Gutierrez Páreja\"\n        },\n        \"encounter\": {\n          \"reference\": \"Encounter/e5f1ee9d-a39b-4b48-96bf-e9170dddcbae\"\n        },\n        \"supportingInformation\": [\n          {\n            \"id\": \"ReferenceRDA\",\n            \"reference\": \"Composition/35761e99-3134-4f1d-9c82-de8440518040\",\n            \"type\": \"Composition\"\n          },\n          {\n            \"id\": \"PrescriberPractitioner\",\n            \"reference\": \"Practitioner/edf0e204-c48a-439b-4af1-9450695e52d4\",\n            \"type\": \"Practitioner\",\n            \"identifier\": {\n              \"id\": \"PrescriberIdentifier\",\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PN\",\n                    \"display\": \"Person number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                    \"code\": \"CC\",\n                    \"display\": \"Cédula ciudadanía\"\n                  }\n                ]\n              },\n              \"value\": \"71391945\"\n            },\n            \"display\": \"BAYRON DAVID CANO SALAZAR\"\n          },\n          {\n            \"id\": \"CareDeliveryOrganization\",\n            \"reference\": \"#0500104259\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"id\": \"OrganizationIdentifier\",\n              \"use\": \"official\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PRN\",\n                    \"display\": \"Provider number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                    \"code\": \"CodigoPrestador\",\n                    \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                  }\n                ]\n              },\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n              \"value\": \"0500104259\"\n            },\n            \"display\": \"Servicios de Canción IPS Suramericana S.A.S\"\n          }\n        ],\n        \"authoredOn\": \"2026-07-22\",\n        \"requester\": {\n          \"reference\": \"Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687\",\n          \"type\": \"Organization\",\n          \"identifier\": {\n            \"id\": \"OrganizationIdentifier\",\n            \"use\": \"official\",\n            \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n            \"value\": \"EPS010\"\n          },\n          \"display\": \"EPS Y MEDICINA PREPAGADA SURAMERICANA S.A.\"\n        },\n        \"reasonCode\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n                \"code\": \"16\",\n                \"display\": \"TRATAMIENTO\"\n              }\n            ]\n          }\n        ],\n        \"basedOn\": [\n          {\n            \"reference\": \"MedicationRequest/5ae29d2d-e54c-4d3e-b6b6-7669344e32f0\",\n            \"type\": \"MedicationRequest\",\n            \"identifier\": {\n              \"system\": \"https://ipsa.com\",\n              \"value\": \"0001234\"\n            }\n          }\n        ],\n        \"groupIdentifier\": {\n          \"system\": \"https://ipsa.com\",\n          \"value\": \"0001234\"\n        },\n        \"dispenseRequest\": {\n          \"extension\": [\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n              \"valueQuantity\": {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n                \"code\": \"66\",\n                \"value\": 30,\n                \"unit\": \"TABLETA\"\n              }\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n              \"valuePositiveInt\": 5\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n              \"valueAddress\": {\n                \"city\": \"Bogotá D.C.\",\n                \"_city\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11001\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"state\": \"Cundinamarca\",\n                \"_state\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"country\": \"Colombia\",\n                \"_country\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                        \"code\": \"170\",\n                        \"display\": \"Colombia\"\n                      }\n                    }\n                  ]\n                }\n              }\n            }\n          ],\n          \"validityPeriod\": {\n            \"end\": \"2026-09-29\"\n          },\n          \"numberOfRepeatsAllowed\": 6,\n          \"performer\": {\n            \"reference\": \"#GFA-860007336\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n              \"value\": \"860007336\"\n            },\n            \"display\": \"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\"\n          }\n        },\n        \"contained\": [\n          {\n            \"resourceType\": \"Organization\",\n            \"id\": \"0500104259\",\n            \"identifier\": [\n              {\n                \"use\": \"official\",\n                \"type\": {\n                  \"coding\": [\n                    {\n                      \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                      \"code\": \"PRN\",\n                      \"display\": \"Provider number\"\n                    },\n                    {\n                      \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                      \"code\": \"CodigoPrestador\",\n                      \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                    }\n                  ]\n                },\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n                \"value\": \"0500104259\"\n              }\n            ],\n            \"name\": \"Servicios de Canción IPS Suramericana S.A.S\"\n          },\n          {\n            \"resourceType\": \"Organization\",\n            \"id\": \"GFA-860007336\",\n            \"identifier\": [\n              {\n                \"use\": \"official\",\n                \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n                \"value\": \"860007336\"\n              }\n            ],\n            \"name\": \"SF LA AGUACATALA - MEDELLIN - COLSUBSIDIO\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST addressing/medications - recurso suelto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_recepcion}}"
+              }
+            ],
+            "description": "Negativo: no es un Bundle.",
+            "url": {
+              "raw": "{{base_url}}/addressing/medications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addressing",
+                "medications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"MedicationRequest\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n    ]\n  },\n  \"identifier\": [\n    {\n      \"system\": \"https://saludweb.com\",\n      \"value\": \"QA-{{uid}}\"\n    }\n  ],\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n          \"code\": \"02\",\n          \"display\": \"Medicamento con registro sanitario\"\n        }\n      ]\n    }\n  ],\n  \"reportedBoolean\": true,\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n        \"code\": \"{{med_codigo}}\",\n        \"display\": \"{{med_nombre}}\"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{pac_doc}}\",\n    \"type\": \"Patient\",\n    \"identifier\": {\n      \"id\": \"NationalPersonIdentifier-0\",\n      \"use\": \"official\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n            \"code\": \"PN\",\n            \"display\": \"Person number\"\n          },\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n            \"code\": \"CC\",\n            \"display\": \"Cédula ciudadanía\"\n          }\n        ]\n      },\n      \"value\": \"{{pac_doc}}\"\n    },\n    \"display\": \"{{pac_nombre}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{pres_doc}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": {\n        \"id\": \"PrescriberIdentifier\",\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"value\": \"{{pres_doc}}\"\n      },\n      \"display\": \"{{pres_nombre}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{ips_reps}}\",\n      \"type\": \"Organization\",\n      \"identifier\": {\n        \"id\": \"OrganizationIdentifier\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PRN\",\n              \"display\": \"Provider number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n              \"code\": \"CodigoPrestador\",\n              \"display\": \"Código de habilitación de prestador de servicios de salud\"\n            }\n          ]\n        },\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n        \"value\": \"{{ips_reps}}\"\n      },\n      \"display\": \"{{ips_nombre}}\"\n    }\n  ],\n  \"authoredOn\": \"{{authored_on}}\",\n  \"requester\": {\n    \"reference\": \"#{{eapb_codigo}}\",\n    \"type\": \"Organization\",\n    \"identifier\": {\n      \"id\": \"OrganizationIdentifier\",\n      \"use\": \"official\",\n      \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n      \"value\": \"{{eapb_codigo}}\"\n    },\n    \"display\": \"{{eapb_nombre}}\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n          \"code\": \"16\",\n          \"display\": \"TRATAMIENTO\"\n        }\n      ]\n    }\n  ],\n  \"basedOn\": [\n    {\n      \"type\": \"MedicationRequest\",\n      \"identifier\": {\n        \"system\": \"https://ipsa.com\",\n        \"value\": \"{{uid}}\"\n      }\n    }\n  ],\n  \"groupIdentifier\": {\n    \"system\": \"https://ipsa.com\",\n    \"value\": \"{{uid}}\"\n  },\n  \"dispenseRequest\": {\n    \"extension\": [\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n        \"valueQuantity\": {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n          \"code\": \"66\",\n          \"value\": 30,\n          \"unit\": \"TABLETA\"\n        }\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n        \"valuePositiveInt\": 5\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n        \"valueAddress\": {\n          \"city\": \"Bogotá D.C.\",\n          \"_city\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11001\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"state\": \"Cundinamarca\",\n          \"_state\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"country\": \"Colombia\",\n          \"_country\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                  \"code\": \"170\",\n                  \"display\": \"Colombia\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    ],\n    \"validityPeriod\": {\n      \"end\": \"{{validity_end}}\"\n    },\n    \"numberOfRepeatsAllowed\": 6,\n    \"performer\": {\n      \"reference\": \"#GFA-{{gest_nit}}\",\n      \"type\": \"Organization\",\n      \"identifier\": {\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n        \"value\": \"{{gest_nit}}\"\n      },\n      \"display\": \"{{gest_nombre}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Datos nuevos en cada envio (dedup del micro y del Ministerio: medicamento+paciente+farmacia+EAPB+authoredOn+validityPeriod.end)",
+                  "const uid = Date.now().toString();",
+                  "const d = new Date(); d.setDate(d.getDate() - Math.floor(Math.random() * 300));",
+                  "const e = new Date(); e.setDate(e.getDate() + 30 + Math.floor(Math.random() * 300));",
+                  "pm.collectionVariables.set('uid', uid);",
+                  "pm.variables.set('uid', uid);",
+                  "pm.variables.set('authored_on', d.toISOString().slice(0, 10));",
+                  "pm.variables.set('validity_end', e.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST addressing/medications - sin apikey (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base_url}}/addressing/medications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addressing",
+                "medications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Bundle\",\n  \"type\": \"collection\",\n  \"entry\": [\n    {\n      \"resource\": {\n        \"resourceType\": \"MedicationRequest\",\n        \"meta\": {\n          \"profile\": [\n            \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n          ]\n        },\n        \"identifier\": [\n          {\n            \"system\": \"https://saludweb.com\",\n            \"value\": \"QA-{{uid}}\"\n          }\n        ],\n        \"status\": \"active\",\n        \"intent\": \"order\",\n        \"category\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n                \"code\": \"02\",\n                \"display\": \"Medicamento con registro sanitario\"\n              }\n            ]\n          }\n        ],\n        \"reportedBoolean\": true,\n        \"medicationCodeableConcept\": {\n          \"coding\": [\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n              \"code\": \"{{med_codigo}}\",\n              \"display\": \"{{med_nombre}}\"\n            }\n          ]\n        },\n        \"subject\": {\n          \"reference\": \"#CC-{{pac_doc}}\",\n          \"type\": \"Patient\",\n          \"identifier\": {\n            \"id\": \"NationalPersonIdentifier-0\",\n            \"use\": \"official\",\n            \"type\": {\n              \"coding\": [\n                {\n                  \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                  \"code\": \"PN\",\n                  \"display\": \"Person number\"\n                },\n                {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                  \"code\": \"CC\",\n                  \"display\": \"Cédula ciudadanía\"\n                }\n              ]\n            },\n            \"value\": \"{{pac_doc}}\"\n          },\n          \"display\": \"{{pac_nombre}}\"\n        },\n        \"supportingInformation\": [\n          {\n            \"id\": \"PrescriberPractitioner\",\n            \"reference\": \"#CC-{{pres_doc}}\",\n            \"type\": \"Practitioner\",\n            \"identifier\": {\n              \"id\": \"PrescriberIdentifier\",\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PN\",\n                    \"display\": \"Person number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n                    \"code\": \"CC\",\n                    \"display\": \"Cédula ciudadanía\"\n                  }\n                ]\n              },\n              \"value\": \"{{pres_doc}}\"\n            },\n            \"display\": \"{{pres_nombre}}\"\n          },\n          {\n            \"id\": \"CareDeliveryOrganization\",\n            \"reference\": \"#{{ips_reps}}\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"id\": \"OrganizationIdentifier\",\n              \"use\": \"official\",\n              \"type\": {\n                \"coding\": [\n                  {\n                    \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n                    \"code\": \"PRN\",\n                    \"display\": \"Provider number\"\n                  },\n                  {\n                    \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n                    \"code\": \"CodigoPrestador\",\n                    \"display\": \"Código de habilitación de prestador de servicios de salud\"\n                  }\n                ]\n              },\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n              \"value\": \"{{ips_reps}}\"\n            },\n            \"display\": \"{{ips_nombre}}\"\n          }\n        ],\n        \"authoredOn\": \"{{authored_on}}\",\n        \"requester\": {\n          \"reference\": \"#{{eapb_codigo}}\",\n          \"type\": \"Organization\",\n          \"identifier\": {\n            \"id\": \"OrganizationIdentifier\",\n            \"use\": \"official\",\n            \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n            \"value\": \"{{eapb_codigo}}\"\n          },\n          \"display\": \"{{eapb_nombre}}\"\n        },\n        \"reasonCode\": [\n          {\n            \"coding\": [\n              {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n                \"code\": \"16\",\n                \"display\": \"TRATAMIENTO\"\n              }\n            ]\n          }\n        ],\n        \"basedOn\": [\n          {\n            \"type\": \"MedicationRequest\",\n            \"identifier\": {\n              \"system\": \"https://ipsa.com\",\n              \"value\": \"{{uid}}\"\n            }\n          }\n        ],\n        \"groupIdentifier\": {\n          \"system\": \"https://ipsa.com\",\n          \"value\": \"{{uid}}\"\n        },\n        \"dispenseRequest\": {\n          \"extension\": [\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n              \"valueQuantity\": {\n                \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n                \"code\": \"66\",\n                \"value\": 30,\n                \"unit\": \"TABLETA\"\n              }\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n              \"valuePositiveInt\": 5\n            },\n            {\n              \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n              \"valueAddress\": {\n                \"city\": \"Bogotá D.C.\",\n                \"_city\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11001\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"state\": \"Cundinamarca\",\n                \"_state\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                        \"code\": \"11\",\n                        \"display\": \"BOGOTÁ, D.C.\"\n                      }\n                    }\n                  ]\n                },\n                \"country\": \"Colombia\",\n                \"_country\": {\n                  \"extension\": [\n                    {\n                      \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                      \"valueCoding\": {\n                        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                        \"code\": \"170\",\n                        \"display\": \"Colombia\"\n                      }\n                    }\n                  ]\n                }\n              }\n            }\n          ],\n          \"validityPeriod\": {\n            \"end\": \"{{validity_end}}\"\n          },\n          \"numberOfRepeatsAllowed\": 6,\n          \"performer\": {\n            \"reference\": \"#GFA-{{gest_nit}}\",\n            \"type\": \"Organization\",\n            \"identifier\": {\n              \"use\": \"official\",\n              \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n              \"value\": \"{{gest_nit}}\"\n            },\n            \"display\": \"{{gest_nombre}}\"\n          }\n        }\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Datos nuevos en cada envio (dedup del micro y del Ministerio: medicamento+paciente+farmacia+EAPB+authoredOn+validityPeriod.end)",
+                  "const uid = Date.now().toString();",
+                  "const d = new Date(); d.setDate(d.getDate() - Math.floor(Math.random() * 300));",
+                  "const e = new Date(); e.setDate(e.getDate() + 30 + Math.floor(Math.random() * 300));",
+                  "pm.collectionVariables.set('uid', uid);",
+                  "pm.variables.set('uid', uid);",
+                  "pm.variables.set('authored_on', d.toISOString().slice(0, 10));",
+                  "pm.variables.set('validity_end', e.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rechaza sin apikey', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Envío al Ministerio (HT 1242681)",
+      "item": [
+        {
+          "name": "POST medication/addressing - desacoplado (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "Un duplicado (mismo medicamento+paciente+farmacia+EAPB+authoredOn+validityPeriod.end) devuelve 409. El pre-request varía fechas en cada envío.",
+            "url": {
+              "raw": "{{base_url}}/medication/addressing",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "medication",
+                "addressing"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"MedicationRequest\",\n  \"meta\": {\n    \"profile\": [\n      \"https://fhir.minsalud.gov.co/rda/StructureDefinition/MedicationRequestAddressing\"\n    ]\n  },\n  \"identifier\": [\n    {\n      \"system\": \"https://saludweb.com\",\n      \"value\": \"QA-{{uid}}\"\n    }\n  ],\n  \"status\": \"active\",\n  \"intent\": \"order\",\n  \"category\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianHealthTechnologyCategory\",\n          \"code\": \"02\",\n          \"display\": \"Medicamento con registro sanitario\"\n        }\n      ]\n    }\n  ],\n  \"reportedBoolean\": true,\n  \"medicationCodeableConcept\": {\n    \"coding\": [\n      {\n        \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/IUMPrimerNivel\",\n        \"code\": \"{{med_codigo}}\",\n        \"display\": \"{{med_nombre}}\"\n      }\n    ]\n  },\n  \"subject\": {\n    \"reference\": \"#CC-{{pac_doc}}\",\n    \"type\": \"Patient\",\n    \"identifier\": {\n      \"id\": \"NationalPersonIdentifier-0\",\n      \"use\": \"official\",\n      \"type\": {\n        \"coding\": [\n          {\n            \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n            \"code\": \"PN\",\n            \"display\": \"Person number\"\n          },\n          {\n            \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n            \"code\": \"CC\",\n            \"display\": \"Cédula ciudadanía\"\n          }\n        ]\n      },\n      \"value\": \"{{pac_doc}}\"\n    },\n    \"display\": \"{{pac_nombre}}\"\n  },\n  \"supportingInformation\": [\n    {\n      \"id\": \"PrescriberPractitioner\",\n      \"reference\": \"#CC-{{pres_doc}}\",\n      \"type\": \"Practitioner\",\n      \"identifier\": {\n        \"id\": \"PrescriberIdentifier\",\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/RETHUS\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PN\",\n              \"display\": \"Person number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianPersonIdentifier\",\n              \"code\": \"CC\",\n              \"display\": \"Cédula ciudadanía\"\n            }\n          ]\n        },\n        \"value\": \"{{pres_doc}}\"\n      },\n      \"display\": \"{{pres_nombre}}\"\n    },\n    {\n      \"id\": \"CareDeliveryOrganization\",\n      \"reference\": \"#{{ips_reps}}\",\n      \"type\": \"Organization\",\n      \"identifier\": {\n        \"id\": \"OrganizationIdentifier\",\n        \"use\": \"official\",\n        \"type\": {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n              \"code\": \"PRN\",\n              \"display\": \"Provider number\"\n            },\n            {\n              \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ColombianOrganizationIdentifiers\",\n              \"code\": \"CodigoPrestador\",\n              \"display\": \"Código de habilitación de prestador de servicios de salud\"\n            }\n          ]\n        },\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/REPS\",\n        \"value\": \"{{ips_reps}}\"\n      },\n      \"display\": \"{{ips_nombre}}\"\n    }\n  ],\n  \"authoredOn\": \"{{authored_on}}\",\n  \"requester\": {\n    \"reference\": \"#{{eapb_codigo}}\",\n    \"type\": \"Organization\",\n    \"identifier\": {\n      \"id\": \"OrganizationIdentifier\",\n      \"use\": \"official\",\n      \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/EAPBS\",\n      \"value\": \"{{eapb_codigo}}\"\n    },\n    \"display\": \"{{eapb_nombre}}\"\n  },\n  \"reasonCode\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/RIPSFinalidadConsultaVersion2\",\n          \"code\": \"16\",\n          \"display\": \"TRATAMIENTO\"\n        }\n      ]\n    }\n  ],\n  \"basedOn\": [\n    {\n      \"type\": \"MedicationRequest\",\n      \"identifier\": {\n        \"system\": \"https://ipsa.com\",\n        \"value\": \"{{uid}}\"\n      }\n    }\n  ],\n  \"groupIdentifier\": {\n    \"system\": \"https://ipsa.com\",\n    \"value\": \"{{uid}}\"\n  },\n  \"dispenseRequest\": {\n    \"extension\": [\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionMedicationDispenseQuantity\",\n        \"valueQuantity\": {\n          \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/MipresDispenseUnit\",\n          \"code\": \"66\",\n          \"value\": 30,\n          \"unit\": \"TABLETA\"\n        }\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDeliveryNumber\",\n        \"valuePositiveInt\": 5\n      },\n      {\n        \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionAddress\",\n        \"valueAddress\": {\n          \"city\": \"Bogotá D.C.\",\n          \"_city\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaMunicipality\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11001\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"state\": \"Cundinamarca\",\n          \"_state\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionDivipolaDepartment\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/DIVIPOLA\",\n                  \"code\": \"11\",\n                  \"display\": \"BOGOTÁ, D.C.\"\n                }\n              }\n            ]\n          },\n          \"country\": \"Colombia\",\n          \"_country\": {\n            \"extension\": [\n              {\n                \"url\": \"https://fhir.minsalud.gov.co/rda/StructureDefinition/ExtensionCountryCode\",\n                \"valueCoding\": {\n                  \"system\": \"https://fhir.minsalud.gov.co/rda/CodeSystem/ISO31661\",\n                  \"code\": \"170\",\n                  \"display\": \"Colombia\"\n                }\n              }\n            ]\n          }\n        }\n      }\n    ],\n    \"validityPeriod\": {\n      \"end\": \"{{validity_end}}\"\n    },\n    \"numberOfRepeatsAllowed\": 6,\n    \"performer\": {\n      \"reference\": \"#GFA-{{gest_nit}}\",\n      \"type\": \"Organization\",\n      \"identifier\": {\n        \"use\": \"official\",\n        \"system\": \"https://fhir.minsalud.gov.co/rda/NamingSystem/DIAN\",\n        \"value\": \"{{gest_nit}}\"\n      },\n      \"display\": \"{{gest_nombre}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Datos nuevos en cada envio (dedup del micro y del Ministerio: medicamento+paciente+farmacia+EAPB+authoredOn+validityPeriod.end)",
+                  "const uid = Date.now().toString();",
+                  "const d = new Date(); d.setDate(d.getDate() - Math.floor(Math.random() * 300));",
+                  "const e = new Date(); e.setDate(e.getDate() + 30 + Math.floor(Math.random() * 300));",
+                  "pm.collectionVariables.set('uid', uid);",
+                  "pm.variables.set('uid', uid);",
+                  "pm.variables.set('authored_on', d.toISOString().slice(0, 10));",
+                  "pm.variables.set('validity_end', e.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "console.log('Respuesta:', pm.response.text().slice(0, 300));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Consultar RDA (HT 1242682)",
+      "item": [
+        {
+          "name": "POST composition/prescripcion (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "Guarda el id del primer Composition en {{composition_id}}.",
+            "url": {
+              "raw": "{{base_url}}/composition/prescripcion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "prescripcion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Parameters\",\n  \"parameter\": [\n    {\n      \"name\": \"eapb\",\n      \"valueString\": \"{{eapb_codigo}}\"\n    },\n    {\n      \"name\": \"authoredOn\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2026-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"identifier\",\n      \"part\": [\n        {\n          \"name\": \"type\",\n          \"valueString\": \"CC\"\n        },\n        {\n          \"name\": \"value\",\n          \"valueString\": \"{{pac_doc}}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"lastUpdated\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2024-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"reason\",\n      \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Bundle searchset', () => pm.expect(pm.response.json().resourceType).to.eql('Bundle'));",
+                  "const b = pm.response.json();",
+                  "const c = (b.entry || []).map(e => e.resource).find(r => r && r.resourceType === 'Composition');",
+                  "if (c) { pm.collectionVariables.set('composition_id', c.id); console.log('composition_id =', c.id); }",
+                  "else { console.log('Sin Composition en el resultado (total=' + b.total + ')'); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Detalle RDA (HT 1242683)",
+      "item": [
+        {
+          "name": "GET composition/{id}/document (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "Usa {{composition_id}} (lo llena la consulta anterior o se pone a mano).",
+            "url": {
+              "raw": "{{base_url}}/composition/{{composition_id}}/document",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "{{composition_id}}",
+                "document"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const tipos = (b.entry || []).map(e => e.resource && e.resource.resourceType);",
+                  "pm.test('Bundle document', () => pm.expect(b.type).to.eql('document'));",
+                  "['Composition', 'Patient', 'Practitioner', 'Organization'].forEach(t =>",
+                  "  pm.test('Incluye ' + t, () => pm.expect(tipos).to.include(t)));",
+                  "console.log('Recursos:', tipos.join(', '));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET composition/{id}/document - id inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base_url}}/composition/00000000-0000-0000-0000-000000000000/document",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "00000000-0000-0000-0000-000000000000",
+                "document"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('No es 200', () => pm.expect(pm.response.code).to.not.eql(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Inspección de referencias del Bundle (HT 1242640 / 1242641 / 1242643)",
+      "item": [
+        {
+          "name": "GET composition/{id}/document - inspeccionar Patient/Practitioner/Organization",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "Revisa si el Bundle trae Patient, Practitioner y Organization y si tienen id, identifier, name, qualification o type. Abre la pestaña Visualize para ver la tabla. Sirve para elegir qué RDA usar en cada caso de prueba.",
+            "url": {
+              "raw": "{{base_url}}/composition/{{composition_id}}/document",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "{{composition_id}}",
+                "document"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "// Inspeccion de las referencias que el micro resuelve desde el Bundle (HT 1242640 Patient, 1242641 Organization, 1242643 Practitioner)",
+                  "const b = pm.response.json();",
+                  "const rs = (b.entry || []).map(e => e.resource).filter(Boolean);",
+                  "const vacio = v => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);",
+                  "const ident = r => (r.identifier && r.identifier[0]) || {};",
+                  "const filas = [];",
+                  "function revisar(tipo, campos) {",
+                  "  const lista = rs.filter(r => r.resourceType === tipo);",
+                  "  if (lista.length === 0) { filas.push({recurso: tipo, id: '-', estado: 'AUSENTE', faltan: '(no viene en el Bundle)'}); return; }",
+                  "  lista.forEach(r => {",
+                  "    const faltan = Object.keys(campos).filter(k => vacio(campos[k](r)));",
+                  "    filas.push({recurso: tipo, id: r.id || '(sin id)', identificador: ident(r).value || '', estado: faltan.length ? 'INCOMPLETO' : 'COMPLETO', faltan: faltan.join(', ')});",
+                  "  });",
+                  "}",
+                  "revisar('Patient', {id: r => r.id, identifier: r => r.identifier, name: r => r.name});",
+                  "revisar('Practitioner', {id: r => r.id, identifier: r => r.identifier, qualification: r => r.qualification});",
+                  "revisar('Organization', {id: r => r.id, identifier: r => r.identifier, name: r => r.name, type: r => r.type});",
+                  "console.table(filas);",
+                  "const html = '<table border=1 cellpadding=4><tr><th>Recurso</th><th>id</th><th>Identificador</th><th>Estado</th><th>Faltan</th></tr>' +",
+                  "  filas.map(f => `<tr><td>${f.recurso}</td><td>${f.id}</td><td>${f.identificador || ''}</td><td>${f.estado}</td><td>${f.faltan}</td></tr>`).join('') + '</table>';",
+                  "pm.visualizer.set(html);",
+                  "pm.test('Patient presente', () => pm.expect(filas.some(f => f.recurso === 'Patient' && f.estado !== 'AUSENTE')).to.be.true);",
+                  "pm.test('Practitioner presente', () => pm.expect(filas.some(f => f.recurso === 'Practitioner' && f.estado !== 'AUSENTE')).to.be.true);",
+                  "pm.test('Organization presente', () => pm.expect(filas.some(f => f.recurso === 'Organization' && f.estado !== 'AUSENTE')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Contrato de errores del proxy",
+      "item": [
+        {
+          "name": "POST composition/prescripcion - apikey inválida (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "invalida"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base_url}}/composition/prescripcion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "prescripcion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Parameters\",\n  \"parameter\": [\n    {\n      \"name\": \"eapb\",\n      \"valueString\": \"{{eapb_codigo}}\"\n    },\n    {\n      \"name\": \"authoredOn\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2026-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"identifier\",\n      \"part\": [\n        {\n          \"name\": \"type\",\n          \"valueString\": \"CC\"\n        },\n        {\n          \"name\": \"value\",\n          \"valueString\": \"{{pac_doc}}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"lastUpdated\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2024-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"reason\",\n      \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Authentication-001', () => pm.expect(pm.response.text()).to.include('Authentication'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST composition/prescripcion - Content-Type inválido (415)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "El proxy valida primero el Content-Type.",
+            "url": {
+              "raw": "{{base_url}}/composition/prescripcion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "prescripcion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Parameters\",\n  \"parameter\": [\n    {\n      \"name\": \"eapb\",\n      \"valueString\": \"{{eapb_codigo}}\"\n    },\n    {\n      \"name\": \"authoredOn\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2026-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"identifier\",\n      \"part\": [\n        {\n          \"name\": \"type\",\n          \"valueString\": \"CC\"\n        },\n        {\n          \"name\": \"value\",\n          \"valueString\": \"{{pac_doc}}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"lastUpdated\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2024-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"reason\",\n      \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 415', () => pm.response.to.have.status(415));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT composition/prescripcion - método no permitido (405)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-apikey",
+                "value": "{{apikey_minsalud}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base_url}}/composition/prescripcion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "composition",
+                "prescripcion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Parameters\",\n  \"parameter\": [\n    {\n      \"name\": \"eapb\",\n      \"valueString\": \"{{eapb_codigo}}\"\n    },\n    {\n      \"name\": \"authoredOn\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2026-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"identifier\",\n      \"part\": [\n        {\n          \"name\": \"type\",\n          \"valueString\": \"CC\"\n        },\n        {\n          \"name\": \"value\",\n          \"valueString\": \"{{pac_doc}}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"lastUpdated\",\n      \"part\": [\n        {\n          \"name\": \"start\",\n          \"valueString\": \"2024-01-01\"\n        },\n        {\n          \"name\": \"end\",\n          \"valueString\": \"2026-12-31\"\n        }\n      ]\n    },\n    {\n      \"name\": \"reason\",\n      \"valueString\": \"Consulta de prescripciones RDA por EAPB\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 405', () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Google Cloud QA (requiere GCP)",
+      "item": [
+        {
+          "name": "POST topics/rda-fhir-medication-routing:publish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Dispara el flujo del micro rda-medications-ms. El resultado se ve en los logs: kubectl logs deployment/rda-medications-ms -n interoperabilidad -c relevant-microservices --since=5m",
+            "url": {
+              "raw": "https://pubsub.googleapis.com/v1/projects/{{gcp_project}}/topics/{{pubsub_topic}}:publish"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"data\": \"{{pubsub_data_b64}}\",\n      \"attributes\": {\n        \"action\": \"CreateResource\",\n        \"resourceType\": \"MedicationRequest\",\n        \"payloadType\": \"FullResource\",\n        \"versionId\": \"{{version_id}}\",\n        \"lastUpdatedTime\": \"{{last_updated}}\",\n        \"origen\": \"QA-Postman manual\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Toma el MedicationRequest de {{recurso_json}}, le pone id y versionId nuevos y lo codifica en base64 para Pub/Sub",
+                  "const raw = pm.environment.get('recurso_json');",
+                  "if (!raw) { throw new Error('Pega en el environment (recurso_json) el contenido de handoff/herramientas_sesion/recurso_luis.json'); }",
+                  "const r = JSON.parse(raw);",
+                  "r.id = pm.variables.replaceIn('{{$guid}}');",
+                  "r.meta = r.meta || {}; r.meta.versionId = 'QA-' + Date.now();",
+                  "pm.variables.set('pubsub_data_b64', btoa(unescape(encodeURIComponent(JSON.stringify(r)))));",
+                  "pm.variables.set('version_id', r.meta.versionId);",
+                  "pm.variables.set('last_updated', new Date().toUTCString());",
+                  "console.log('Recurso id=' + r.id + ' versionId=' + r.meta.versionId);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('messageIds', () => pm.expect(pm.response.json().messageIds.length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET FHIR store - Composition por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://healthcare.googleapis.com/v1/{{fhir_store}}/fhir/Composition/{{composition_id}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET FHIR store - Patient por documento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://healthcare.googleapis.com/v1/{{fhir_store}}/fhir/Patient?identifier={{pac_doc}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET FHIR store - Organization por identificador",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://healthcare.googleapis.com/v1/{{fhir_store}}/fhir/Organization?identifier={{ips_reps}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET FHIR store - Practitioner por documento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://healthcare.googleapis.com/v1/{{fhir_store}}/fhir/Practitioner?identifier={{pres_doc}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET FHIR store - MedicationRequest por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gcp_token}}"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://healthcare.googleapis.com/v1/{{fhir_store}}/fhir/MedicationRequest/{{medication_request_id}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

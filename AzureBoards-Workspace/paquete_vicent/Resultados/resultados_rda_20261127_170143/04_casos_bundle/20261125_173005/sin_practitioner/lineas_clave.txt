@@ -1,0 +1,19 @@
+2026-11-25T22:30:11.480046543Z 2026-11-25T22:30:11.479Z  WARN 1 --- [rda-medications] [sub-subscriber1] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #0500111628
+2026-11-25T22:30:11.480409113Z 2026-11-25T22:30:11.479Z  WARN 1 --- [rda-medications] [sub-subscriber1] ca.uhn.fhir.parser.LenientErrorHandler   : Resource has invalid reference: #GFA-860007336
+MedicationRequest normalized, ready for reference resolution: resourceId=680f4a4b-379e-49eb-a78b-0df6fa014f24
+Composition selection parameters: candidatesFound=16, selectedId=93516234-cdcc-4c44-a8e0-3d68b085da4b,  initialDate=2026-01-04T16:00:00-05:00lastUpdated=2026-11-17T15:39:34.545Z, criteria=non-eapb-match,final-status,closest-prescription-date,latest-last-updated
+Composition detail is partially resolved: requestedCompositionId=93516234-cdcc-4c44-a8e0-3d68b085da4b, missingFields=[Composition.identifier.value], codeLife=null, status=final, date=2026-01-04T16:00:00-05:00
+Composition resolved from RDA document: compositionId=93516234-cdcc-4c44-a8e0-3d68b085da4b, codeLife=null, status=final, date=2026-01-04T16:00:00-05:00, subjectReference=Patient/3e08b1c7-6f4e-e979-3b28-fe728d0314fa, authorReference=Organization/4a24355e-0e19-e65e-d6cb-beba53a3aa5a, custodianReferenc
+Composition detail processed: compositionId=93516234-cdcc-4c44-a8e0-3d68b085da4b, documentAvailable=true
+Patient resolved from RDA Bundle: patientId=3e08b1c7-6f4e-e979-3b28-fe728d0314fa, identifier=1037594346, reference=Patient/3e08b1c7-6f4e-e979-3b28-fe728d0314fa
+Organization references resolved: [ReferenceResolution[slice=EAPB, status=COUPLED, reference=Organization/67bdd41d-5be5-ea61-6099-0b3dd053c687, identifierValue=null, missingFields=[]], ReferenceResolution[slice=CARE_DELIVERY_ORGANIZATION, status=COUPLED, reference=Organization/4a24355e-0e19-e65e-d6c
+PrescriberPractitioner decoupled: RDA Bundle does not contain a Practitioner resource; compositionId=93516234-cdcc-4c44-a8e0-3d68b085da4b; reference=#CC-71391945
+Encounter resolved from RDA Bundle: encounterId=93516234-cdcc-4c44-a8e0-3d68b085da4b, identifier=ADT-HS-9864463-24SEP08, status=FINISHED, class=AMB, reference=Encounter/93516234-cdcc-4c44-a8e0-3d68b085da4b
+MedicationRequestAddressing built: messageId=23616292540067774, correlationId=6b5cf153-5f12-46da-a6ea-7e7371f82088, mode=DECOUPLED, compositionId=93516234-cdcc-4c44-a8e0-3d68b085da4b, unresolvedReferences=[PHARMACY, PRESCRIBER, ORIGINAL_PRESCRIPTION], references=[ReferenceResolution[slice=PATIENT, s
+Sending MedicationRequestAddressing to government: mode=DECOUPLED, path=/interoperability/v1/medication/addressing
+MedicationRequestAddressing rejected by government: status=400, operationOutcome={
+2026-11-25T22:30:13.951936102Z                                                     "text": "Los recursos: Composition/93516234-cdcc-4c44-a8e0-3d68b085da4b. No tienen 'identifier' y/o 'display'."
+MedicationRequestAddressing rejected by government: mode=DECOUPLED, messageId=23616292540067774, operationOutcome={
+2026-11-25T22:30:13.952181311Z                                                     "text": "Los recursos: Composition/93516234-cdcc-4c44-a8e0-3d68b085da4b. No tienen 'identifier' y/o 'display'."
+Notifying SaludWeb: app=saludweb, command=direccionamiento.resultado, outcome=REJECTED, messageId=23616292540067774, governmentId=null
+Failed message published: topic=rda-fhir-medication-routing-failed, messageId=23616292540067774, publishedId=23616265417566509

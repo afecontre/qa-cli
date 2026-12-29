@@ -1,0 +1,17 @@
+{
+  "messageId": "23643506829482790",
+  "publicado_utc": "2026-11-27T21:57:20Z",
+  "publicado_cot": "2026-11-27 16:57:20",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795816640",
+    "lastUpdatedTime": "Fri, 27 Nov 2026 21:57:20 UTC",
+    "origen": "QA-casos bundle base_limpia"
+  },
+  "caso": "base_limpia",
+  "titulo": "Mensaje como lo manda SaludWeb, paciente 1037600201: todo lo acoplado lo resolvio el ms (refuerza TC 1258886, 1258881, 1258890, 1303658)",
+  "datos": "paciente 1037600201; mensaje como lo manda SaludWeb (cero 'reference'); validityPeriod.end 2026-10-04"
+}

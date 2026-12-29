@@ -1,0 +1,85 @@
+{
+  "System.AreaPath": "Gerencia_Tecnologia\\t-regulat_crossf-Iniciativa Normativa SIIFA",
+  "System.TeamProject": "Gerencia_Tecnologia",
+  "System.IterationPath": "Gerencia_Tecnologia\\2026 [11 días hábiles]\\Sprint 3 Q2 2026",
+  "System.WorkItemType": "Caso de prueba",
+  "System.State": "Cerrado",
+  "System.Reason": "Moved to state Cerrado",
+  "System.AssignedTo": {
+    "displayName": "Hamilton Tabares Villada",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+      }
+    },
+    "id": "b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "uniqueName": "hamitavi@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5",
+    "descriptor": "aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+  },
+  "System.CreatedDate": "2026-06-11T20:51:55.36Z",
+  "System.CreatedBy": {
+    "displayName": "Hamilton Tabares Villada",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+      }
+    },
+    "id": "b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "uniqueName": "hamitavi@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5",
+    "descriptor": "aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+  },
+  "System.ChangedDate": "2026-07-27T15:11:50.693Z",
+  "System.ChangedBy": {
+    "displayName": "Hamilton Tabares Villada",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+      }
+    },
+    "id": "b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "uniqueName": "hamitavi@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5",
+    "descriptor": "aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+  },
+  "System.CommentCount": 0,
+  "System.Title": "Publicacion exitosa del resultado de registro de devolucion en el topico de RabbitMQ con idSeguimientoFacturaDevolucion",
+  "Microsoft.VSTS.Common.StateChangeDate": "2026-07-27T15:11:50.693Z",
+  "Microsoft.VSTS.Common.ActivatedDate": "2026-07-23T16:08:26.497Z",
+  "Microsoft.VSTS.Common.ActivatedBy": {
+    "displayName": "Andres Felipe Contreras Muñoz",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/648912e6-3322-6686-9de4-6b429a3ecaa7",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.NjQ4OTEyZTYtMzMyMi03Njg2LTlkZTQtNmI0MjlhM2VjYWE3"
+      }
+    },
+    "id": "648912e6-3322-6686-9de4-6b429a3ecaa7",
+    "uniqueName": "afcontreras@sura.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.NjQ4OTEyZTYtMzMyMi03Njg2LTlkZTQtNmI0MjlhM2VjYWE3",
+    "descriptor": "aad.NjQ4OTEyZTYtMzMyMi03Njg2LTlkZTQtNmI0MjlhM2VjYWE3"
+  },
+  "Microsoft.VSTS.Common.ClosedDate": "2026-07-27T15:11:50.693Z",
+  "Microsoft.VSTS.Common.ClosedBy": {
+    "displayName": "Hamilton Tabares Villada",
+    "url": "https://spsprodcus3.vssps.visualstudio.com/A8d954e76-7e34-4e5f-a68c-4bf8bdf99a5b/_apis/Identities/b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "_links": {
+      "avatar": {
+        "href": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+      }
+    },
+    "id": "b287a41b-6aae-65ff-aba4-c396fe7698e9",
+    "uniqueName": "hamitavi@suramericana.com.co",
+    "imageUrl": "https://dev.azure.com/SuraColombia/_apis/GraphProfile/MemberAvatars/aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5",
+    "descriptor": "aad.YjI4N2E0MWItNmFhZS03NWZmLWFiYTQtYzM5NmZlNzY5OGU5"
+  },
+  "Custom.886da9bd-0220-4a21-b0c7-1d93ecdf4390": "Manual",
+  "Custom.Prioridaddecaso": 1,
+  "Custom.Fase": "Construcción",
+  "Custom.Niveldeprueba": "Integración",
+  "System.Description": "<div>Feature: Publicacion del resultado de registro de devolucion de factura en el broker de mensajeria RabbitMQ </div><div>&nbsp; </div><div>Scenario: El Integrador publica exitosamente el mensaje con idSeguimientoFacturaDevolucion en el topico de RabbitMQ tras recibir respuesta exitosa de SIIFA </div><div>&nbsp;&nbsp;&nbsp;&nbsp;Given que el Integrador ha consumido exitosamente el endpoint POST /api/SeguimientoFacturaDevolucion de SIIFA </div><div>&nbsp;&nbsp;&nbsp;&nbsp;And el sistema ha recibido la respuesta HTTP 200 que incluye el idSeguimientoFacturaDevolucion generado por el Ministerio de Salud </div><div>&nbsp;&nbsp;&nbsp;&nbsp;When el Integrador procesa la respuesta exitosa y prepara el mensaje de resultado para publicacion </div><div>&nbsp;&nbsp;&nbsp;&nbsp;Then el Integrador debe publicar un mensaje en el topico de RabbitMQ configurado para resultados de devoluciones </div><div>&nbsp;&nbsp;&nbsp;&nbsp;And el objeto del mensaje debe incluir obligatoriamente el numero de factura, el NIT del emisor y el idSeguimientoFacturaDevolucion retornado por el Ministerio </div><div>&nbsp;&nbsp;&nbsp;&nbsp;And el mensaje debe ser publicado con los metadatos necesarios para que los sistemas suscriptores identifiquen el topico y la version del evento </div><div>&nbsp;&nbsp;&nbsp;&nbsp;And debe registrar en el log de trazabilidad la publicacion exitosa del evento con el idSeguimientoFacturaDevolucion y la marca de tiempo </div>"
+}

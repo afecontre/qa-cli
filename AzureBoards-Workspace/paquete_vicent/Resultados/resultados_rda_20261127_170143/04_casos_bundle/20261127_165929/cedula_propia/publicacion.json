@@ -1,0 +1,17 @@
+{
+  "messageId": "23645307365450343",
+  "publicado_utc": "2026-11-27T21:59:34Z",
+  "publicado_cot": "2026-11-27 16:59:34",
+  "topico": "projects/gcp-relevant-ws1-interoper-qa/topics/rda-fhir-medication-routing",
+  "atributos": {
+    "action": "CreateResource",
+    "resourceType": "MedicationRequest",
+    "payloadType": "FullResource",
+    "versionId": "QA-1795816774",
+    "lastUpdatedTime": "Fri, 27 Nov 2026 21:59:34 UTC",
+    "origen": "QA-casos bundle cedula_propia"
+  },
+  "caso": "cedula_propia",
+  "titulo": "Cedula 1040046069 sin registro en el Gobierno (TC 1337761, 1324031 y los de 'Bundle no disponible')",
+  "datos": "paciente CC 1040046069 (sin registro en el Gobierno); cero 'reference'; validityPeriod.end 2026-10-19"
+}
