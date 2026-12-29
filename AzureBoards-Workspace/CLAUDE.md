@@ -1,4 +1,4 @@
-# CLAUDE.md – QA toolkit Sura (Andrés Contreras)
+# CLAUDE.md – QA toolkit Sura (empalme de vacaciones: el usuario cubre a Juan Camilo)
 
 Respondes en **español**. Antes de actuar, lee `handoff/CONTEXTO_MAESTRO.md`: tiene el contexto completo de RDA
 Medicamentos y SIIFA, el estado actual y los pendientes. Las notas por tema están en `handoff/memoria/`.
@@ -10,9 +10,9 @@ Medicamentos y SIIFA, el estado actual y los pendientes. Las notas por tema est�
 - **Evidencia:** adjunto formal (AttachedFile) en el TC, Excel con colores + JSON de las llamadas, más un comentario HTML con la tabla.
   Nunca incluir apikeys, tokens ni PAT.
 - **Sin nombres de desarrolladores en ADO:** escribir "el equipo de desarrollo".
-- **No fabricar ni afirmar causas no verificadas.** No exponer fallos ni crear bugs sin que Andrés los analice.
+- **No fabricar ni afirmar causas no verificadas.** No exponer fallos ni crear bugs sin que el usuario los analice.
 - Al nombrar una HT, HU o TC, poner siempre el **ID y el nombre**.
-- En RDA, las HT de SaludWeb no son del alcance de Andrés.
+- En RDA, las HT de SaludWeb no son del alcance de QA.
 - Credenciales: solo variables de entorno de usuario (`AZURE_DEVOPS_PAT`, `RDA_APIKEY_MINSALUD`, `RDA_APIKEY_RECEPCION`,
   `SURA_APIKEY_LAB`, `SURA_APIKEY_DEV`, `SIIFA_OHI_USER`, `SIIFA_OHI_PASS`). Antes de usarlas en Python, cargarlas en la sesión:
   `$env:AZURE_DEVOPS_PAT=[Environment]::GetEnvironmentVariable('AZURE_DEVOPS_PAT','User')`.
@@ -24,4 +24,6 @@ Medicamentos y SIIFA, el estado actual y los pendientes. Las notas por tema est�
 - Evidencias en `output/` (gitignored).
 
 ## Al iniciar una sesión
-Recuérdale a Andrés los pendientes de `handoff/CONTEXTO_MAESTRO.md` §2.5, empezando por el **TC 1258876**.
+Lee `handoff/LEEME_EMPALME_20261229.md` y resume al usuario el estado de las HT y los pendientes (qué espera al equipo de desarrollo y qué se puede ejecutar ya).
+Después, para el negocio y la técnica, `handoff/CONTEXTO_MAESTRO.md` (es de noviembre: el LEEME de empalme manda sobre él).
+Antes de afirmar el estado de cualquier HT o TC, consúltalo en ADO: este archivo y el LEEME se desactualizan.
